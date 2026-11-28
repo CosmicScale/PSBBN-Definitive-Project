@@ -1524,6 +1524,7 @@ Please include all relevant log files:
 
 **Thanks:**
 - [Bucanero](https://github.com/Bucanero) for compiling the ARM64 binaries
+- [Rafael Pazini](https://github.com/rflpazini) and [Claude](https://github.com/claude) for [macOS support](https://github.com/CosmicScale/PSBBN-Definitive-Project/commit/5763375718a8996c81e5060b9e17ed03ef27bb67)
 - Everyone on the [SAS/UMCS Team](https://ps2homebrewstore.com/thanks/) for their ongoing work on the [PS2 Homebrew Store](https://ps2homebrewstore.com/)
 
 **Special Thanks:**  

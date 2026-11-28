@@ -1524,6 +1524,7 @@ Los usuarios de **Linux** pueden encontrar estos registros en `PSBBN-Definitive-
 
 **Gracias:**
 - [Bucanero](https://github.com/Bucanero) por compilar los binarios de ARM64
+- [Rafael Pazini](https://github.com/rflpazini) y [Claude](https://github.com/claude) por [el soporte para macOS](https://github.com/CosmicScale/PSBBN-Definitive-Project/commit/5763375718a8996c81e5060b9e17ed03ef27bb67)
 - A todos los miembros del [equipo SAS/UMCS](https://ps2homebrewstore.com/thanks/) por su trabajo continuo en la [PS2 Homebrew Store](https://ps2homebrewstore.com/)
 
 **Agradecimiento Especial:**  
