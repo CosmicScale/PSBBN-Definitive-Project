@@ -54,7 +54,7 @@ OPL="${SCRIPTS_DIR}/OPL"
 LOG_FILE="${TOOLKIT_PATH}/logs/setup.log"
 arch="$(uname -m)"
 
-URL="https://archive.org/download/psbbn-definitive-patch-v4.1"
+URL="https://archive.org/download/psbbn-definitive-patch-v4.3"
 
 if [[ "$arch" = "x86_64" ]]; then
     # x86-64

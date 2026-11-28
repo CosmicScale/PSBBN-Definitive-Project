@@ -50,7 +50,7 @@ OSDMBR_CNF="${SCRIPTS_DIR}/tmp/OSDMBR.CNF"
 SYSCONF_XML="${SCRIPTS_DIR}/tmp/sysconf.xml"
 LOG_FILE="${TOOLKIT_PATH}/logs/extras.log"
 
-URL="https://archive.org/download/psbbn-definitive-patch-v4.1"
+URL="https://archive.org/download/psbbn-definitive-patch-v4.3"
 
 arch="$(uname -m)"
 

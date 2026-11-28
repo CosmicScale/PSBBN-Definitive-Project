@@ -55,7 +55,7 @@ SYSCONF_XML="${SCRIPTS_DIR}/tmp/sysconf.xml"
 OPL="${SCRIPTS_DIR}/OPL"
 arch="$(uname -m)"
 
-URL="https://archive.org/download/psbbn-definitive-patch-v4.1"
+URL="https://archive.org/download/psbbn-definitive-patch-v4.3"
 
 if [[ "$arch" = "x86_64" ]]; then
     # x86-64
