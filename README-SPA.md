@@ -1,9 +1,9 @@
-﻿# PSBBN Definitive Project
+﻿# PSBBN Definitive Project v4.3
 
 | [English](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README.md) | [Português (Brasil)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-PT-BR.md) | **Español** |
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/LICENSE)  
-Este es el Proyecto Definitivo del software "PlayStation Broadband Navigator" de Sony (también conocido como BB Navigator o PSBBN) para la consola de videojuegos "PlayStation 2" (PS2).
+Este es el Proyecto Definitivo del software "PlayStation Broadband Navigator" de Sony (también conocido como BB Navigator o PSBBN) para la consola de videojuegos "PlayStation 2" (PS2). La última versión del PSBBN Definitive Project se puede encontrar [aquí](https://github.com/CosmicScale/PSBBN-Definitive-Project).
 
 PSBBN es el software oficial de Sony para PlayStation 2, lanzado exclusivamente en Japón. Introducido en 2002 como reemplazo del OSD de la PS2, requería tanto un disco duro como un adaptador de red para funcionar. Agregó muchas características nuevas:
 - Iniciar juegos desde el disco duro
@@ -62,6 +62,19 @@ Ambas opciones de instalación ofrecen:
 - [Extras opcionales](#extras-opcionales) como instalar [PS2 Linux](#instalar-ps2-linux)
 
 # Registro de Cambios
+
+**01 de noviembre de 2026: ¡actualizaciones del sistema en línea restauradas!**
+<p></p>
+
+[![Actualización PSBBN: ¡Actualizaciones del Sistema en Línea Restauradas!](https://github.com/user-attachments/assets/f783552d-b7ba-4e5d-a516-cf998b26a353)](https://youtu.be/GNqpk_AuRhk)
+
+- PSBBN ahora admite la descarga de actualizaciones del sistema directamente a la consola PS2 a través de un servidor de actualizaciones personalizado. Esta característica requiere PSBBN Definitive Patch v4.3.0. Actualice usando la opción [Actualizar software del sistema PS2](#actualizar-el-software-del-sistema-ps2).
+
+**23 de octubre de 2026: compatibilidad con macOS**
+- El instalador PSBBN Definitive Project ahora es compatible con macOS. Consulte [instalación en macOS](#instalación-en-macos) para obtener más detalles.
+
+**29 de septiembre de 2026: soporte de Gentoo Linux**
+- El instalador PSBBN Definitive Project ahora es compatible con Gentoo Linux. Consulte [instalación en Linux](#instalación-en-linux) para obtener más detalles.
 
 **17 de Septiembre de 2026: Juegos Comprimidos, Trucos de Pantalla Ancha, Instalador Homebrew Mejorado**
 <p><p>
@@ -144,7 +157,7 @@ Ambas opciones de instalación ofrecen:
 
 **Nuevas Características:**
 - Ahora se muestra un registro de cambios antes de [Menú Principal](#menú-principal) cada vez que se publica una nueva actualización.
-- Los scripts **PSBBN Definitive Project** se han traducido completamente al inglés, japonés, francés, español, alemán, italiano y portugués de Brasil. El idioma de su sistema operativo se detecta automáticamente y el proyecto se ejecuta en ese idioma, siendo el inglés de forma predeterminada si no está disponible. Los usuarios de **Windows** deberán actualizar a la última versión de **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** para que esta función funcione.
+- Los scripts **PSBBN Definitive Project** se han traducido completamente al inglés, japonés, francés, español, alemán, italiano y portugués de Brasil. El idioma de su sistema operativo se detecta automáticamente y el proyecto se ejecuta en ese idioma, siendo el inglés de forma predeterminada si no está disponible. Los usuarios de **Windows** deberán actualizar a la última versión de **[PSBBN Launcher for Windows](https://raw.githubusercontent.com/CosmicScale/PSBBN-Definitive-Project/refs/heads/PSBBN-Definitive-Project-v4.3/scripts/PSBBN-Launcher-For-Windows.ps1) (Haz clic derecho y selecciona "Guardar enlace como")** para que esta función funcione.
 - El [Instalador de juegos](#instalar-juegos-y-aplicaciones) ahora cuenta con un [Selector de juegos](#selector-de-juegos), que le permite seleccionar qué juegos mostrar en la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu). Si tiene una colección grande, limitar la cantidad de juegos mostrados puede mejorar su experiencia de navegación.
 - Los juegos de PS1 ahora se instalan en la partición exFAT junto con los juegos y aplicaciones de PS2, eliminando las limitaciones de espacio causadas por APA. Los juegos previamente instalados permanecerán en la partición `POPS` y seguirán siendo reproducibles. Para jugar juegos de PS1 desde la partición exFAT, **DEBE** instalar los [controladores ATA BDM Assault](#instalaãão-dos-drivers-ata-bdm-assault) en una tarjeta de memoria de PS2.
 - Los juegos de PS1 almacenados en un [recurso compartido de red SMB](#lanzamiento-de-juegos-de-ps1-desde-smb) ahora se pueden iniciar desde la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu). Coloque un `POPSTARTER.ELF` renombrado con el prefijo `SB.` en la carpeta `POPS` y luego ejecute el [Instalador del juego](#instalar-juegos-y-aplicaciones).
@@ -620,7 +633,7 @@ El parche v2.11 se puede instalar ejecutando el [script del instalador PSBBN] (#
 - Se agregó soporte para HDD-OSD al script `03-Game-Installer.sh`. Los iconos 3D ahora se descargan desde [HDD-OSD Icon Database](https://github.com/cosmicscale/hdd-osd-icon-database)
 - Nuevo script: [04-Extras.sh](#extras-opcionales). Se agregó la capacidad de instalar HDD-OSD y [PlayStation 2 Basic Boot Loader (PS2BBL)](#playstation-2-basic-boot-loader-ps2bbl)
 - Cree sus propios íconos HDD-OSD con las [Plantillas de íconos HDD-OSD] (https://github.com/CosmicScale/HDD-OSD-Icon-Database/releases/download/v1.0.0/HDD-OSD-Icon-Templates.zip)
-- Traduzca PSBBN usando el [Paquete de traducción](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/issues/299) para localizar el software a diferentes idiomas.
+- Traduzca PSBBN usando el [Paquete de traducción](https://github.com/CosmicScale/PSBBN-Definitive-Project/issues/299) para localizar el software a diferentes idiomas.
 
 </details>
 
@@ -746,7 +759,7 @@ sudo apt install git
 ```
 Clonar el repositorio:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 Luego puede cambiar al directorio `PSBBN-Definitive-Project` y ejecutar `PSBBN-Definitive-Patch.sh`:
 ```
@@ -760,7 +773,7 @@ Instala [Homebrew](https://brew.sh) si aún no está instalado. Si brew solicita
 
 Clonar el repositorio:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 Luego puede cambiar al directorio `PSBBN-Definitive-Project` y ejecutar `PSBBN-Definitive-Patch.sh`:
 ```
@@ -1264,7 +1277,7 @@ Para otros problemas, continúe con los pasos de solución de problemas a contin
 ```
 wsl --unregister PSBBN
 ```
-2. Descargue la última versión del script `PSBBN-Launcher-For-Windows.ps1` [aquí](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)
+2. Descargue la última versión del script `PSBBN-Launcher-For-Windows.ps1` [aquí](https://raw.githubusercontent.com/CosmicScale/PSBBN-Definitive-Project/refs/heads/PSBBN-Definitive-Project-v4.3/scripts/PSBBN-Launcher-For-Windows.ps1)
 3. Asegúrese de tener una conexión a Internet activa. Si está utilizando una VPN, intente deshabilitarla
 4. Ejecute el script `PSBBN-Launcher-For-Windows.ps1` nuevamente
 
@@ -1276,7 +1289,7 @@ wsl --unregister PSBBN
 2. Reinicia el ordenador
 3. Vuelva a clonar el repositorio con el siguiente comando:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 
 **¿Aún Tienes Problemas?**

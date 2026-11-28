@@ -4291,48 +4291,6 @@ if [ -s "$SELECTED_LIST" ]; then
     create_launcher_partitions "$SELECTED_LIST"
 fi
 
-################################### Submit missing artwork to the PSBBN Art Database ###################################
-
-SPLASH
-cp "${MISSING_ART}" "${ARTWORK_DIR}/tmp" >> "${LOG_FILE}" 2>&1
-cp "${MISSING_APP_ART}" "${ARTWORK_DIR}/tmp" >> "${LOG_FILE}" 2>&1
-cp "${MISSING_ICON}" "${ICONS_DIR}/ico/tmp" >> "${LOG_FILE}" 2>&1
-
-cd "${ICONS_DIR}/ico/tmp/"
-rm *.png >/dev/null 2>&1
-if ! bsdtar -acf "${ARTWORK_DIR}/tmp/ico.zip" * >/dev/null 2>&1; then
-    rm -f "${ARTWORK_DIR}/tmp/ico.zip"
-fi
-
-cd "${ARTWORK_DIR}/tmp/" 
-if ! bsdtar -acf "${ARTWORK_DIR}/tmp/art.zip" * >/dev/null 2>&1; then
-    rm -f "${ARTWORK_DIR}/tmp/art.zip"
-fi
-
-if [ -f "${ARTWORK_DIR}/tmp/art.zip" ]; then
-    echo "Contributing to the PSBBN art & HDD-OSD databases..." >> "${LOG_FILE}"
-    echo "${UI_TEXT[GAME_INSTALLER_57]}"
-
-    # Upload the file using transfer.sh
-    upload_url=$(curl -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@${ARTWORK_DIR}/tmp/art.zip" https://litterbox.catbox.moe/resources/internals/api.php)
-
-    if [[ "$upload_url" == https://* ]]; then
-        echo "[✓] ${UI_TEXT[GAME_INSTALLER_58]} $upload_url" >> "${LOG_FILE}"
-
-        # Send a POST request to Webhook.site with the uploaded file URL
-        webhook_url="https://webhook.site/PSBBN"
-        curl -X POST -H "Content-Type: application/json" \
-            -d "{\"url\": \"$upload_url\"}" \
-            "$webhook_url" >/dev/null 2>&1
-    else
-        echo "Failed to upload the file." >> "${LOG_FILE}"
-        echo "[X] ${UI_TEXT[GAME_INSTALLER_59]}"
-    fi
-else
-    echo | tee -a "${LOG_FILE}"
-    echo "No art work or icons to contribute." >> "${LOG_FILE}"
-fi
-
 HDL_TOC
 echo >> "${LOG_FILE}"
 cat "$hdl_output" >> "${LOG_FILE}"

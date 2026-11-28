@@ -370,8 +370,7 @@ copy_log() {
 git_update() {
     # Check if the current directory is a Git repository
     if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
-        echo "[X] Error: This script cannot continue due to an unsupported installation." >> "${LOG_FILE}"
-        error_msg "${UI_TEXT[ERROR_UNSUPPORTED_1]}" "${UI_TEXT[ERROR_UNSUPPORTED_2]}" "${UI_TEXT[ERROR_UNSUPPORTED_3]}" "${UI_TEXT[INSTALL_URL]}"
+        echo "[!] Warning: Not a Git repository." >> "${LOG_FILE}"
     else
         # Fetch updates from the remote
         git fetch >> "${LOG_FILE}" 2>&1

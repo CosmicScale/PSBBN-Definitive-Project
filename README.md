@@ -1,9 +1,9 @@
-# PSBBN Definitive Project
+# PSBBN Definitive Project v4.3
 
 | **English** | [Português (Brasil)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-PT-BR.md) | [Español](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-SPA.md) |
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/LICENSE)  
-This is the Definitive Project for Sony's "PlayStation Broadband Navigator" software (also known as BB Navigator or PSBBN) for the "PlayStation 2" (PS2) video game console.
+This is the Definitive Project for Sony's "PlayStation Broadband Navigator" software (also known as BB Navigator or PSBBN) for the "PlayStation 2" (PS2) video game console. The latest version of the PSBBN Definitive Project can be found [here](https://github.com/CosmicScale/PSBBN-Definitive-Project).
 
 PSBBN is official Sony software for the PlayStation 2, released exclusively in Japan. Introduced in 2002 as a replacement for the PS2’s OSD, it required both a hard drive and a network adapter to function. It added many new features:
 - Launching games from the hard drive
@@ -157,7 +157,7 @@ Both installation options offer:
 
 **New Features:**
 - A changelog is now displayed before the [Main Menu](#main-menu) whenever a new update is released.
-- The **PSBBN Definitive Project** scripts have been fully localised into English, Japanese, French, Spanish, German, Italian, and Brazilian Portuguese. Your operating system's language is detected automatically, and the project runs in that language, defaulting to English if it is not available. **Windows** users will need to update to the latest version of the **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** for this feature to work.
+- The **PSBBN Definitive Project** scripts have been fully localised into English, Japanese, French, Spanish, German, Italian, and Brazilian Portuguese. Your operating system's language is detected automatically, and the project runs in that language, defaulting to English if it is not available. **Windows** users will need to update to the latest version of the **[PSBBN Launcher for Windows](https://raw.githubusercontent.com/CosmicScale/PSBBN-Definitive-Project/refs/heads/PSBBN-Definitive-Project-v4.3/scripts/PSBBN-Launcher-For-Windows.ps1) (Right-click and select "Save link as").** for this feature to work.
 - The [Game Installer](#install-games-and-apps) now features a [Game Selector](#game-selector), allowing you to select which games to display in the [Game Collection](#game-collection) and [Browser](#hosdmenu). If you have a large collection, limiting the number of displayed games can improve your browsing experience.
 - PS1 games are now installed to the exFAT partition alongside your PS2 games and apps, removing the space limitations caused by APA. Previously installed games will remain on the `POPS` partition and will still be playable. To play PS1 games from the exFAT partition, you **MUST** install the [ATA BDM Assault drivers](#installing-ata-bdm-assault) on a PS2 Memory Card.
 - PS1 games stored on an [SMB network share](#launching-ps1-games-from-smb) can now be launched from the [Game Collection](#game-collection) and [Browser](#hosdmenu). Place a renamed `POPSTARTER.ELF` with the `SB.` prefix in the `POPS` folder, then run the [Game Installer](#install-games-and-apps).
@@ -633,7 +633,7 @@ Patch v2.11 can be installed by running the [PSBBN Installer script](#install-ps
 - Added support for HDD-OSD to the `03-Game-Installer.sh` script. 3D icons are now downloaded from the [HDD-OSD Icon Database](https://github.com/cosmicscale/hdd-osd-icon-database)
 - New script: [04-Extras.sh](#optional-extras). Added ability to install HDD-OSD and [PlayStation 2 Basic Boot Loader (PS2BBL)](#playstation-2-basic-boot-loader-ps2bbl)
 - Make your own HDD-OSD icons with the [HDD-OSD Icon Templates](https://github.com/CosmicScale/HDD-OSD-Icon-Database/releases/download/v1.0.0/HDD-OSD-Icon-Templates.zip)
-- Translate PSBBN using the [Translation Pack](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/issues/299) to localize the software into different languages.
+- Translate PSBBN using the [Translation Pack](https://github.com/CosmicScale/PSBBN-Definitive-Project/issues/299) to localize the software into different languages.
 
 </details>
 
@@ -759,7 +759,7 @@ sudo apt install git
 ```
 Clone the repository:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 You can then change to the `PSBBN-Definitive-Project` directory and run `PSBBN-Definitive-Patch.sh`:
 ```
@@ -773,7 +773,7 @@ Install [Homebrew](https://brew.sh) if it is not already installed. If `brew` as
 
 Clone the repository:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 You can then change to the `PSBBN-Definitive-Project` directory and run `PSBBN-Definitive-Patch.sh`:
 ```
@@ -794,7 +794,7 @@ The recommended way to install the **PSBBN Definitive Project** on Windows is by
 **Enabling Virtualization:**  
 It may be necessary to enable SVM Mode (for AMD CPUs) or VT-x (for Intel CPUs) in your BIOS settings if it is not already enabled. Instructions on how to do this can be found [here](https://www.elevenforum.com/t/enable-or-disable-cpu-virtualization-in-uefi-bios-firmware-settings-on-windows-pc.4928/).
 
-Download the **PSBBN Launcher for Windows [here](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)**.
+Download the **PSBBN Launcher for Windows [here](https://raw.githubusercontent.com/CosmicScale/PSBBN-Definitive-Project/refs/heads/PSBBN-Definitive-Project-v4.3/scripts/PSBBN-Launcher-For-Windows.ps1) (Right-click and select Save link as).**
 
 **Set the PowerShell Execution Policy:**  
 Before running the script for the first time, you must change the execution policy in PowerShell:
@@ -1277,7 +1277,7 @@ For other issues, continue with the troubleshooting steps below:
 ```
 wsl --unregister PSBBN
 ```
-2. Download the latest version of the `PSBBN-Launcher-For-Windows.ps1` script [here](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)
+2. Download the latest version of the `PSBBN-Launcher-For-Windows.ps1` script [here](https://raw.githubusercontent.com/CosmicScale/PSBBN-Definitive-Project/refs/heads/PSBBN-Definitive-Project-v4.3/scripts/PSBBN-Launcher-For-Windows.ps1) (Right-click and select Save link as).
 3. Ensure you have an active internet connection. If you are using a VPN, try disabling it
 4. Run the `PSBBN-Launcher-For-Windows.ps1` script again
 
@@ -1289,7 +1289,7 @@ wsl --unregister PSBBN
 2. Restart your computer
 3. Re-Clone the repository with the following command:
 ```
-git clone https://github.com/CosmicScale/PSBBN-Definitive-Project.git
+git clone --branch PSBBN-Definitive-Project-v4.3 https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 ```
 
 **Still having issues?**
