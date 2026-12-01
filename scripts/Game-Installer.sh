@@ -1518,6 +1518,7 @@ convert_bin(){
         while IFS= read -r -d '' cue; do
             base="${cue%.[cC][uU][eE]}"        # Full path minus .cue
             iso="${base}.iso"
+            zso="${base}.zso"
 
             if [[ -f "${base}.bin" ]]; then
                 bin="${base}.bin"
@@ -1529,7 +1530,7 @@ convert_bin(){
                 continue
             fi
 
-            if [[ -f "$iso" ]] || [[ -f "${OPL}/CD/$(basename "${cue%.*}").iso" ]]; then
+            if [[ -f "$iso" ]] || [[ -f "$zso" ]] || [[ -f "${OPL}/CD/$(basename "${cue%.*}").iso" ]] || [[ -f "${OPL}/CD/$(basename "${cue%.*}").zso" ]]; then
                 echo "Skipping. ISO already exists: '$(basename "$cue")'" >> "${LOG_FILE}"
                 echo "${UI_TEXT[CONVERT_BIN_3]} '$(basename "$cue")'"
                 continue
@@ -3229,7 +3230,12 @@ done
 # Compress PS2 ISOs?
 if [ "$LAUNCHER" = "OPL" ] && [ "$RA" = "n" ] &&
     {
-        { find "${GAMES_PATH}/DVD/" "${GAMES_PATH}/CD/" -maxdepth 1 -type f -iname "*.iso" | grep -q .; } ||
+        {
+            find "${GAMES_PATH}/DVD/" -maxdepth 1 -type f -iname "*.iso" | grep -q .
+        } ||
+        {
+            find "${GAMES_PATH}/CD/" -maxdepth 1 -type f \( -iname "*.iso" -o -iname "*.bin" \) | grep -q .
+        } ||
         { [ "$INSTALL_TYPE" = "copy" ] && find "${OPL}/DVD/" "${OPL}/CD/" -maxdepth 1 -type f -iname "*.iso" | grep -q .; }
     }
 then
