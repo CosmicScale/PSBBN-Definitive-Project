@@ -4415,6 +4415,12 @@ case "$lang" in
         R3CONFIG_LANG="en"
         WLE_LANG="english"
         ;;
+    ukr)
+        OPL_LANG="English (internal)"
+        R3CONFIG_LANG="en"
+        WLE_LANG="english"
+        PLOAD_LANG="EN"
+        ;;
     *)
         OPL_LANG="English (internal)"
         R3CONFIG_LANG="en"
