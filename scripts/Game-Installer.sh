@@ -1024,18 +1024,20 @@ update_apps() {
 
     local needs_update=false
 
-    if [[ "$name" == "OPL" ]]; then
+    if [[ "$name" == "RiptOPL" ]]; then
         mkdir -p "${STORAGE_DIR}/__system/launcher"
-        if [ -f "$source" ] && [ -f "$destination" ]; then
-            local src_hash
-            local dst_hash
-            src_hash=$(md5sum "$source" | awk '{print $1}')
-            dst_hash=$(md5sum "$destination" | awk '{print $1}')
-
-            if [ "$src_hash" != "$dst_hash" ]; then
-                needs_update=true
-            fi
+        if [[ -f "${STORAGE_DIR}/__system/launcher/version.txt" ]]; then
+            current_ver=$(<"${STORAGE_DIR}/__system/launcher/version.txt")
         else
+            current_ver="0"
+        fi
+
+        echo "Current version is: $current_ver" >> "${LOG_FILE}"
+        echo "${UI_TEXT[UPDATE_APPS_2]} $current_ver"     
+        latest_ver=$(<"${ASSETS_DIR}/OPL/version.txt")
+
+        # Compare versions
+        if [[ "$(echo -e "$current_ver\n$latest_ver" | sort -V | tail -n 1)" != "$current_ver" ]]; then
             needs_update=true
         fi
     elif [[ "$name" == "Neutrino"  ]]; then
@@ -4548,7 +4550,7 @@ fi
 
 SPLASH
 rm -f "${STORAGE_DIR}/__system/launcher/"{OPNPS2LD.ELF,nhddl.elf}
-update_apps "OPL" "${ASSETS_DIR}/OPL/RIPTOPL-RA-UNPAKT.ELF" "${STORAGE_DIR}/__system/launcher/RIPTOPL-RA-UNPAKT.ELF" "-t --progress"
+update_apps "RiptOPL" "${ASSETS_DIR}/OPL/RIPTOPL-RA-UNPAKT.ELF" "${STORAGE_DIR}/__system/launcher/RIPTOPL-RA-UNPAKT.ELF" "-t --progress"
 
 echo >> "${LOG_FILE}"
 if [ "$OS" = "PSBBN" ]; then
