@@ -1072,6 +1072,9 @@ update_apps() {
         rsync $options "$source" "$destination" >>"${LOG_FILE}" 2>&1
         exit_code=${PIPESTATUS[0]}
         app_success_check "$name"
+        if [[ "$name" == "RiptOPL" ]]; then
+            cp "${ASSETS_DIR}/OPL/version.txt" "${STORAGE_DIR}/__system/launcher/version.txt"
+        fi
     else
         echo | tee -a "${LOG_FILE}"
         echo "$name: Already up-to-date." >> "${LOG_FILE}"
