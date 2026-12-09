@@ -616,8 +616,8 @@ Antwort in %u ms, Konsole%s
 RA-Verfolgung braucht den <OPL>-Kern -- Neutrino-Starts laden nie ee_core
 RA-Verfolgung gibt es nicht über UDPFS -- Spiele starten dort über Neutrino
 RA-Verfolgung gibt es nicht für PS1-Spiele
-HDLoader games have no image file to hash
-Build the .wl in xeRAbora and place it in RA/ on the share
+HDLoader-Spiele haben keine Imagedatei zum Hashen
+Erstelle die .wl in xeRAbora und lege sie in RA/ auf der Freigabe ab
 RetroAchievements-Telemetrie
 RetroAchievements-Abzeichen
 HTTP-Spiele
@@ -683,84 +683,84 @@ Die Netzwerkeinstellungen für POPS UDPFS ließen sich nicht von der Speicherkar
 Feste PS2-IP, die der UDPFS-Treiber von POPS nach seinem IOP-Reset nutzt.
  (ungültig)
  (unvollständig)
-Name each game's save folder after its disc ID, e.g. POPS/SLUS_123.45/. Copy its SLOT0/SLOT1.VMC there first.
-One save folder for all discs of a game, from POPS/DISCS_DIR.TXT on the server. Copy its SLOT0/SLOT1.VMC there first.
-Read CHEATS_WS.TXT instead of CHEATS.TXT when the game folder has one.
-Couldn't write mc?:/POPSTARTER/PATHMAP.INI (needs a POPSTARTER folder, at most 512 bytes).
+Benennt den Speicherordner jedes Spiels nach seiner Disc-ID, z. B. POPS/SLUS_123.45/. Kopiere vorher dessen SLOT0/SLOT1.VMC dorthin.
+Ein Speicherordner für alle Discs eines Spiels, laut POPS/DISCS_DIR.TXT auf dem Server. Kopiere vorher dessen SLOT0/SLOT1.VMC dorthin.
+Liest CHEATS_WS.TXT statt CHEATS.TXT, wenn der Spielordner eine hat.
+mc?:/POPSTARTER/PATHMAP.INI konnte nicht geschrieben werden (braucht einen POPSTARTER-Ordner, höchstens 512 Bytes).
 POPS-UDPFS braucht das .udpfs-Treiberpaar auf der Speicherkarte. Richte es von Hand ein oder schalte BDMA Beim Start anwenden ein.
 VMC beim ersten Start anlegen
-With no card assigned to slot 1, create an 8 MB card on the game's device and assign it. Existing cards are preserved. Not available for HTTP or internal HDD games under Neutrino.
+Ist Slot 1 keine Karte zugewiesen, wird eine 8-MB-Karte auf dem Gerät des Spiels erstellt und zugewiesen. Vorhandene Karten bleiben erhalten. Nicht verfügbar für HTTP- oder interne HDD-Spiele unter Neutrino.
 Lege die VMC dieses Spiels an...
 Die VMC dieses Spiels konnte nicht angelegt werden. Das Spiel startet ohne.
-VMC creation did not finish. Launch cancelled.
+Das Erstellen der VMC wurde nicht fertig. Start abgebrochen.
 CFG-Titel in Spielelisten anzeigen
 Zeigt statt des Dateinamens den Titel aus der CFG jedes Spiels an und sortiert danach. Liest bei jeder Listenaktualisierung sämtliche CFG-Dateien, wodurch das Laden länger dauert. Nur Anzeige.
-This game's existing VMC cannot be used by this loader. It was preserved. Choose a card in Game Settings.
-VMC creation is still running. Stay in the menu and wait before retrying.
+Die vorhandene VMC dieses Spiels kann von diesem Loader nicht genutzt werden. Sie blieb erhalten. Wähle eine Karte in den Spieleinstellungen.
+Die VMC wird noch erstellt. Bleib im Menü und warte, bevor du es erneut versuchst.
 Spielelogos
 Zeigt das Spielelogo (<ID>_LGO), wenn das Theme es verwendet. Ausblendung entfernt auch das Standardbild; Cover, Disc-Art und Hintergründe bleiben erhalten.
 Kindersicherung
 Zum Starten dieses Spiels das Passwort der Kindersicherung verlangen.
 Lege ein Passwort für die Kindersicherung fest, sonst wird dieses Spiel nicht gesperrt.
 Beschriftungen [PS1]/[PS2] zeigen
-DVR launches require the PSX-mode reset. Remove active -qb options.
-The DVR Neutrino companion is incomplete. Required file missing or path too long
-VMC %s in slot %d is outside the native core's supported disk range. Continue without this card?
-The disk layout of VMC %s in slot %d could not be verified. Continue without this card?
-VMC %s in slot %d exceeds the native core's PFS block-map limit. Continue without this card?
+DVR-Starts brauchen den Reset im PSX-Modus. Entferne aktive -qb-Optionen.
+Die DVR-Ergänzung von Neutrino ist unvollständig. Benötigte Datei fehlt oder Pfad zu lang
+VMC %s in Slot %d liegt außerhalb des vom nativen Kern unterstützten Plattenbereichs. Ohne diese Karte fortfahren?
+Das Plattenlayout von VMC %s in Slot %d konnte nicht geprüft werden. Ohne diese Karte fortfahren?
+VMC %s in Slot %d überschreitet das PFS-Blockmap-Limit des nativen Kerns. Ohne diese Karte fortfahren?
 Die VMC wurde erstellt, aber auf der HDD in mehr Fragmenten gespeichert, als der native Core abbilden kann. Sie wird beim Start übersprungen und stattdessen die echte Karte verwendet. Schaffe Platz auf der OPL-Partition und erstelle die VMC neu.
-Mode 8
-Slow Reads -- Accurate Reads capped at CD speed (~900KB/s) for DVD games whose audio breaks under Mode 1
-The device's POPS folder has old BDMA drivers -- copy this release's POPS folder there.
+Modus 8
+Langsames Lesen -- Genaues Lesen auf CD-Tempo (~900KB/s) begrenzt, für DVD-Spiele, deren Ton im Modus 1 aussetzt
+Der POPS-Ordner des Geräts hat alte BDMA-Treiber -- kopiere den POPS-Ordner dieser Version dorthin.
 Spiel- und VMC-Dateien belegen %d/%d Fragmente und überschreiten Neutrinos gemeinsames Limit. VMC %s überspringen und die physische Memory Card in Steckplatz %d verwenden?
-Rebuild
-Copies this card into one unbroken file the native core can use. Needs free space for one copy while it runs.
-Too fragmented for the native core
-Rebuild this VMC? Its saves are copied into a new file in one piece and checked byte by byte before it replaces the card. No backup file is made.
-VMC rebuilt in one piece.
-Not enough unbroken free space to rebuild this VMC. Nothing was changed. Free up space on the device and try again.
-The VMC could not be rebuilt. Nothing was changed.
-Rebuild cancelled. Nothing was changed.
-The VMC was copied but could not be swapped in. Your saves are in the .new file in the VMC folder -- if the card does not come back, rename that file to .bin on a PC.
-The VMC was rebuilt, but the HDD could not confirm the change was saved. Check the card's saves before relying on it.
-Select starting disc
+Neu aufbauen
+Kopiert diese Karte in eine zusammenhängende Datei, die der native Kern nutzen kann. Braucht währenddessen freien Platz für eine Kopie.
+Zu fragmentiert für den nativen Kern
+Diese VMC neu aufbauen? Ihre Spielstände werden in eine neue zusammenhängende Datei kopiert und Byte für Byte geprüft, bevor sie die Karte ersetzt. Es wird keine Sicherung angelegt.
+VMC zusammenhängend neu aufgebaut.
+Nicht genug zusammenhängender freier Platz, um diese VMC neu aufzubauen. Nichts wurde geändert. Gib Platz auf dem Gerät frei und versuche es erneut.
+Die VMC konnte nicht neu aufgebaut werden. Nichts wurde geändert.
+Neuaufbau abgebrochen. Nichts wurde geändert.
+Die VMC wurde kopiert, konnte aber nicht getauscht werden. Deine Spielstände sind in der .new-Datei im VMC-Ordner -- kommt die Karte nicht zurück, benenne diese Datei am PC in .bin um.
+Die VMC wurde neu aufgebaut, aber die HDD konnte das Speichern nicht bestätigen. Prüfe die Spielstände der Karte, bevor du dich darauf verlässt.
+Start-Disc wählen
 Disc %d: %s
-Could not read discs.txt. Use one CUE filename per line (up to 16), with all discs in the game folder.
-The selected disc's launch argument is too long. Shorten the game folder or CUE filename.
-Saves
-The saves on this card. Copy them to a folder on the drive, copy saves back in, or delete one.
-On the card
-Pick a save on the card with Up and Down, then Copy out or Delete.
-Free
-In the folder
-Pick a save folder or .psu file with Up and Down, then Copy in.
-Folder
-Copy out
-Copies the picked save into the folder, as a save folder of its own. The card is not changed.
-Copy in
-Copies the picked save folder or .psu file onto the card.
-Deletes the picked save from the card.
-%s was copied to %s.
-%s was copied onto the card.
-Delete %s from this card? This cannot be undone.
-This file is not a PS2 memory card image this can read.
-This card image has ECC data (a PCSX2 card). Its saves can be copied out, but it cannot be changed here.
-There is not enough free space on the card for this save.
-A save with that name is already there.
-This save is too big for a memory card, has more than 64 files, or has a name longer than 32 characters.
-The save could not be written. Is the drive full or write-protected?
-The card image could not be read, or its tables are damaged.
-Font Size
-Size of standard menu text. Theme fonts with other point sizes keep their original size.
-Button Glyphs
-The button pictures in hints. Theme uses the theme's own (or its glyph_set key); the others replace them on every theme.
-Built-in
+discs.txt konnte nicht gelesen werden. Ein CUE-Dateiname pro Zeile (bis zu 16), alle Discs im Spielordner.
+Das Startargument der gewählten Disc ist zu lang. Kürze den Spielordner oder den CUE-Dateinamen.
+Spielstände
+Die Spielstände auf dieser Karte. Kopiere sie in einen Ordner auf dem Laufwerk, kopiere Spielstände zurück oder lösche einen.
+Auf der Karte
+Wähle mit Links und Rechts einen Spielstand auf der Karte, dann Herauskopieren oder Löschen.
+Frei
+Im Ordner
+Wähle mit Links und Rechts einen Spielstandordner oder eine .psu-Datei, dann Hineinkopieren.
+Ordner
+Herauskopieren
+Kopiert den gewählten Spielstand als eigenen Spielstandordner in den Ordner. Die Karte wird nicht geändert.
+Hineinkopieren
+Kopiert den gewählten Spielstandordner oder die .psu-Datei auf die Karte.
+Löscht den gewählten Spielstand von der Karte.
+%s wurde nach %s kopiert.
+%s wurde auf die Karte kopiert.
+%s von dieser Karte löschen? Das kann nicht rückgängig gemacht werden.
+Diese Datei ist kein lesbares PS2-Memory-Card-Image.
+Dieses Karten-Image hat ECC-Daten (eine PCSX2-Karte). Spielstände können herauskopiert, die Karte hier aber nicht geändert werden.
+Auf der Karte ist nicht genug Platz für diesen Spielstand.
+Ein Spielstand mit diesem Namen ist schon vorhanden.
+Dieser Spielstand ist zu groß für eine Memory Card, hat mehr als 64 Dateien oder einen Namen über 32 Zeichen.
+Der Spielstand konnte nicht geschrieben werden. Ist das Laufwerk voll oder schreibgeschützt?
+Das Karten-Image konnte nicht gelesen werden, oder seine Tabellen sind beschädigt.
+Schriftgröße
+Größe des normalen Menütexts. Theme-Schriften mit anderer Punktgröße behalten ihre Größe.
+Tastensymbole
+Die Tastenbilder in den Hinweisen. Theme nutzt die des Themes (oder dessen glyph_set-Schlüssel); die anderen ersetzen sie in jedem Theme.
+Eingebaut
 Standard
-White
-RA mark in game list
-Prefix
+Weiß
+RA-Zeichen in der Spieleliste
+Präfix
 Suffix
-Prefix puts "RA " before the name. Suffix puts " [RA]" after it. Both keep alphabetical order.
+Präfix setzt "RA " vor den Namen. Suffix setzt " [RA]" dahinter. Beide behalten die alphabetische Reihenfolge.
 3D-Spielstandsymbole
 Zeigt das Spielstandsymbol des gewählten Spiels, sich drehend, wo das Design einen Platz dafür hat. Liest zuerst die VMC des Spiels, dann die Speicherkarten.
 Das Netzwerkprotokoll ändert sich nach einem Neustart. Einstellungen speichern und OPL jetzt neu starten?
@@ -776,7 +776,7 @@ Die Adresse deines Routers, meist dieselben ersten drei Zahlen mit .1 am Ende.
 Adresse des DNS-Servers. Meist dieselbe wie das Gateway.
 Den PC über seine IP-Adresse oder seinen NetBIOS-Namen (Computernamen) erreichen.
 Der PC, der deine Spiele freigibt: seine IP-Adresse oder sein Computername, wenn der Adresstyp NetBIOS ist.
-The PC's SMB port. Windows, Samba and a NAS use 445. PS2 Servers: the port its card shows. Select it, then press Triangle to type the number.
+Der SMB-Port des PCs. Windows, Samba und ein NAS nutzen 445. PS2 Servers: der Port auf seiner Karte. Wähle ihn und drücke Dreieck, um die Zahl einzugeben.
 SMB-Benutzername. guest funktioniert für die meisten Freigaben.
 IP-Adresse des HTTP-Spieleservers.
 Port, auf dem der HTTP-Spieleserver lauscht.
@@ -840,10 +840,10 @@ Erlaubt das Umbenennen und Löschen von Spielen und das Anlegen von VMCs. Berüh
 Entwicklerhilfe: farbige Bildschirme beim Spielstart und Zähler fürs Laden der Bilder im Menü.
 Unterordner auf USB-, MX4SIO-, iLink- und exFAT-Laufwerken mit den Spieleordnern. Leer nutzt das Stammverzeichnis des Laufwerks.
 Unterordner der SMB-Freigabe mit den Spieleordnern. Leer nutzt das Stammverzeichnis der Freigabe.
-Merkt sich die Spieleliste der APA-Festplatte, um spätere Suchen zu beschleunigen.
-Vorlese-Cache für USB und andere BDM-Laufwerke im Spiel. Größer kann das Streaming glätten, braucht aber mehr Speicher.
-Vorlese-Cache für die interne Festplatte im Spiel.
-Vorlese-Cache für SMB im Spiel.
+Ein: Die interne HDD öffnet mit der zuletzt gespeicherten Spieleliste, ihre Spiele erscheinen also schneller. Nach dem Hinzufügen oder Entfernen von Spielen am PC in der Spieleliste SELECT drücken, um das Laufwerk neu einzulesen. Aus (Standard): liest das Laufwerk bei jedem Start.
+Zählt nur, während ein Spiel läuft, und hat nichts mit Spielelisten zu tun. Die kleinen Disc-Lesezugriffe des Spiels kommen aus einem Puffer mit so vielen 2-KB-Blöcken (16 = 32 KB). Gilt auch für interne HDD (exFAT), PC CARD CF und UDPFS. 0 schaltet ihn aus. Auf 16 lassen, solange kein Spiel Probleme macht.
+Zählt nur, während ein Spiel läuft, und hat nichts mit Spielelisten zu tun. Die kleinen Disc-Lesezugriffe des Spiels kommen aus einem Puffer mit so vielen 2-KB-Blöcken (8 = 16 KB). 0 schaltet ihn aus. Auf 8 lassen, solange kein Spiel Probleme macht.
+Zählt nur, während ein Spiel läuft, und hat nichts mit Spielelisten zu tun. Die kleinen Disc-Lesezugriffe des Spiels kommen aus einem Puffer mit so vielen 2-KB-Blöcken (16 = 32 KB). 0 schaltet ihn aus. Auf 16 lassen, solange kein Spiel Probleme macht.
 Der Kern für dieses Spiel, wo beide unterstützt werden. SMB/HTTP nur mit <OPL>. Standard folgt Spielstart. Bei UDPFS/UDPBD bedeutet Standard Neutrino.
 Übertragungsmodus der internen Festplatte für dieses Spiel. Senke ihn, wenn das Spiel ruckelt oder einfriert.
 Disc-ID für DNAS-Onlinespiele. Von Disc laden liest sie von der Originaldisc.
@@ -943,265 +943,389 @@ xeRAbora kennt dieses Abbild nicht. Führe zuerst die RA-Unterstützungsprüfung
 Durchsuche dieses Spiel über die RetroAchievements-Bibliothek im Hauptmenü.
 Noch nicht in deiner RetroAchievements-Bibliothek. Stelle die Uhr der Konsole in den Systemeinstellungen, um seine ganze Liste zu sehen, oder spiele es einmal mit Erfolgen.
 Neutrino-RA ist für diesen Start nicht verfügbar. Prüfe das RA-Laufzeitmodul, die Begleiter-IP und die gespeicherte Beobachtungsliste. Ohne Erfolge gestartet.
+Neutrino verfolgt keine Erfolge für HDD-Spiele (HD Loader). Start ohne Erfolge. Der OPL-Kern verfolgt sie.
 PS1-Erfolge brauchen eine VCD auf USB über POPStarter
 Das vorige PS1-Erfolgsmodul lässt sich nicht entfernen
 PS1-Erfolge lassen sich nicht vorbereiten. Behalte oder verschiebe POPS/MODULE_9.IRX und prüfe den Schreibzugriff des Laufwerks.
 Unbenutztes RiptOPL-RA-Modul: POPS/MODULE_9.IRX. Für einen sauberen Start löschen?
 Das unbenutzte RA-Modul lässt sich nicht löschen.
 Trotzdem weiter? Ein übrig gebliebenes RA-Modul kann veraltete Telemetrie senden. Nein bricht den Start ab.
-The MMCE is getting this game's memory card ready (%d s). The game starts when it is done; START starts it now.
-POPSTARTER needs Sony's POPS files and these are missing: %s (in %s%s). Without them the game shows a black screen. Launch anyway?
-A to Z
-Last played
-Showing recently played
-Random Game
-No games on this page to pick from.
-All Games
-All Games List
-One page lists the games of every started device, PS2, PS1 and apps together. Device tabs step aside once their games are on it. A game on two devices shows each device's name. L3 cycles All, PS2, PS1, Apps, Favorites and Recent.
-Showing all games
-Showing favorites
-Hide Game
-Show Game Again
-Hide %s? It leaves every list, All Games and Favorites too. Settings > Game Sources > Show Hidden Games lists it again.
-Hidden: %s
-Shown again: %s
-The hidden list could not be written to the game's device. Is it write-protected?
-This device cannot keep a hidden list.
-Show Hidden Games
-Lists the games hidden with Hide Game, so one can be shown again from its menu. Each device keeps its own hidden.txt.
-Delete %s? Goes: %d game file(s), %d settings file(s), %d art image(s) and %d cheat file(s). Kept: its VMC saves.
-Another copy of this game is on this device, so its settings, art and cheats stay.
-Last check: %s is deleted for good and cannot be brought back. Delete it?
-Deleted: %s
-Deleted %s, but some of its settings, art or cheat files could not be removed.
-%s could not be deleted. Is the device write-protected?
-Sony's POPS files are in %s. Copy %s to %s%s and launch?
-Copying %s...
-%s could not be copied to %s%s. Is the drive full or write-protected?
-Drive Status
-Looking at the drives...
-%s free of %s (%s, %s clusters)
-internal HDD (exFAT)
-a drive of unknown kind
-Internal HDD (APA): %s free of %s
-Memory card %d: %d KB free
-No drive is started yet. Start one from its page, or set it to Auto in Settings.
-Settings: %s
-Save Diagnostics
-Writes what RiptOPL noted about the pads, the drives, MMCE cards and the last launches to DIAG.TXT in the settings folder. Send it with a bug report.
-The diagnostics are in %s.
-The diagnostics could not be written to %s. Is the device write-protected?
+Die MMCE bereitet die Memory Card dieses Spiels vor (%d s). Das Spiel startet danach; START startet es sofort.
+POPSTARTER braucht Sonys POPS-Dateien, und diese fehlen: %s (in %s%s). Ohne sie zeigt das Spiel einen schwarzen Bildschirm. Trotzdem starten?
+A bis Z
+Zuletzt gespielt
+Zuletzt gespielte
+Zufälliges Spiel
+Auf dieser Seite gibt es keine Spiele zur Auswahl.
+Alle Spiele
+Liste aller Spiele
+Eine Seite listet die Spiele aller gestarteten Geräte, PS2, PS1 und Apps zusammen. Gerätetabs treten zurück, sobald ihre Spiele dort sind. Ein Spiel auf zwei Geräten zeigt den Namen jedes Geräts. L3 wechselt zwischen Alle, PS2, PS1, Apps, Favoriten und Zuletzt.
+Alle Spiele
+Favoriten
+Spiel ausblenden
+Spiel wieder anzeigen
+%s ausblenden? Es verschwindet aus jeder Liste, auch aus Alle Spiele und Favoriten. Einstellungen > Bibliothek > Listen > Ausgeblendete Spiele zeigen listet es wieder.
+Ausgeblendet: %s
+Wieder angezeigt: %s
+Die Ausblendliste konnte nicht auf das Gerät des Spiels geschrieben werden. Ist es schreibgeschützt?
+Dieses Gerät kann keine Ausblendliste speichern.
+Ausgeblendete Spiele zeigen
+Listet die mit Spiel ausblenden versteckten Spiele, damit eines über sein Menü wieder angezeigt werden kann. Jedes Gerät hat seine eigene hidden.txt.
+%s löschen? Weg: %d Spieldatei(en), %d Einstellungsdatei(en), %d Bild(er) und %d Cheatdatei(en). Bleibt: seine VMC-Spielstände.
+Eine weitere Kopie dieses Spiels ist auf diesem Gerät, daher bleiben Einstellungen, Bilder und Cheats.
+Letzte Prüfung: %s wird endgültig gelöscht und kann nicht wiederhergestellt werden. Löschen?
+Gelöscht: %s
+%s gelöscht, aber einige Einstellungs-, Bild- oder Cheatdateien konnten nicht entfernt werden.
+%s konnte nicht gelöscht werden. Ist das Gerät schreibgeschützt?
+Sonys POPS-Dateien liegen in %s. %s nach %s%s kopieren und starten?
+Kopiere %s...
+%s konnte nicht nach %s%s kopiert werden. Ist das Laufwerk voll oder schreibgeschützt?
+Laufwerksstatus
+Laufwerke werden geprüft...
+%s frei von %s (%s, %s-Cluster)
+interne HDD (exFAT)
+ein Laufwerk unbekannter Art
+Interne HDD (APA): %s frei von %s
+Memory Card %d: %d KB frei
+Noch kein Laufwerk gestartet. Starte eines auf seiner Seite oder stelle es in den Einstellungen auf Auto.
+Einstellungen: %s
+Diagnose speichern
+Schreibt, was RiptOPL über Controller, Laufwerke, MMCE-Karten und die letzten Starts notiert hat, nach DIAG.TXT im Einstellungsordner. Schick sie mit einem Fehlerbericht.
+Die Diagnose liegt in %s.
+Die Diagnose konnte nicht nach %s geschrieben werden. Ist das Gerät schreibgeschützt?
 Wie das Theme deine Spiele zeigt: List, Coverflow, PSBBN Flow oder Grid. L3 auf der Hauptseite gedrückt halten zum Wechseln. Themes ohne diese Ansicht nutzen ihre Standardansicht.
 Theme-Ansicht
-VMC %s is in %d fragments. Continue with Memory Card in slot %d?
-Back up the VMC to a PC, remove it from the device, then copy it back. If it is still fragmented, free space and retry. Never delete your only copy.
+VMC %s besteht aus %d Fragmenten. Mit der Memory Card in Slot %d fortfahren?
+Sichere die VMC auf einen PC, entferne sie vom Gerät und kopiere sie zurück. Ist sie noch fragmentiert, gib Platz frei und versuche es erneut. Lösche nie deine einzige Kopie.
 Beide
 Dieser UDPBD/UDPFS-Server ist schreibgeschützt, daher kann darauf keine VMC genutzt werden. Das Spiel speichert auf der echten Memory Card.
-In-Game Menu (Beta)
-The IGR combo pauses the game under a menu: Resume, Cheats, Exit Game, Power Off. OPL core games on a real PS2 only; where it cannot draw, the combo leaves the game as before.
-IGR Combo
-The buttons that leave a game (OPL core games). Press to record your own: hold at least 3 buttons for 3 seconds. With your own combo, the usual combos are left to the game, and only the IGR Power-Off Combo (if set) or the power button powers off.
-IGR Power-Off Combo
-Off by default. Press to record buttons that power the console off from a game (OPL core games): hold at least 3 buttons for 3 seconds. It must differ from the IGR Combo.
-Hold the buttons for your power-off combo (at least 3) for 3 seconds. Hold Triangle alone for 5 seconds to turn it off. Hold Circle alone for 5 seconds to cancel.
-The IGR Combo and the IGR Power-Off Combo must use different buttons. Nothing was changed.
-Hold the buttons for your IGR combo (at least 3) for 3 seconds. Hold Triangle alone for 5 seconds to go back to the usual combo (L1+L2+R1+R2+Start+Select). Hold Circle alone for 5 seconds to cancel.
-Back to the usual combo
-Turn off
-Grid Layout
-Covers per page in the Grid view: the theme's own, or a preset. A 16:9 picture fits more columns, and each preset shows the shape it has on the picture now. Grid (7x2) keeps its own shape.
-Compact
-Library
-Pages
-Pages gives every device its own tab. All Games List puts the games of every started device, PS2, PS1 and apps, on one page. Same setting as All Games List under Game Sources.
-Copy out as PSU
-Copies the picked save into the folder as one .psu file, the save file uLaunchELF, EMS and Apollo use. The card is not changed.
-This .psu file is cut short or is not a PS2 save.
-File Manager
-Drives
-.. (up one folder)
-Page %d of %d, %d entries
-This folder is empty.
-%s could not be opened.
-Clipboard: %d to copy
-Clipboard: %d to move
-%d marked
-Paste here
-New folder
-Open
-Copy
-Cut
-Mark
-Unmark
-Paste as PSU
-Nothing on the clipboard is a save folder (a folder with an icon.sys).
-Unpack PSU here
-Cross opens a folder, or shows what can be done with a file. Square marks it. Triangle shows what can be done with it. L1/R1 turn the page, Circle goes up a folder.
-Copies or moves what is on the clipboard into this folder. A name already here is never replaced: it is skipped and named. A save folder pasted onto a memory card goes in the card's root, and a .psu pasted onto one unpacks into its save.
-Makes a folder here, with a name you type.
-Puts the marked entries, or this one if none are marked, on the clipboard. Paste here copies them.
-Puts the marked entries, or this one if none are marked, on the clipboard. Paste here moves them; each one leaves its old place only once it is whole in the new one.
-Gives this entry a new name, typed on the keyboard.
-Deletes the marked entries, or this one if none are marked, folders with everything in them. You are asked first.
-Makes one .psu file here from each save folder on the clipboard (a folder with an icon.sys): the save file uLaunchELF, EMS and Apollo use. The saves themselves are not changed.
-Unpacks this .psu into its save folder here. On a memory card the save goes in the card's root, where games look for it.
-Opens this folder.
-Starts this ELF, the way an app on the Apps page starts.
-Marks this entry, so Copy, Cut and Delete act on every marked one. Square on a row does the same.
-Delete %s? This cannot be undone.
-Delete the %d marked entries? This cannot be undone.
-Copying %s... %d%%
-Deleting %s...
+Im-Spiel-Menü (Beta)
+Die IGR-Kombination pausiert das Spiel unter einem Menü: Fortsetzen, Cheats, Spiel beenden, Ausschalten. Nur OPL-Kern-Spiele auf einer echten PS2; wo es nicht zeichnen kann, beendet die Kombination das Spiel wie bisher.
+IGR-Kombination
+Die Tasten, die ein Spiel verlassen (OPL-Kern-Spiele). Drücken, um eine eigene aufzunehmen: mindestens 3 Tasten 3 Sekunden halten. Mit eigener Kombination bleiben die üblichen dem Spiel überlassen, und nur die IGR-Ausschaltkombination (falls gesetzt) oder die Power-Taste schaltet aus.
+IGR-Ausschaltkombination
+Standardmäßig aus. Drücken, um Tasten aufzunehmen, die die Konsole aus einem Spiel ausschalten (OPL-Kern-Spiele): mindestens 3 Tasten 3 Sekunden halten. Muss sich von der IGR-Kombination unterscheiden.
+Halte die Tasten deiner Ausschaltkombination (mindestens 3) 3 Sekunden. Halte nur Dreieck 5 Sekunden, um sie abzuschalten. Halte nur Kreis 5 Sekunden zum Abbrechen.
+IGR-Kombination und IGR-Ausschaltkombination müssen verschiedene Tasten nutzen. Nichts wurde geändert.
+Halte die Tasten deiner IGR-Kombination (mindestens 3) 3 Sekunden. Halte nur Dreieck 5 Sekunden, um zur üblichen Kombination (L1+L2+R1+R2+Start+Select) zurückzukehren. Halte nur Kreis 5 Sekunden zum Abbrechen.
+Zurück zur üblichen Kombination
+Ausschalten
+Raster-Layout
+Cover pro Seite in der Rasteransicht: die des Themes oder eine Vorgabe. Ein 16:9-Bild fasst mehr Spalten, und jede Vorgabe zeigt die Form, die sie auf dem aktuellen Bild hat. Raster (7x2) behält seine Form.
+Kompakt
+Bibliothek
+Seiten
+Seiten gibt jedem Gerät einen eigenen Tab. Liste aller Spiele zeigt die Spiele aller gestarteten Geräte, PS2, PS1 und Apps, auf einer Seite. Gleiche Einstellung wie Liste aller Spiele unter Spielquellen.
+Als PSU herauskopieren
+Kopiert den gewählten Spielstand als eine .psu-Datei in den Ordner, das Format von uLaunchELF, EMS und Apollo. Die Karte wird nicht geändert.
+Diese .psu-Datei ist abgeschnitten oder kein PS2-Spielstand.
+Dateimanager
+Laufwerke
+.. (einen Ordner höher)
+Seite %d von %d, %d Einträge
+Dieser Ordner ist leer.
+%s konnte nicht geöffnet werden.
+Zwischenablage: %d zum Kopieren
+Zwischenablage: %d zum Verschieben
+%d markiert
+Hier einfügen
+Neuer Ordner
+Öffnen
+Kopieren
+Ausschneiden
+Markieren
+Markierung aufheben
+Als PSU einfügen
+Nichts in der Zwischenablage ist ein Spielstandordner (ein Ordner mit icon.sys).
+PSU hier entpacken
+Kreuz öffnet einen Ordner oder zeigt, was mit einer Datei möglich ist. Quadrat markiert sie. Dreieck zeigt, was damit möglich ist. L1/R1 blättern, Kreis geht einen Ordner hoch.
+Kopiert oder verschiebt den Inhalt der Zwischenablage in diesen Ordner. Ein vorhandener Name wird nie ersetzt: er wird übersprungen und genannt. Ein auf eine Memory Card eingefügter Spielstandordner kommt ins Hauptverzeichnis der Karte, und eine dort eingefügte .psu wird in ihren Spielstand entpackt.
+Erstellt hier einen Ordner mit einem eingegebenen Namen.
+Legt die markierten Einträge, oder diesen, wenn keiner markiert ist, in die Zwischenablage. Hier einfügen kopiert sie.
+Legt die markierten Einträge, oder diesen, wenn keiner markiert ist, in die Zwischenablage. Hier einfügen verschiebt sie; jeder verlässt seinen alten Platz erst, wenn er am neuen vollständig ist.
+Gibt diesem Eintrag einen neuen, per Tastatur eingegebenen Namen.
+Löscht die markierten Einträge, oder diesen, wenn keiner markiert ist, Ordner samt Inhalt. Vorher wird nachgefragt.
+Erstellt hier aus jedem Spielstandordner in der Zwischenablage (ein Ordner mit icon.sys) eine .psu-Datei: das Format von uLaunchELF, EMS und Apollo. Die Spielstände selbst werden nicht geändert.
+Entpackt diese .psu hier in ihren Spielstandordner. Auf einer Memory Card kommt der Spielstand ins Hauptverzeichnis der Karte, wo Spiele ihn suchen.
+Öffnet diesen Ordner.
+Startet dieses ELF, so wie eine App auf der Apps-Seite startet.
+Markiert diesen Eintrag, damit Kopieren, Ausschneiden und Löschen auf alle markierten wirken. Quadrat auf einer Zeile tut dasselbe.
+%s löschen? Das kann nicht rückgängig gemacht werden.
+Die %d markierten Einträge löschen? Das kann nicht rückgängig gemacht werden.
+Kopiere %s... %d%%
+Lösche %s...
 %s: %s
-Something with that name is already there.
-A folder cannot go inside itself.
-That name cannot be used here.
-It could not be read.
-It could not be written. Is the drive full or write-protected?
-It could not be removed.
-Its folders go too deep.
-There is not enough memory.
-Turn on Write Operations in Settings to change files.
-An ELF on the internal HDD starts from the Apps page.
-Alternate Background
-Shows the theme's alternate background (alt= in its conf_theme.cfg) instead of its default one. Themes without one are not changed.
-Series card: the games in this series use this name by default, so saves on it can carry over between them.
-Game card: named after this game's ID.
-Generic card: shared by every game set to the same generic card.
-This Neutrino has no SMB support -- launching with the OPL core.
-Neutrino reaches SMB on port 445 only -- launching with the OPL core.
-This server does not offer SMB 3.0, which Neutrino needs -- launching with the OPL core.
-Neutrino cannot write a VMC on the SMB share -- launching with the OPL core.
-These SMB settings are beyond Neutrino's limits -- launching with the OPL core.
-The game list changed while this was open, so nothing was done. Please try again.
-Boot Theme Wait
-Seconds the start-up screen waits for your saved theme while its drive starts up. 0 = Off: the menu opens right away and your theme appears as soon as it is found.
-PS1 Duplicates
-A PS1 game that is both a POPSTARTER VCD and an Ember image. Both: two rows. Ember: the Ember one only. POPSTARTER: the VCD only. The same title, ignoring case and a leading disc ID, is the same game. Display only.
-Both
-List Title and Description
-The Title and Description from a game's CFG that a theme shows beside the game list. Theme: as the theme sets them. On: shown even if the theme turns them off. Off: hidden. The info page shows them either way.
-App Handoff Path
-Legacy: BDM apps receive massN:/...; other devices keep their normal launch paths. Typed: supported BDM apps receive usbN:/..., ataN:/..., ilinkN:/... or mx4sioN:/... when identified, otherwise massN:. Only the path passed to the app changes; ELF loading is unchanged. Per-app cfg: HANDOFFPATH=LEGACY or TYPED.
+Etwas mit diesem Namen ist schon vorhanden.
+Ein Ordner kann nicht in sich selbst.
+Dieser Name kann hier nicht verwendet werden.
+Es konnte nicht gelesen werden.
+Es konnte nicht geschrieben werden. Ist das Laufwerk voll oder schreibgeschützt?
+Es konnte nicht entfernt werden.
+Die Ordner sind zu tief verschachtelt.
+Nicht genug Speicher.
+Schalte Schreibvorgänge in den Einstellungen ein, um Dateien zu ändern.
+Ein ELF auf der internen HDD startet über die Apps-Seite.
+Alternativer Hintergrund
+Zeigt den alternativen Hintergrund des Themes (alt= in seiner conf_theme.cfg) statt des Standards. Themes ohne einen ändern sich nicht.
+Serienkarte: Die Spiele dieser Reihe nutzen standardmäßig diesen Namen, daher können Spielstände zwischen ihnen übernommen werden.
+Spielkarte: nach der ID dieses Spiels benannt.
+Allgemeine Karte: geteilt von allen Spielen, die dieselbe allgemeine Karte nutzen.
+Dieses Neutrino unterstützt kein SMB -- Start mit dem OPL-Kern.
+Neutrino erreicht SMB nur über Port 445 -- Start mit dem OPL-Kern.
+Dieser Server bietet kein SMB 3.0, das Neutrino braucht -- Start mit dem OPL-Kern.
+Neutrino kann keine VMC auf die SMB-Freigabe schreiben -- Start mit dem OPL-Kern.
+Diese SMB-Einstellungen überschreiten Neutrinos Grenzen -- Start mit dem OPL-Kern.
+Die Spieleliste hat sich geändert, während dies offen war, daher wurde nichts getan. Bitte erneut versuchen.
+Theme-Wartezeit beim Start
+Sekunden, die der Startbildschirm auf dein gespeichertes Theme wartet, während dessen Laufwerk startet. 0 = Aus: das Menü öffnet sofort und dein Theme erscheint, sobald es gefunden wird.
+PS1-Duplikate
+Ein PS1-Spiel, das sowohl ein POPSTARTER-VCD als auch ein Ember-Image ist. Beide: zwei Zeilen. Ember: nur das Ember-Spiel. POPSTARTER: nur die VCD. Gleicher Titel, ohne Groß-/Kleinschreibung und führende Disc-ID, ist dasselbe Spiel. Nur Anzeige.
+Beide
+Titel und Beschreibung in der Liste
+Titel und Beschreibung aus der CFG eines Spiels, die ein Theme neben der Spieleliste zeigt. Theme: wie das Theme es festlegt. An: auch angezeigt, wenn das Theme sie ausschaltet. Aus: verborgen. Die Infoseite zeigt sie immer.
+Pfad für Apps
+Legacy: BDM-Apps erhalten massN:/...; andere Geräte behalten ihre normalen Startpfade. Typisiert: unterstützte BDM-Apps erhalten usbN:/..., ataN:/..., ilinkN:/... oder mx4sioN:/..., wenn erkannt, sonst massN:. Nur der an die App übergebene Pfad ändert sich; das Laden des ELF bleibt gleich. cfg pro App: HANDOFFPATH=LEGACY oder TYPED.
 Legacy (mass)
-Typed (usb0:, ata0:)
-Console i.LINK ID
-Native OPL core only; Neutrino ignores it. Enter 16 hexadecimal digits in byte order. Empty or all zeros uses this console's ID. This does not change i.LINK storage hardware.
-Console i.LINK ID must be empty or exactly 16 hexadecimal digits (0-9, A-F). Settings were not saved.
-The stored Console i.LINK ID is invalid and was ignored. This game will use the real console ID.
-%d: The SMB2 driver did not load. Browsing with SMBv1 instead until the next start.
-Protocol
-Access
-SMB Version
-BDM Devices Start Mode
-      Internal HDD (exFAT)
+Typisiert (usb0:, ata0:)
+i.LINK-ID der Konsole
+Nur nativer OPL-Kern; Neutrino ignoriert sie. Gib 16 Hexadezimalziffern in Byte-Reihenfolge ein. Leer oder nur Nullen nutzt die ID dieser Konsole. Ändert keine i.LINK-Speicherhardware.
+Die i.LINK-ID der Konsole muss leer sein oder genau 16 Hexadezimalziffern (0-9, A-F) haben. Einstellungen wurden nicht gespeichert.
+Die gespeicherte i.LINK-ID der Konsole ist ungültig und wurde ignoriert. Dieses Spiel nutzt die echte Konsolen-ID.
+%d: Der SMB2-Treiber wurde nicht geladen. Bis zum nächsten Start wird mit SMBv1 gesucht.
+Protokoll
+Zugriff
+SMB-Version
+Startmodus BDM-Geräte
+      Interne HDD (exFAT)
       USB
       MX4SIO
-      PC CARD CF (experimental)
-      DESR DVR (experimental)
+      PC CARD CF (experimentell)
+      DESR DVR (experimentell)
       iLink
-Network Connectivity
-      Protocol
-Applications Page Start Mode
-Favorites Page Start Mode
-VCD Games List Settings
-Send GameID on Launch
-Disc Artwork
-Background Art
-Art Delay
-Show GameID Barcode (Pixel FX)
-Neutrino Advanced Arguments
-HDD Spindown
-BDM Cache
-HDD Cache
-SMB Cache
-Selection: Colored
-Draws the selected row in the Selected Color. Off draws it in the same color as the other rows.
-Selection: Cursor
-Draws the small bar at the left edge of the selected row. Themes that underline the row have no cursor.
-Selection: Highlight
-Draws the bar behind the selected row, or the line under it in themes that use one.
-Show Legend
-Shows the button legend at the bottom of the menu and the info page. Off hides it in every theme; the buttons still work.
-User Wallpaper
-Draws wallpaper.png from the folder your settings are saved in behind the menu pages, in any theme. 512x512 at most, 8-bit (256 colour) palette.
-Ambient Effects
-Shows the seamless crystal light scene, plus a short convergence when launching. Off keeps static backgrounds and the original launch fade.
-User Wallpaper: no wallpaper.png in the settings folder. The theme's background is shown.
-User Wallpaper: wallpaper.png must be 512x512 at most with an 8-bit (256 colour) palette. The theme's background is shown.
+Netzwerkverbindung
+      Protokoll
+Startmodus Apps-Seite
+Startmodus Favoriten-Seite
+Einstellungen VCD-Spieleliste
+GameID beim Start senden
+Disc-Bild
+Hintergrundbild
+Bildverzögerung
+GameID-Barcode zeigen (Pixel FX)
+Erweiterte Neutrino-Argumente
+HDD-Ruhezustand
+      USB, MX4SIO, iLink, UDPBD
+      Interne HDD (APA)
+      Netzwerk (SMB/NFS)
+Auswahl: farbig
+Zeichnet die gewählte Zeile in der Auswahlfarbe. Aus zeichnet sie in der Farbe der anderen Zeilen.
+Auswahl: Cursor
+Zeichnet den kleinen Balken am linken Rand der gewählten Zeile. Themes, die die Zeile unterstreichen, haben keinen Cursor.
+Auswahl: Hervorhebung
+Zeichnet den Balken hinter der gewählten Zeile oder die Linie darunter in Themes, die eine nutzen.
+Legende zeigen
+Zeigt die Tastenlegende unten im Menü und auf der Infoseite. Aus blendet sie in jedem Theme aus; die Tasten funktionieren weiter.
+Eigenes Hintergrundbild
+Zeichnet wallpaper.png aus dem Ordner deiner Einstellungen hinter die Menüseiten, in jedem Theme. Höchstens 512x512, 8-Bit-Palette (256 Farben).
+Ambient-Effekte
+Zeigt die nahtlose Kristalllicht-Szene und beim Start eine kurze Konvergenz. Aus behält statische Hintergründe und die ursprüngliche Startblende.
+Eigenes Hintergrundbild: keine wallpaper.png im Einstellungsordner. Der Theme-Hintergrund wird gezeigt.
+Eigenes Hintergrundbild: wallpaper.png darf höchstens 512x512 groß sein, mit 8-Bit-Palette (256 Farben). Der Theme-Hintergrund wird gezeigt.
       MMCE Einstellungen
-POPSTARTER connects with SMBv1 for this game. The server in POPSTARTER Network Settings must accept SMBv1.
-Exit To
-PS2 Browser: opens the Browser, keeping the card's menu program (FMCB, OSDMenu) whenever it allows. OSDSYS (Skip Update): the console menu without the card's menu program. OSDSYS (With Update): the console's own exit. BOOT choices: run the named ELF from mc0:/BOOT, then mc1:/BOOT if needed.
-OSDSYS (With Update)
-PS2 Browser
-OSDSYS (Skip Update)
-Exit RiptOPL?
-Check for Updates
-Checking for updates...
-You have the newest build (%d).
-Download it again anyway?
-Build %d is available (you have %d). Download and install it?
-Downloading the update... %d KB
-Updated to build %d. It starts the next time you open RiptOPL.
-Could not identify the running ELF for a safe update. Start it from a memory card, MMCE, USB/exFAT or a full APA partition path.
-This build has no build number to compare with the release. Download the release from GitHub instead.
-The network is in use by UDPBD or UDPFS. Choose SMB, HTTP or Off as the network protocol, restart RiptOPL, then try again.
-No network. Check the cable and the network settings.
-Set the console's clock from Date and Time in the main menu. Secure connections need it.
-GitHub secure connection failed (error %d).
-Could not write the update. Is the device full? RiptOPL was not changed.
-The download did not match the release's checksum. RiptOPL was not changed.
-Could not replace the ELF. If RiptOPL does not start, copy it to the device again.
-Could not replace the ELF or put it back. The old one is %s.BAK beside it. Rename it back with a file manager.
-Date and Time
-Sets the console's clock, in the time zone chosen in the console's System Configuration.
-Date
-Time
-The clock was not set. Check the date and try again.
-Set from Internet
-Sets the console's clock from the Internet. The Time Zone row decides how it is shown.
-Getting the time from the Internet...
-The clock was set from the Internet.
-No time server answered. Check the cable and the network settings, then try again.
-- NFS Server -
-NFS Export
-The export on the NFS server, for example /srv/ps2, or / for the whole server. RiptOPL speaks NFS version 4.0 on port 2049.
-NFS Writes
-Off: RiptOPL only reads the export, whatever the server allows, keeps game settings next to its own and uses no VMC there. On: renaming, deleting, saving and VMCs on the export, where the server allows it.
-%d: Cannot connect to NFS server. It must offer NFS version 4.0 on port 2049.
-%d: The NFS server refused this PS2.
-%d: Cannot open the NFS export. Check NFS Export and the server address.
-This Neutrino has no NFS support -- launching with the OPL core.
-Neutrino cannot write a VMC on the NFS export -- launching with the OPL core.
-These NFS settings are beyond Neutrino's limits -- launching with the OPL core.
-NFS Writes is Off, so no VMC can be used on the export. The game saves to the real memory card.
-POPSTARTER cannot launch over NFS. Use Ember, or SMB, for this game.
-NFS Writes is Off, so Ember cannot keep memory card saves in this game's folder.
+POPSTARTER verbindet sich für dieses Spiel mit SMBv1. Der Server in den POPSTARTER-Netzwerkeinstellungen muss SMBv1 akzeptieren.
+Beenden zu
+PS2-Browser: öffnet den Browser und behält das Menüprogramm der Karte (FMCB, OSDMenu), wann immer möglich. OSDSYS (Update überspringen): das Konsolenmenü ohne das Menüprogramm der Karte. OSDSYS (mit Update): der konsoleneigene Ausgang. BOOT-Optionen: startet das genannte ELF aus mc0:/BOOT, bei Bedarf dann aus mc1:/BOOT.
+OSDSYS (mit Update)
+PS2-Browser
+OSDSYS (Update überspringen)
+RiptOPL beenden?
+Nach Updates suchen
+Suche nach Updates...
+Du hast den neuesten Build (%d).
+Trotzdem erneut herunterladen?
+Build %d ist verfügbar (du hast %d). Herunterladen und installieren?
+Update wird heruntergeladen... %d KB
+Auf Build %d aktualisiert. Er startet beim nächsten Öffnen von RiptOPL.
+Das laufende ELF konnte für ein sicheres Update nicht bestimmt werden. Starte es von Memory Card, MMCE, USB/exFAT oder einem vollständigen APA-Partitionspfad.
+Dieser Build hat keine Buildnummer zum Vergleich mit dem Release. Lade das Release stattdessen von GitHub.
+Das Netzwerk wird von UDPBD oder UDPFS genutzt. Wähle SMB, HTTP oder Aus als Netzwerkprotokoll, starte RiptOPL neu und versuche es erneut.
+Kein Netzwerk. Prüfe Kabel und Netzwerkeinstellungen.
+Stelle die Konsolenuhr unter Datum und Uhrzeit im Hauptmenü. Sichere Verbindungen brauchen sie.
+Sichere Verbindung zu GitHub fehlgeschlagen (Fehler %d).
+Das Update konnte nicht geschrieben werden. Ist das Gerät voll? RiptOPL wurde nicht geändert.
+Der Download passt nicht zur Prüfsumme des Releases. RiptOPL wurde nicht geändert.
+Das ELF konnte nicht ersetzt werden. Startet RiptOPL nicht, kopiere es erneut auf das Gerät.
+Das ELF konnte weder ersetzt noch wiederhergestellt werden. Das alte ist %s.BAK daneben. Benenne es mit einem Dateimanager zurück.
+Datum und Uhrzeit
+Stellt die Konsolenuhr, in der Zeitzone aus der Systemkonfiguration der Konsole.
+Datum
+Uhrzeit
+Die Uhr wurde nicht gestellt. Prüfe das Datum und versuche es erneut.
+Aus dem Internet stellen
+Stellt die Konsolenuhr aus dem Internet. Die Zeile Zeitzone bestimmt die Anzeige.
+Zeit wird aus dem Internet geholt...
+Die Uhr wurde aus dem Internet gestellt.
+Kein Zeitserver hat geantwortet. Prüfe Kabel und Netzwerkeinstellungen und versuche es erneut.
+- NFS-Server -
+NFS-Export
+Der Export auf dem NFS-Server, zum Beispiel /srv/ps2, oder / für den ganzen Server. RiptOPL spricht NFS Version 4.0 auf Port 2049.
+NFS-Schreibzugriff
+Aus: RiptOPL liest den Export nur, egal was der Server erlaubt, hält Spieleinstellungen bei seinen eigenen und nutzt dort keine VMC. An: Umbenennen, Löschen, Speichern und VMCs auf dem Export, wo der Server es erlaubt.
+%d: Keine Verbindung zum NFS-Server. Er muss NFS Version 4.0 auf Port 2049 anbieten.
+%d: Der NFS-Server hat diese PS2 abgelehnt.
+%d: Der NFS-Export kann nicht geöffnet werden. Prüfe NFS-Export und die Serveradresse.
+Dieses Neutrino unterstützt kein NFS -- Start mit dem OPL-Kern.
+Neutrino kann keine VMC auf den NFS-Export schreiben -- Start mit dem OPL-Kern.
+Diese NFS-Einstellungen überschreiten Neutrinos Grenzen -- Start mit dem OPL-Kern.
+NFS-Schreibzugriff ist aus, daher kann keine VMC auf dem Export genutzt werden. Das Spiel speichert auf die echte Memory Card.
+POPSTARTER kann nicht über NFS starten. Nutze Ember oder SMB für dieses Spiel.
+NFS-Schreibzugriff ist aus, daher kann Ember keine Memory-Card-Spielstände im Ordner dieses Spiels behalten.
 mc?:/BOOT/BOOT2.ELF
 mc?:/BOOT/BOOT.ELF
-POPStarter uses MMCE Slot 1 while it is connected. Remove that card to launch this game from Slot 2.
-View/Filter
-Hold for Theme
-Tap for Filter
-Check for Updates needs the PS2 clock. Open Date and Time now?
-Could not connect to GitHub (error %d). Check the network's DNS and internet access.
-Could not verify GitHub's certificate (error %d). Check Date and Time in the main menu.
-GitHub returned an unusable update response (error %d).
-The GitHub update request timed out (error %d).
-Theme Settings
-Layout Settings
-Adjust Coverflow size, animation and dimming, or choose a Grid layout.
-Launch it now?
-The update is installed. Open RiptOPL again from your launcher.
-The ELF was installed, but version.txt could not be written (error %d). Check for Updates to retry only that file.
-Writing version.txt...
-Project Home:
-Time Zone
-Console follows the time zone and summer time set in the console's System Configuration. Pick another to show the clock in that zone instead.
-Console
-Summer Time
-Adds one hour to the chosen time zone.
-RetroAchievements Off
-Launch this game without RetroAchievements. The game starts as it does with RetroAchievements switched off. Other games keep it.
+POPStarter nutzt MMCE-Slot 1, solange er verbunden ist. Entferne diese Karte, um dieses Spiel von Slot 2 zu starten.
+Ansicht/Filter
+Halten für Theme
+Tippen für Filter
+Nach Updates suchen braucht die PS2-Uhr. Datum und Uhrzeit jetzt öffnen?
+Keine Verbindung zu GitHub (Fehler %d). Prüfe DNS und Internetzugang des Netzwerks.
+Das GitHub-Zertifikat konnte nicht geprüft werden (Fehler %d). Prüfe Datum und Uhrzeit im Hauptmenü.
+GitHub lieferte eine unbrauchbare Update-Antwort (Fehler %d).
+Die GitHub-Update-Anfrage hat das Zeitlimit überschritten (Fehler %d).
+Theme-Einstellungen
+Layout-Einstellungen
+Coverflow-Größe, Animation und Abdunklung anpassen oder ein Raster-Layout wählen.
+Jetzt starten?
+Das Update ist installiert. Öffne RiptOPL erneut über deinen Launcher.
+Das ELF wurde installiert, aber version.txt konnte nicht geschrieben werden (Fehler %d). Nach Updates suchen wiederholt nur diese Datei.
+Schreibe version.txt...
+Projektseite:
+Zeitzone
+Konsole folgt Zeitzone und Sommerzeit aus der Systemkonfiguration der Konsole. Wähle eine andere, um die Uhr in dieser Zone zu zeigen.
+Konsole
+Sommerzeit
+Addiert eine Stunde zur gewählten Zeitzone.
+RetroAchievements aus
+Startet dieses Spiel ohne RetroAchievements. Das Spiel startet wie mit ausgeschalteten RetroAchievements. Andere Spiele behalten sie.
+Spieleliste merken
+Ein: Dieses Gerät öffnet mit der zuletzt gespeicherten Spieleliste, seine Spiele erscheinen also schneller. Nach dem Hinzufügen oder Entfernen von Spielen am PC in der Spieleliste SELECT drücken, um das Gerät neu einzulesen. Aus (Standard): liest das Gerät bei jedem Start. Nicht genutzt, wenn die Ordneransicht an ist, außer im Netzwerk.
+      UDPBD
+      MMCE
+      Netzwerk (SMB/NFS)
+      UDPFS
+Coverform
+Gemischt zeichnet jedes Cover in seiner eigenen Box. PS2, PS1 oder APP zeichnet jedes Cover in dieser Box, das Bild passend beschnitten: bei PS2 verliert PS1-Art den Logostreifen links; bei PS1 verliert PS2-Art das Logoband oben.
+Cover-Bilder
+Normal nutzt ART/<game ID>_COV. PSBBN nutzt die quadratischen Bilder der PSBBN Art Database in ART/PSBBN/<game ID>.png, wie LUNA, und das Normal-Cover für ein Spiel ohne eines dort. Zuschneiden entfernt den Logostreifen jedes Normal-Covers und füllt damit die PS2-Box.
+Bildquelle für Apps
+Woher die APPS-Bilder kommen. App-Gerät liest sie vom Gerät, auf dem jede App liegt. Jede andere Wahl liest die Bilder aller Apps aus dem ART-Ordner dieses Geräts und startet es beim ersten Bedarf, wenn sein Startmodus Manuell ist. Ein Gerät auf Aus wird nicht gestartet: das Gerät der App wird genutzt.
+RA-Netzwerk-Gamepad (experimentell)
+Tasten aus dem PAD-Tab von xeRAbora: in diesem Menü und an Port 1 in verfolgten Spielen nach 30 Sekunden
+Netzwerk (xeRAbora)
+Installiere... (%d / %d KB)
+ELF wird fertig geschrieben...
+Der Update-Download hat vor der Installation das Zeitlimit überschritten. Starte RiptOPL neu, wenn die Konsole noch beschäftigt ist.
+Die PS2 hat eine Netzwerkadresse, konnte aber die Zeitserver nicht finden. Sie braucht einen Weg ins Internet, etwa ein Kabel zum Router oder zu einem PC, der seine Verbindung teilt. Bei statischer Adresse prüfe Gateway und DNS in den Netzwerkeinstellungen.
+POPSTARTER kann keinen Namen mit diesen Zeichen öffnen. Benenne das Spiel um.
+Geräte
+Theme & Cover
+PS2-Spiele
+PS1-Spiele
+Ton
+System
+Wie die Spielelisten aussehen und was sie zeigen, was beim Start passiert und die gespeicherten Listen.
+Welche Laufwerke, Karten und Seiten RiptOPL startet, mit welcher Seite es sich öffnet und wo auf den Laufwerken gesucht wird.
+Die eigene Adresse der PS2 und der Server, von dem ihre Netzwerkspiele kommen.
+Videomodus, Bildposition und Textgröße.
+Das Theme, Cover und Hintergründe.
+Wie PS2-Spiele gestartet werden, und der Reset im Spiel.
+POPSTARTER und Ember, die zwei Wege, PS1-Spiele zu spielen.
+Menütasten, Vibration und Controller-Optionen für Spiele.
+Menütöne, Musik und ihre Lautstärke.
+Sprache, wohin Beenden führt, die Kindersicherung und wo Einstellungen liegen.
+Listen
+Programmstart
+Gespeicherte Listen
+Startmodi
+Ordner
+Verbindung
+Diese Konsole
+Server
+Bild
+Text
+Cover
+Hintergrund
+Spielstart
+Reset im Spiel
+Treiber
+Allgemein
+Nicht gespeichert
+Ändern
+Kategorien
+Mit der aktuellen Auswahl gibt es hier nichts einzustellen.
+      Interne HDD (APA)
+Lesepuffer im Spiel
+Also update your language files to match this build?
+Could not download the language files. They were not changed.
+Updated %d of %d language files. The others could not be written.
+Neutrino reaches SMB on port 445 only. Starting Neutrino anyway; if it cannot reach the share, set the game to the OPL core.
+Neutrino cannot write a VMC on the network share. Start Neutrino without the VMC? Saves will go to the memory card.
+The release has none of your language files. They were not changed.
+Farbschema
+Setzt alle Farben darunter auf einmal. Benutzerdefiniert behält deine eigenen.
+Benutzerdefiniert
+Rot
+Grün
+Lila
+Orange
+Petrol
+Rosa
+Grau
+Ember Export
+Optional. An export with the EMBER folder for Ember PS1 games, and their ART folder: /export on the same server, or server:/export on another one (an IP address or NetBIOS name). Empty: Ember games are read from the NFS Export.
+Could not read where this game's files sit on the drive (error %d). Check the drive on the PC; launch aborted.
+Devices
+Hardware
+Ember Defaults
+Select this row, then use Left or Right to change section. Select again to return to the other controls.
+Ember Share
+Optional. A second share on the same server, with the same user and password, that holds the EMBER folder for Ember PS1 games and their ART folder. Empty: Ember games are read from the Share.
+Game patches
+The companion has no patches for this game version.
+Could not look up patches. Check the image and xeRAbora connection.
+Game patches need a local PS2 image and the OPL core.
+Patch catalog unavailable. Remove the saved patches?
+Patches saved.
+Saved patches removed.
+Could not update the saved patches.
+Saved patches skipped. Check the game version in Game patches.
+Neutrino cannot run this format. Choose <OPL> in the game's Loader Core to play without achievements.
+Neutrino ELF not found. Install the RA kit's neutrino folder or choose <OPL> to play without achievements.
+Too fragmented for the OPL core (%d fragments, limit %d) -- defragment on the PC; launch aborted.
+The game file is empty on the drive. Copy it again; launch aborted.
+Mode 9
+Seek Delay -- waits like a disc seek (100 ms) before a read that jumps, for games that crash or lose sound from fast devices. Always on for Tales of the Abyss (USA)
+Cover art is still loading. Try the update again after it finishes.
+The update could not start because the I/O queue is busy. Try again.
+PCSX2 .pnach Patches
+Apply per-ELF PCSX2 .pnach patches from PATCHES/ without a mastercode.
+Neutrino connects on port 445, not the configured SMB port. The server must offer compatible SMB on port 445. Try Neutrino anyway?
+Clock on Main Menu
+Show the date and time on the main menu. Uses the Date and Time zone. Themes place it with a DateTimeText element.
+%d: The SMB server accepts no SMB version RiptOPL speaks (2.0.2 to 3.0.2). Set its minimum to SMB2 or SMB3_00, not SMB3 (3.1.1 only).
+CRT Filter
+Draws scanlines over the menu for a CRT look on flat screens. Games are not changed.
+On, with Seconds
+Console Temperature
+Shows the console's temperature (the CD/DVD controller's sensor) in the Start menu and where the theme places it. Some consoles do not report it.
+Mode 10
+Neutrino only -- fast disc reads (-gc=0). Can help games that stutter or load slowly
+Clock
+Show the time in the Start menu, and the date and time on the main menu where the theme places it (DateTimeText). Uses the Date and Time zone.
+Keep a local copy of this language for offline use?
+Language not cached. Check free space or copy the language beside the ELF. Your selection is unchanged.
+Language saved, but its font could not be cached. Some characters may be missing offline. Copy the matching font beside the language file.
+Also copy its custom font? Choose No to save space; some characters may be missing offline.
+Menu Box
+The colour of the boxes behind menus and lists. Until you change it, it follows the Background colour. Reset Colors puts that back.
+Menu Box Opacity
+How solid the boxes behind menus and lists are. Lower lets the background show through.

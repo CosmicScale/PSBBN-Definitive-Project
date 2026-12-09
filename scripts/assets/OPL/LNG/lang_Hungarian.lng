@@ -616,8 +616,8 @@ Válasz %u ms alatt, konzol%s
 Az RA-követéshez az <OPL> mag kell -- a Neutrinós indítások sosem töltik be az ee_core-t
 Az RA-követés UDPFS-en nem érhető el -- a játékok a Neutrinón keresztül indulnak
 Az RA-követés PS1 játékoknál nem érhető el
-HDLoader games have no image file to hash
-Build the .wl in xeRAbora and place it in RA/ on the share
+A HDLoader játékoknak nincs képfájljuk, amelyből hash készülhetne
+Készítsd el a .wl fájlt a xeRAborában, és tedd a megosztás RA/ mappájába
 RetroAchievements telemetria
 RetroAchievements jelvények
 HTTP játékok
@@ -683,84 +683,84 @@ Nem sikerült beolvasni a POPS UDPFS hálózati beállításokat a memóriakárt
 A PS2 statikus IP-je, amelyet a POPS UDPFS illesztőprogram az IOP-alaphelyzetbe állítás után használ.
  (érvénytelen)
  (hiányos)
-Name each game's save folder after its disc ID, e.g. POPS/SLUS_123.45/. Copy its SLOT0/SLOT1.VMC there first.
-One save folder for all discs of a game, from POPS/DISCS_DIR.TXT on the server. Copy its SLOT0/SLOT1.VMC there first.
-Read CHEATS_WS.TXT instead of CHEATS.TXT when the game folder has one.
-Couldn't write mc?:/POPSTARTER/PATHMAP.INI (needs a POPSTARTER folder, at most 512 bytes).
+Minden játék mentési mappáját a lemezazonosítójáról nevezi el, pl. POPS/SLUS_123.45/. Előbb másold oda a SLOT0/SLOT1.VMC fájlt.
+Egy mentési mappa egy játék összes lemezéhez, a szerver POPS/DISCS_DIR.TXT fájlja alapján. Előbb másold oda a SLOT0/SLOT1.VMC fájlt.
+A CHEATS.TXT helyett a CHEATS_WS.TXT fájlt olvassa, ha a játék mappájában van ilyen.
+Nem sikerült írni: mc?:/POPSTARTER/PATHMAP.INI (POPSTARTER mappa kell, legfeljebb 512 bájt).
 A POPS UDPFS-hez a memóriakártyára telepített .udpfs illesztőprogram-pár kell. Tedd fel kézzel, vagy kapcsold be a BDMA Alkalmazás indításkor opciót.
 VMC létrehozása első indításkor
-With no card assigned to slot 1, create an 8 MB card on the game's device and assign it. Existing cards are preserved. Not available for HTTP or internal HDD games under Neutrino.
+Ha az 1. foglalathoz nincs kártya rendelve, 8 MB-os kártyát hoz létre a játék eszközén, és hozzárendeli. A meglévő kártyák megmaradnak. Neutrino alatt HTTP- és belső HDD-játékoknál nem érhető el.
 A játék VMC-jének létrehozása...
 A játék VMC-jét nem sikerült létrehozni. A játék VMC nélkül indul.
-VMC creation did not finish. Launch cancelled.
+A VMC létrehozása nem fejeződött be. Az indítás megszakítva.
 CFG címek mutatása a játéklistákban
 A fájlnév helyett minden játék CFG-jéből a Címet mutatja, és aszerint rendez. Lista frissítésekor minden CFG-t beolvas, így a listák lassabban töltenek be. Csak megjelenítés.
-This game's existing VMC cannot be used by this loader. It was preserved. Choose a card in Game Settings.
-VMC creation is still running. Stay in the menu and wait before retrying.
+A játék meglévő VMC-jét ez a betöltő nem tudja használni. Megmaradt. Válassz kártyát a Játékbeállításokban.
+A VMC létrehozása még folyamatban van. Maradj a menüben, és várj az újrapróbálás előtt.
 Logóképek
 Megmutatja a játék logóját (<ID>_LGO), ha a téma használja. Kikapcsolva az alapértelmezett képét is elrejti, de a borítókat, lemezképeket és háttereket megtartja.
 Szülői zár
 A játék indításához kérje a szülői zár jelszavát.
 Állíts be szülői zár jelszót, különben ez a játék nem lesz zárolva.
 [PS1]/[PS2] címkék mutatása
-DVR launches require the PSX-mode reset. Remove active -qb options.
-The DVR Neutrino companion is incomplete. Required file missing or path too long
-VMC %s in slot %d is outside the native core's supported disk range. Continue without this card?
-The disk layout of VMC %s in slot %d could not be verified. Continue without this card?
-VMC %s in slot %d exceeds the native core's PFS block-map limit. Continue without this card?
-VMC created, but the HDD stored it in more pieces than the native core can map, so it will be skipped at launch and the real card used instead. Free up space on the OPL partition and make it again.
-Mode 8
-Slow Reads -- Accurate Reads capped at CD speed (~900KB/s) for DVD games whose audio breaks under Mode 1
-The device's POPS folder has old BDMA drivers -- copy this release's POPS folder there.
-Game and VMC files use %d/%d fragments, exceeding Neutrino's shared limit. Skip VMC %s and use the physical Memory Card in slot %d?
-Rebuild
-Copies this card into one unbroken file the native core can use. Needs free space for one copy while it runs.
-Too fragmented for the native core
-Rebuild this VMC? Its saves are copied into a new file in one piece and checked byte by byte before it replaces the card. No backup file is made.
-VMC rebuilt in one piece.
-Not enough unbroken free space to rebuild this VMC. Nothing was changed. Free up space on the device and try again.
-The VMC could not be rebuilt. Nothing was changed.
-Rebuild cancelled. Nothing was changed.
-The VMC was copied but could not be swapped in. Your saves are in the .new file in the VMC folder -- if the card does not come back, rename that file to .bin on a PC.
-The VMC was rebuilt, but the HDD could not confirm the change was saved. Check the card's saves before relying on it.
-Select starting disc
-Disc %d: %s
-Could not read discs.txt. Use one CUE filename per line (up to 16), with all discs in the game folder.
-The selected disc's launch argument is too long. Shorten the game folder or CUE filename.
-Saves
-The saves on this card. Copy them to a folder on the drive, copy saves back in, or delete one.
-On the card
-Pick a save on the card with Up and Down, then Copy out or Delete.
-Free
-In the folder
-Pick a save folder or .psu file with Up and Down, then Copy in.
-Folder
-Copy out
-Copies the picked save into the folder, as a save folder of its own. The card is not changed.
-Copy in
-Copies the picked save folder or .psu file onto the card.
-Deletes the picked save from the card.
-%s was copied to %s.
-%s was copied onto the card.
-Delete %s from this card? This cannot be undone.
-This file is not a PS2 memory card image this can read.
-This card image has ECC data (a PCSX2 card). Its saves can be copied out, but it cannot be changed here.
-There is not enough free space on the card for this save.
-A save with that name is already there.
-This save is too big for a memory card, has more than 64 files, or has a name longer than 32 characters.
-The save could not be written. Is the drive full or write-protected?
-The card image could not be read, or its tables are damaged.
-Font Size
-Size of standard menu text. Theme fonts with other point sizes keep their original size.
-Button Glyphs
-The button pictures in hints. Theme uses the theme's own (or its glyph_set key); the others replace them on every theme.
-Built-in
-Standard
-White
-RA mark in game list
-Prefix
-Suffix
-Prefix puts "RA " before the name. Suffix puts " [RA]" after it. Both keep alphabetical order.
+A DVR-indításhoz PSX-módú újraindítás kell. Töröld az aktív -qb opciókat.
+A DVR Neutrino kiegészítő hiányos. Hiányzik egy szükséges fájl, vagy túl hosszú az elérési út
+A(z) %s VMC a(z) %d. foglalatban a natív mag által támogatott lemeztartományon kívül esik. Folytatod a kártya nélkül?
+A(z) %s VMC lemezes elrendezése a(z) %d. foglalatban nem ellenőrizhető. Folytatod a kártya nélkül?
+A(z) %s VMC a(z) %d. foglalatban túllépi a natív mag PFS blokktérkép-korlátját. Folytatod a kártya nélkül?
+A VMC elkészült, de a HDD több darabban tárolta, mint amennyit a natív mag kezelni tud, ezért indításkor kimarad, és a valódi kártya lesz használva. Szabadíts fel helyet az OPL partíción, és hozd létre újra.
+8. mód
+Lassú olvasás -- pontos olvasás CD-sebességre korlátozva (~900KB/s) azokhoz a DVD-játékokhoz, amelyek hangja az 1. módban hibás
+Az eszköz POPS mappájában régi BDMA meghajtók vannak -- másold oda ennek a kiadásnak a POPS mappáját.
+A játék- és VMC-fájlok %d/%d töredéket használnak, ami túllépi a Neutrino közös korlátját. Kihagyod a(z) %s VMC-t, és a(z) %d. foglalat fizikai memóriakártyáját használod?
+Újraépítés
+A kártyát egyetlen összefüggő fájlba másolja, amelyet a natív mag használni tud. Futás közben egy másolatnyi szabad hely kell.
+Túl töredezett a natív maghoz
+Újraépíted ezt a VMC-t? A mentések egy darabban kerülnek egy új fájlba, és bájtról bájtra ellenőrzi őket, mielőtt lecserélné a kártyát. Biztonsági másolat nem készül.
+A VMC egy darabban újraépítve.
+Nincs elég összefüggő szabad hely a VMC újraépítéséhez. Semmi sem változott. Szabadíts fel helyet az eszközön, és próbáld újra.
+A VMC nem építhető újra. Semmi sem változott.
+Az újraépítés megszakítva. Semmi sem változott.
+A VMC átmásolódott, de nem cserélhető be. A mentéseid a VMC mappa .new fájljában vannak -- ha a kártya nem tér vissza, PC-n nevezd át a fájlt .bin-re.
+A VMC újraépült, de a HDD nem tudta megerősíteni a mentést. Ellenőrizd a kártya mentéseit, mielőtt számítanál rá.
+Kezdőlemez kiválasztása
+%d. lemez: %s
+A discs.txt nem olvasható. Soronként egy CUE fájlnevet adj meg (legfeljebb 16), minden lemez a játék mappájában legyen.
+A kiválasztott lemez indítási argumentuma túl hosszú. Rövidítsd a játék mappáját vagy a CUE fájlnevet.
+Mentések
+A kártyán lévő mentések. Másold őket a meghajtó egy mappájába, másolj vissza mentéseket, vagy törölj egyet.
+A kártyán
+Válassz mentést a kártyán Balra és Jobbra gombbal, majd Kimásolás vagy Törlés.
+Szabad
+A mappában
+Válassz mentési mappát vagy .psu fájlt Balra és Jobbra gombbal, majd Bemásolás.
+Mappa
+Kimásolás
+A kiválasztott mentést saját mentési mappaként a mappába másolja. A kártya nem változik.
+Bemásolás
+A kiválasztott mentési mappát vagy .psu fájlt a kártyára másolja.
+Törli a kiválasztott mentést a kártyáról.
+%s átmásolva ide: %s.
+%s a kártyára másolva.
+Törlöd a(z) %s mentést erről a kártyáról? Nem vonható vissza.
+Ez a fájl nem olvasható PS2 memóriakártya-kép.
+Ez a kártyakép ECC-adatot tartalmaz (PCSX2-kártya). A mentések kimásolhatók, de itt nem módosítható.
+Nincs elég szabad hely a kártyán ehhez a mentéshez.
+Már van ilyen nevű mentés.
+Ez a mentés túl nagy egy memóriakártyához, több mint 64 fájlja van, vagy a neve hosszabb 32 karakternél.
+A mentés nem írható. Megtelt vagy írásvédett a meghajtó?
+A kártyakép nem olvasható, vagy a táblái sérültek.
+Betűméret
+A szokásos menüszöveg mérete. A más pontméretű témabetűk megtartják eredeti méretüket.
+Gombikonok
+A gombok képei a súgókban. A Téma a téma sajátját használja (vagy a glyph_set kulcsát); a többi minden témában lecseréli őket.
+Beépített
+Normál
+Fehér
+RA jel a játéklistában
+Előtag
+Utótag
+Az Előtag "RA " jelet tesz a név elé. Az Utótag " [RA]" jelet tesz utána. Mindkettő megtartja az ábécérendet.
 3D mentésikonok
 A kiválasztott játék mentésikonját forogva mutatja ott, ahol a téma helyet ad neki. Előbb a játék saját VMC-jét olvassa, aztán a memóriakártyákat.
 A hálózati protokoll újraindítás után változik. Mented a beállításokat, és most újraindítod az OPL-t?
@@ -776,7 +776,7 @@ A routered címe, általában ugyanazzal az első három számmal, .1-re végző
 A DNS szerver címe. Általában ugyanaz, mint az átjáró.
 A PC elérése az IP-címével vagy a NetBIOS (számítógép-) nevével.
 A játékaidat megosztó PC: az IP-címe, vagy a számítógép neve, ha a Címtípus NetBIOS.
-The PC's SMB port. Windows, Samba and a NAS use 445. PS2 Servers: the port its card shows. Select it, then press Triangle to type the number.
+A PC SMB portja. Windows, Samba és NAS: 445. PS2 Servers: a kártyáján látható port. Jelöld ki, majd nyomd meg a Háromszöget a szám beírásához.
 SMB felhasználónév. A legtöbb megosztásnál a guest működik.
 A HTTP játékszerver IP-címe.
 A port, amelyen a HTTP játékszerver figyel.
@@ -840,10 +840,10 @@ Engedélyezi a játékok átnevezését és törlését, valamint VMC-k létreho
 Fejlesztői segítség: színes képernyők a játék indulása közben, és képbetöltési számlálók a menüben.
 Az USB, MX4SIO, iLink és exFAT meghajtók azon almappája, amely a játékmappákat tartalmazza. Üresen a meghajtó gyökerét használja.
 Az SMB megosztás azon almappája, amely a játékmappákat tartalmazza. Üresen a megosztás gyökerét használja.
-Megjegyzi az APA HDD játéklistáját a későbbi beolvasások gyorsításához.
-Előreolvasó gyorsítótár USB-hez és más BDM meghajtókhoz játék közben. A nagyobb simábbá teheti az adatfolyamot, de több memóriát használ.
-Előreolvasó gyorsítótár a belső HDD-hez játék közben.
-Előreolvasó gyorsítótár az SMB-hez játék közben.
+Be: a belső HDD a legutóbb mentett játéklistával nyílik meg, így a játékai hamarabb megjelennek. Ha PC-n játékokat adott hozzá vagy törölt, nyomja meg a SELECT gombot a játéklistában a meghajtó újraolvasásához. Ki (alapértelmezett): minden induláskor beolvassa a meghajtót.
+Csak játék futása közben számít, a játéklistákhoz nincs köze. A játék kis lemezolvasásai egy ennyi 2 KB-os blokkból álló pufferből jönnek (16 = 32 KB). A belső HDD (exFAT), a PC CARD CF és az UDPFS is ezt használja. A 0 kikapcsolja. Hagyja 16 értéken, hacsak egy játék nem működik rosszul.
+Csak játék futása közben számít, a játéklistákhoz nincs köze. A játék kis lemezolvasásai egy ennyi 2 KB-os blokkból álló pufferből jönnek (8 = 16 KB). A 0 kikapcsolja. Hagyja 8 értéken, hacsak egy játék nem működik rosszul.
+Csak játék futása közben számít, a játéklistákhoz nincs köze. A játék kis lemezolvasásai egy ennyi 2 KB-os blokkból álló pufferből jönnek (16 = 32 KB). A 0 kikapcsolja. Hagyja 16 értéken, hacsak egy játék nem működik rosszul.
 A játék magja ott, ahol mindkettő támogatott. Az SMB/HTTP csak <OPL>. Az alapértelmezett a Játékindítást követi. UDPFS/UDPBD esetén az alapértelmezett a Neutrino.
 A belső HDD átviteli módja ehhez a játékhoz. Csökkentsd, ha a játék akad vagy lefagy.
 Lemezazonosító DNAS online játékokhoz. A Betöltés lemezről az eredeti lemezről olvassa be.
@@ -895,7 +895,7 @@ PC CARD CF játékok
 A CF nem érhető el: korai japán PC CARD-os PS2, kompatibilis kártya és aktív DEV9/HDD/hálózati illesztőprogram hiánya kell hozzá.
 A CF jelenleg csak natív PS2 játékokat támogat. A CF-es VMC, a PS1 betöltés és a hálózati teljesítmények nem érhetők el.
 Kísérleti DESR DVR ISO felderítés. Bekapcsolt HDD forrás kell hozzá; a játékindításhoz külső, DVR-képes Neutrino kell.
-DVR launch selects its own backend. Remove -bsd= and -bsdfs= from global and per-game Neutrino arguments.
+A DVR-indítás saját háttérrendszert választ. Töröld a -bsd= és -bsdfs= opciót a globális és játékonkénti Neutrino-argumentumokból.
 A kontroller-emuláció Neutrinóval nem érhető el. Használj PS2 kontrollert vagy olyan forrást, amely támogatja az <OPL> magot.
 RA mód
 Válaszd ki a PC-s klienst. Alapértelmezés a Xerabora; a Caduceus előbb a bejelentkezett munkamenetét ellenőrzi.
@@ -943,265 +943,389 @@ A xeRAbora nem ismeri ezt a képet. Előbb futtasd az RA játéktámogatás-elle
 Ezt a játékot a főmenü RetroAchievements könyvtárában böngészd.
 Még nincs a RetroAchievements könyvtáradban. Állítsd be a konzol óráját a rendszerbeállításokban, hogy lásd a teljes listáját, vagy játssz vele egyszer teljesítményekkel.
 A Neutrino RA ennél az indításnál nem érhető el. Ellenőrizd az RA futtatókörnyezetet, a segédprogram IP-jét és a mentett figyelési listát. Teljesítmények nélkül indul.
+A Neutrino nem követi az achievementeket HDD (HD Loader) játékoknál. Indítás achievementek nélkül. Az OPL mag követi őket.
 A PS1 teljesítményekhez USB-s VCD kell a POPStarteren keresztül
 Az előző PS1 teljesítménymodul nem távolítható el
 A PS1 teljesítmények nem készíthetők elő. Őrizd meg vagy helyezd át a POPS/MODULE_9.IRX fájlt, és ellenőrizd az eszköz írási jogát.
 Nem használt RiptOPL RA modul: POPS/MODULE_9.IRX. Törlöd a tiszta indításhoz?
 A nem használt RA modul nem törölhető.
 Így is folytatod? Egy ottmaradt RA modul elavult telemetriát futtathat. A Nem megszakítja az indítást.
-The MMCE is getting this game's memory card ready (%d s). The game starts when it is done; START starts it now.
-POPSTARTER needs Sony's POPS files and these are missing: %s (in %s%s). Without them the game shows a black screen. Launch anyway?
-A to Z
-Last played
-Showing recently played
-Random Game
-No games on this page to pick from.
-All Games
-All Games List
-One page lists the games of every started device, PS2, PS1 and apps together. Device tabs step aside once their games are on it. A game on two devices shows each device's name. L3 cycles All, PS2, PS1, Apps, Favorites and Recent.
-Showing all games
-Showing favorites
-Hide Game
-Show Game Again
-Hide %s? It leaves every list, All Games and Favorites too. Settings > Game Sources > Show Hidden Games lists it again.
-Hidden: %s
-Shown again: %s
-The hidden list could not be written to the game's device. Is it write-protected?
-This device cannot keep a hidden list.
-Show Hidden Games
-Lists the games hidden with Hide Game, so one can be shown again from its menu. Each device keeps its own hidden.txt.
-Delete %s? Goes: %d game file(s), %d settings file(s), %d art image(s) and %d cheat file(s). Kept: its VMC saves.
-Another copy of this game is on this device, so its settings, art and cheats stay.
-Last check: %s is deleted for good and cannot be brought back. Delete it?
-Deleted: %s
-Deleted %s, but some of its settings, art or cheat files could not be removed.
-%s could not be deleted. Is the device write-protected?
-Sony's POPS files are in %s. Copy %s to %s%s and launch?
-Copying %s...
-%s could not be copied to %s%s. Is the drive full or write-protected?
-Drive Status
-Looking at the drives...
-%s free of %s (%s, %s clusters)
-internal HDD (exFAT)
-a drive of unknown kind
-Internal HDD (APA): %s free of %s
-Memory card %d: %d KB free
-No drive is started yet. Start one from its page, or set it to Auto in Settings.
-Settings: %s
-Save Diagnostics
-Writes what RiptOPL noted about the pads, the drives, MMCE cards and the last launches to DIAG.TXT in the settings folder. Send it with a bug report.
-The diagnostics are in %s.
-The diagnostics could not be written to %s. Is the device write-protected?
+Az MMCE előkészíti a játék memóriakártyáját (%d mp). A játék utána indul; a START most elindítja.
+A POPSTARTER-nek kellenek a Sony POPS fájljai, és ezek hiányoznak: %s (itt: %s%s). Nélkülük a játék fekete képernyőt mutat. Mégis indítod?
+A-tól Z-ig
+Utoljára játszott
+Nemrég játszottak
+Véletlen játék
+Ezen az oldalon nincs választható játék.
+Minden játék
+Összes játék listája
+Egy oldal sorolja fel minden elindított eszköz játékait: PS2, PS1 és alkalmazások együtt. Az eszközfülek eltűnnek, ha játékaik már itt vannak. A két eszközön lévő játék mindkét eszköz nevét mutatja. Az L3 vált: Mind, PS2, PS1, Alkalmazások, Kedvencek, Legutóbbiak.
+Minden játék
+Kedvencek
+Játék elrejtése
+Játék megjelenítése újra
+Elrejted: %s? Eltűnik minden listából, a Minden játék és a Kedvencek közül is. Beállítások > Könyvtár > Listák > Rejtett játékok mutatása újra felsorolja.
+Elrejtve: %s
+Újra látható: %s
+A rejtett lista nem írható a játék eszközére. Írásvédett?
+Ez az eszköz nem tud rejtett listát tárolni.
+Rejtett játékok mutatása
+Felsorolja a Játék elrejtése funkcióval elrejtett játékokat, így a menüjükből újra megjeleníthetők. Minden eszköz saját hidden.txt fájlt tart.
+Törlöd: %s? Törlődik: %d játékfájl, %d beállításfájl, %d borítókép és %d csalásfájl. Megmarad: a VMC-mentései.
+Ennek a játéknak van egy másik példánya ezen az eszközön, ezért beállításai, képei és csalásai megmaradnak.
+Utolsó ellenőrzés: %s véglegesen törlődik, és nem hozható vissza. Törlöd?
+Törölve: %s
+%s törölve, de néhány beállítás-, kép- vagy csalásfájlja nem távolítható el.
+%s nem törölhető. Írásvédett az eszköz?
+A Sony POPS fájljai itt vannak: %s. Átmásolod a(z) %s fájlt ide: %s%s, és indítod?
+%s másolása...
+%s nem másolható ide: %s%s. Megtelt vagy írásvédett a meghajtó?
+Meghajtók állapota
+Meghajtók vizsgálata...
+%s szabad / %s (%s, %s klaszter)
+belső HDD (exFAT)
+ismeretlen típusú meghajtó
+Belső HDD (APA): %s szabad / %s
+%d. memóriakártya: %d KB szabad
+Még nincs elindított meghajtó. Indíts el egyet az oldaláról, vagy állítsd Automatikusra a Beállításokban.
+Beállítások: %s
+Diagnosztika mentése
+A beállítások mappájában lévő DIAG.TXT fájlba írja, amit a RiptOPL a kontrollerekről, meghajtókról, MMCE-kártyákról és a legutóbbi indításokról feljegyzett. Küldd el hibajelentéssel.
+A diagnosztika itt van: %s.
+A diagnosztika nem írható ide: %s. Írásvédett az eszköz?
 Hogyan jeleníti meg a téma a játékaidat: List, Coverflow, PSBBN Flow vagy Grid. Váltáshoz tartsd lenyomva az L3-at a főoldalon. Az ilyen nézet nélküli témák az alapértelmezett nézetüket használják.
 Téma nézete
-VMC %s is in %d fragments. Continue with Memory Card in slot %d?
-Back up the VMC to a PC, remove it from the device, then copy it back. If it is still fragmented, free space and retry. Never delete your only copy.
+A(z) %s VMC %d töredékből áll. Folytatod a(z) %d. foglalat memóriakártyájával?
+Mentsd a VMC-t PC-re, töröld az eszközről, majd másold vissza. Ha még mindig töredezett, szabadíts fel helyet, és próbáld újra. Soha ne töröld az egyetlen példányt.
 Mindkettő
 Ez az UDPBD/UDPFS szerver csak olvasható, ezért VMC nem használható rajta. A játék a valódi memóriakártyára ment.
-In-Game Menu (Beta)
-The IGR combo pauses the game under a menu: Resume, Cheats, Exit Game, Power Off. OPL core games on a real PS2 only; where it cannot draw, the combo leaves the game as before.
-IGR Combo
-The buttons that leave a game (OPL core games). Press to record your own: hold at least 3 buttons for 3 seconds. With your own combo, the usual combos are left to the game, and only the IGR Power-Off Combo (if set) or the power button powers off.
-IGR Power-Off Combo
-Off by default. Press to record buttons that power the console off from a game (OPL core games): hold at least 3 buttons for 3 seconds. It must differ from the IGR Combo.
-Hold the buttons for your power-off combo (at least 3) for 3 seconds. Hold Triangle alone for 5 seconds to turn it off. Hold Circle alone for 5 seconds to cancel.
-The IGR Combo and the IGR Power-Off Combo must use different buttons. Nothing was changed.
-Hold the buttons for your IGR combo (at least 3) for 3 seconds. Hold Triangle alone for 5 seconds to go back to the usual combo (L1+L2+R1+R2+Start+Select). Hold Circle alone for 5 seconds to cancel.
-Back to the usual combo
-Turn off
-Grid Layout
-Covers per page in the Grid view: the theme's own, or a preset. A 16:9 picture fits more columns, and each preset shows the shape it has on the picture now. Grid (7x2) keeps its own shape.
-Compact
-Library
-Pages
-Pages gives every device its own tab. All Games List puts the games of every started device, PS2, PS1 and apps, on one page. Same setting as All Games List under Game Sources.
-Copy out as PSU
-Copies the picked save into the folder as one .psu file, the save file uLaunchELF, EMS and Apollo use. The card is not changed.
-This .psu file is cut short or is not a PS2 save.
-File Manager
-Drives
-.. (up one folder)
-Page %d of %d, %d entries
-This folder is empty.
-%s could not be opened.
-Clipboard: %d to copy
-Clipboard: %d to move
-%d marked
-Paste here
-New folder
-Open
-Copy
-Cut
-Mark
-Unmark
-Paste as PSU
-Nothing on the clipboard is a save folder (a folder with an icon.sys).
-Unpack PSU here
-Cross opens a folder, or shows what can be done with a file. Square marks it. Triangle shows what can be done with it. L1/R1 turn the page, Circle goes up a folder.
-Copies or moves what is on the clipboard into this folder. A name already here is never replaced: it is skipped and named. A save folder pasted onto a memory card goes in the card's root, and a .psu pasted onto one unpacks into its save.
-Makes a folder here, with a name you type.
-Puts the marked entries, or this one if none are marked, on the clipboard. Paste here copies them.
-Puts the marked entries, or this one if none are marked, on the clipboard. Paste here moves them; each one leaves its old place only once it is whole in the new one.
-Gives this entry a new name, typed on the keyboard.
-Deletes the marked entries, or this one if none are marked, folders with everything in them. You are asked first.
-Makes one .psu file here from each save folder on the clipboard (a folder with an icon.sys): the save file uLaunchELF, EMS and Apollo use. The saves themselves are not changed.
-Unpacks this .psu into its save folder here. On a memory card the save goes in the card's root, where games look for it.
-Opens this folder.
-Starts this ELF, the way an app on the Apps page starts.
-Marks this entry, so Copy, Cut and Delete act on every marked one. Square on a row does the same.
-Delete %s? This cannot be undone.
-Delete the %d marked entries? This cannot be undone.
-Copying %s... %d%%
-Deleting %s...
+Játékon belüli menü (béta)
+Az IGR kombináció szünetelteti a játékot egy menü alatt: Folytatás, Csalások, Kilépés, Kikapcsolás. Csak OPL mag játékok valódi PS2-n; ahol nem tud rajzolni, a kombináció a korábbiak szerint lép ki.
+IGR kombináció
+A gombok, amelyekkel kilépsz a játékból (OPL mag játékok). Nyomd meg a saját rögzítéséhez: tarts lenyomva legalább 3 gombot 3 másodpercig. Saját kombinációval a szokásosak a játéké maradnak, és csak az IGR kikapcsoló kombináció (ha be van állítva) vagy a bekapcsológomb kapcsol ki.
+IGR kikapcsoló kombináció
+Alapból ki. Nyomd meg a gombok rögzítéséhez, amelyek játékból kikapcsolják a konzolt (OPL mag játékok): tarts lenyomva legalább 3 gombot 3 másodpercig. Különböznie kell az IGR kombinációtól.
+Tartsd lenyomva a kikapcsoló kombináció gombjait (legalább 3) 3 másodpercig. A Háromszöget egyedül 5 másodpercig tartva kikapcsolod. A Kört egyedül 5 másodpercig tartva megszakítod.
+Az IGR kombinációnak és az IGR kikapcsoló kombinációnak eltérő gombokat kell használnia. Semmi sem változott.
+Tartsd lenyomva az IGR kombináció gombjait (legalább 3) 3 másodpercig. A Háromszöget egyedül 5 másodpercig tartva visszaállsz a szokásosra (L1+L2+R1+R2+Start+Select). A Kört egyedül 5 másodpercig tartva megszakítod.
+Vissza a szokásos kombinációra
+Kikapcsolás
+Rács elrendezés
+Borítók oldalanként a Rács nézetben: a témáé vagy egy előbeállítás. 16:9 képen több oszlop fér el, és minden előbeállítás a mostani kép szerinti alakját mutatja. A Rács (7x2) megtartja saját alakját.
+Tömör
+Könyvtár
+Oldalak
+Az Oldalak minden eszköznek saját fület ad. Az Összes játék listája minden elindított eszköz játékait (PS2, PS1, alkalmazások) egy oldalra teszi. Ugyanaz, mint az Összes játék listája a Játékforrásoknál.
+Kimásolás PSU-ként
+A kiválasztott mentést egyetlen .psu fájlként másolja a mappába; ezt a mentésfájlt használja a uLaunchELF, az EMS és az Apollo. A kártya nem változik.
+Ez a .psu fájl csonka, vagy nem PS2-mentés.
+Fájlkezelő
+Meghajtók
+.. (egy mappával feljebb)
+%d. oldal / %d, %d elem
+Ez a mappa üres.
+%s nem nyitható meg.
+Vágólap: %d másolandó
+Vágólap: %d áthelyezendő
+%d kijelölve
+Beillesztés ide
+Új mappa
+Megnyitás
+Másolás
+Kivágás
+Kijelölés
+Kijelölés törlése
+Beillesztés PSU-ként
+A vágólapon semmi sem mentési mappa (icon.sys fájlt tartalmazó mappa).
+PSU kibontása ide
+A Kereszt megnyit egy mappát, vagy megmutatja, mit lehet tenni egy fájllal. A Négyzet kijelöli. A Háromszög megmutatja, mit lehet vele tenni. L1/R1 lapoz, a Kör egy mappával feljebb lép.
+A vágólap tartalmát ebbe a mappába másolja vagy helyezi át. A már meglévő név sosem cserélődik: kimarad, és megnevezi. A memóriakártyára illesztett mentési mappa a kártya gyökerébe kerül, a .psu pedig mentéssé bomlik ki.
+Mappát hoz létre itt, a beírt névvel.
+A kijelölt elemeket, vagy ha nincs kijelölés, ezt, a vágólapra teszi. A Beillesztés ide átmásolja őket.
+A kijelölt elemeket, vagy ha nincs kijelölés, ezt, a vágólapra teszi. A Beillesztés ide áthelyezi őket; mindegyik csak akkor hagyja el régi helyét, ha az újon már teljes.
+Új nevet ad ennek az elemnek, a billentyűzeten beírva.
+Törli a kijelölt elemeket, vagy ha nincs kijelölés, ezt; a mappákat teljes tartalmukkal. Előbb megkérdezi.
+Egy .psu fájlt készít itt a vágólap minden mentési mappájából (icon.sys fájlt tartalmazó mappa): ezt a mentésfájlt használja a uLaunchELF, az EMS és az Apollo. Maguk a mentések nem változnak.
+Ezt a .psu fájlt ide bontja ki mentési mappaként. Memóriakártyán a mentés a kártya gyökerébe kerül, ahol a játékok keresik.
+Megnyitja ezt a mappát.
+Elindítja ezt az ELF-et, ahogy az Alkalmazások oldal egy alkalmazást.
+Kijelöli ezt az elemet, így a Másolás, Kivágás és Törlés minden kijelöltre hat. A Négyzet egy soron ugyanezt teszi.
+Törlöd: %s? Nem vonható vissza.
+Törlöd a(z) %d kijelölt elemet? Nem vonható vissza.
+%s másolása... %d%%
+%s törlése...
 %s: %s
-Something with that name is already there.
-A folder cannot go inside itself.
-That name cannot be used here.
-It could not be read.
-It could not be written. Is the drive full or write-protected?
-It could not be removed.
-Its folders go too deep.
-There is not enough memory.
-Turn on Write Operations in Settings to change files.
-An ELF on the internal HDD starts from the Apps page.
-Alternate Background
-Shows the theme's alternate background (alt= in its conf_theme.cfg) instead of its default one. Themes without one are not changed.
-Series card: the games in this series use this name by default, so saves on it can carry over between them.
-Game card: named after this game's ID.
-Generic card: shared by every game set to the same generic card.
-This Neutrino has no SMB support -- launching with the OPL core.
-Neutrino reaches SMB on port 445 only -- launching with the OPL core.
-This server does not offer SMB 3.0, which Neutrino needs -- launching with the OPL core.
-Neutrino cannot write a VMC on the SMB share -- launching with the OPL core.
-These SMB settings are beyond Neutrino's limits -- launching with the OPL core.
-The game list changed while this was open, so nothing was done. Please try again.
-Boot Theme Wait
-Seconds the start-up screen waits for your saved theme while its drive starts up. 0 = Off: the menu opens right away and your theme appears as soon as it is found.
-PS1 Duplicates
-A PS1 game that is both a POPSTARTER VCD and an Ember image. Both: two rows. Ember: the Ember one only. POPSTARTER: the VCD only. The same title, ignoring case and a leading disc ID, is the same game. Display only.
-Both
-List Title and Description
-The Title and Description from a game's CFG that a theme shows beside the game list. Theme: as the theme sets them. On: shown even if the theme turns them off. Off: hidden. The info page shows them either way.
-App Handoff Path
-Legacy: BDM apps receive massN:/...; other devices keep their normal launch paths. Typed: supported BDM apps receive usbN:/..., ataN:/..., ilinkN:/... or mx4sioN:/... when identified, otherwise massN:. Only the path passed to the app changes; ELF loading is unchanged. Per-app cfg: HANDOFFPATH=LEGACY or TYPED.
-Legacy (mass)
-Typed (usb0:, ata0:)
-Console i.LINK ID
-Native OPL core only; Neutrino ignores it. Enter 16 hexadecimal digits in byte order. Empty or all zeros uses this console's ID. This does not change i.LINK storage hardware.
-Console i.LINK ID must be empty or exactly 16 hexadecimal digits (0-9, A-F). Settings were not saved.
-The stored Console i.LINK ID is invalid and was ignored. This game will use the real console ID.
-%d: The SMB2 driver did not load. Browsing with SMBv1 instead until the next start.
-Protocol
-Access
-SMB Version
-BDM Devices Start Mode
-      Internal HDD (exFAT)
+Már van ilyen nevű elem.
+Egy mappa nem kerülhet önmagába.
+Ez a név itt nem használható.
+Nem olvasható.
+Nem írható. Megtelt vagy írásvédett a meghajtó?
+Nem távolítható el.
+A mappái túl mélyre nyúlnak.
+Nincs elég memória.
+Kapcsold be az Írási műveleteket a Beállításokban a fájlok módosításához.
+A belső HDD-n lévő ELF az Alkalmazások oldalról indul.
+Alternatív háttér
+A téma alternatív hátterét mutatja (alt= a conf_theme.cfg fájlban) az alapértelmezett helyett. Az ilyet nem tartalmazó témák nem változnak.
+Sorozatkártya: a sorozat játékai alapból ezt a nevet használják, így a rajta lévő mentések átvihetők közöttük.
+Játékkártya: a játék azonosítójáról elnevezve.
+Általános kártya: minden azonos általános kártyára állított játék közösen használja.
+Ennek a Neutrinónak nincs SMB-támogatása -- indítás az OPL maggal.
+A Neutrino csak a 445-ös porton éri el az SMB-t -- indítás az OPL maggal.
+Ez a szerver nem kínál SMB 3.0-t, ami a Neutrinónak kell -- indítás az OPL maggal.
+A Neutrino nem tud VMC-t írni az SMB-megosztásra -- indítás az OPL maggal.
+Ezek az SMB-beállítások túllépik a Neutrino korlátait -- indítás az OPL maggal.
+A játéklista megváltozott, amíg ez nyitva volt, ezért nem történt semmi. Próbáld újra.
+Várakozás a témára indításkor
+Hány másodpercig vár az indítóképernyő a mentett témára, amíg a meghajtója elindul. 0 = Ki: a menü azonnal megnyílik, és a téma megjelenik, amint megtalálja.
+PS1 duplikátumok
+PS1 játék, amely POPSTARTER VCD és Ember kép is. Mindkettő: két sor. Ember: csak az Ember. POPSTARTER: csak a VCD. Ugyanaz a cím (kis-nagybetű és kezdő lemezazonosító nélkül) ugyanaz a játék. Csak megjelenítés.
+Mindkettő
+Cím és leírás a listában
+A játék CFG-jéből származó Cím és Leírás, amelyet a téma a játéklista mellett mutat. Téma: ahogy a téma beállítja. Be: akkor is látszik, ha a téma kikapcsolja. Ki: rejtett. Az infóoldal mindenképp mutatja.
+Alkalmazásnak átadott útvonal
+Régi: a BDM-alkalmazások massN:/... utat kapnak; más eszközök a szokásos indítási útjukat. Típusos: a támogatott BDM-alkalmazások usbN:/..., ataN:/..., ilinkN:/... vagy mx4sioN:/... utat kapnak, ha azonosítható, különben massN:. Csak az átadott út változik; az ELF betöltése nem. Alkalmazásonkénti cfg: HANDOFFPATH=LEGACY vagy TYPED.
+Régi (mass)
+Típusos (usb0:, ata0:)
+Konzol i.LINK azonosító
+Csak a natív OPL mag; a Neutrino figyelmen kívül hagyja. Adj meg 16 hexadecimális számjegyet bájtsorrendben. Üres vagy csupa nulla esetén e konzol azonosítója. Az i.LINK tárolóhardvert nem változtatja meg.
+A konzol i.LINK azonosítója üres vagy pontosan 16 hexadecimális számjegy (0-9, A-F) lehet. A beállítások nem lettek mentve.
+A tárolt konzol i.LINK azonosító érvénytelen, figyelmen kívül maradt. Ez a játék a valódi konzolazonosítót használja.
+%d: Az SMB2 meghajtó nem töltődött be. Böngészés SMBv1-gyel a következő indításig.
+Protokoll
+Hozzáférés
+SMB verzió
+BDM eszközök indítási módja
+      Belső HDD (exFAT)
       USB
       MX4SIO
-      PC CARD CF (experimental)
-      DESR DVR (experimental)
+      PC CARD CF (kísérleti)
+      DESR DVR (kísérleti)
       iLink
-Network Connectivity
-      Protocol
-Applications Page Start Mode
-Favorites Page Start Mode
-VCD Games List Settings
-Send GameID on Launch
-Disc Artwork
-Background Art
-Art Delay
-Show GameID Barcode (Pixel FX)
-Neutrino Advanced Arguments
-HDD Spindown
-BDM Cache
-HDD Cache
-SMB Cache
-Selection: Colored
-Draws the selected row in the Selected Color. Off draws it in the same color as the other rows.
-Selection: Cursor
-Draws the small bar at the left edge of the selected row. Themes that underline the row have no cursor.
-Selection: Highlight
-Draws the bar behind the selected row, or the line under it in themes that use one.
-Show Legend
-Shows the button legend at the bottom of the menu and the info page. Off hides it in every theme; the buttons still work.
-User Wallpaper
-Draws wallpaper.png from the folder your settings are saved in behind the menu pages, in any theme. 512x512 at most, 8-bit (256 colour) palette.
-Ambient Effects
-Shows the seamless crystal light scene, plus a short convergence when launching. Off keeps static backgrounds and the original launch fade.
-User Wallpaper: no wallpaper.png in the settings folder. The theme's background is shown.
-User Wallpaper: wallpaper.png must be 512x512 at most with an 8-bit (256 colour) palette. The theme's background is shown.
+Hálózati kapcsolat
+      Protokoll
+Alkalmazások oldal indítási módja
+Kedvencek oldal indítási módja
+VCD játéklista beállításai
+GameID küldése indításkor
+Lemezkép
+Háttérkép
+Kép késleltetése
+GameID vonalkód mutatása (Pixel FX)
+Neutrino haladó argumentumok
+HDD leállítása
+      USB, MX4SIO, iLink, UDPBD
+      Belső HDD (APA)
+      Hálózat (SMB/NFS)
+Kijelölés: színes
+A kijelölt sort a Kijelölés színével rajzolja. Kikapcsolva a többi sor színével.
+Kijelölés: kurzor
+A kis sávot rajzolja a kijelölt sor bal szélén. Az aláhúzó témákban nincs kurzor.
+Kijelölés: kiemelés
+A sávot rajzolja a kijelölt sor mögé, vagy a vonalat alá az ilyet használó témákban.
+Jelmagyarázat mutatása
+A gombmagyarázatot mutatja a menü és az infóoldal alján. Kikapcsolva minden témában rejtett; a gombok továbbra is működnek.
+Saját háttérkép
+A beállítások mappájában lévő wallpaper.png képet rajzolja a menüoldalak mögé, bármely témában. Legfeljebb 512x512, 8 bites (256 színű) palettával.
+Hangulateffektek
+A folyamatos kristályfény-jelenetet mutatja, plusz egy rövid összetartást indításkor. Kikapcsolva statikus hátterek és az eredeti indítási elhalványulás.
+Saját háttérkép: nincs wallpaper.png a beállítások mappájában. A téma háttere látszik.
+Saját háttérkép: a wallpaper.png legfeljebb 512x512 lehet, 8 bites (256 színű) palettával. A téma háttere látszik.
       MMCE beállítások
-POPSTARTER connects with SMBv1 for this game. The server in POPSTARTER Network Settings must accept SMBv1.
-Exit To
-PS2 Browser: opens the Browser, keeping the card's menu program (FMCB, OSDMenu) whenever it allows. OSDSYS (Skip Update): the console menu without the card's menu program. OSDSYS (With Update): the console's own exit. BOOT choices: run the named ELF from mc0:/BOOT, then mc1:/BOOT if needed.
-OSDSYS (With Update)
-PS2 Browser
-OSDSYS (Skip Update)
-Exit RiptOPL?
-Check for Updates
-Checking for updates...
-You have the newest build (%d).
-Download it again anyway?
-Build %d is available (you have %d). Download and install it?
-Downloading the update... %d KB
-Updated to build %d. It starts the next time you open RiptOPL.
-Could not identify the running ELF for a safe update. Start it from a memory card, MMCE, USB/exFAT or a full APA partition path.
-This build has no build number to compare with the release. Download the release from GitHub instead.
-The network is in use by UDPBD or UDPFS. Choose SMB, HTTP or Off as the network protocol, restart RiptOPL, then try again.
-No network. Check the cable and the network settings.
-Set the console's clock from Date and Time in the main menu. Secure connections need it.
-GitHub secure connection failed (error %d).
-Could not write the update. Is the device full? RiptOPL was not changed.
-The download did not match the release's checksum. RiptOPL was not changed.
-Could not replace the ELF. If RiptOPL does not start, copy it to the device again.
-Could not replace the ELF or put it back. The old one is %s.BAK beside it. Rename it back with a file manager.
-Date and Time
-Sets the console's clock, in the time zone chosen in the console's System Configuration.
-Date
-Time
-The clock was not set. Check the date and try again.
-Set from Internet
-Sets the console's clock from the Internet. The Time Zone row decides how it is shown.
-Getting the time from the Internet...
-The clock was set from the Internet.
-No time server answered. Check the cable and the network settings, then try again.
-- NFS Server -
-NFS Export
-The export on the NFS server, for example /srv/ps2, or / for the whole server. RiptOPL speaks NFS version 4.0 on port 2049.
-NFS Writes
-Off: RiptOPL only reads the export, whatever the server allows, keeps game settings next to its own and uses no VMC there. On: renaming, deleting, saving and VMCs on the export, where the server allows it.
-%d: Cannot connect to NFS server. It must offer NFS version 4.0 on port 2049.
-%d: The NFS server refused this PS2.
-%d: Cannot open the NFS export. Check NFS Export and the server address.
-This Neutrino has no NFS support -- launching with the OPL core.
-Neutrino cannot write a VMC on the NFS export -- launching with the OPL core.
-These NFS settings are beyond Neutrino's limits -- launching with the OPL core.
-NFS Writes is Off, so no VMC can be used on the export. The game saves to the real memory card.
-POPSTARTER cannot launch over NFS. Use Ember, or SMB, for this game.
-NFS Writes is Off, so Ember cannot keep memory card saves in this game's folder.
+A POPSTARTER SMBv1-gyel csatlakozik ehhez a játékhoz. A POPSTARTER hálózati beállításaiban megadott szervernek fogadnia kell az SMBv1-et.
+Kilépés ide
+PS2 böngésző: megnyitja a böngészőt, megtartva a kártya menüprogramját (FMCB, OSDMenu), ahol lehet. OSDSYS (frissítés kihagyása): a konzol menüje a kártya menüprogramja nélkül. OSDSYS (frissítéssel): a konzol saját kilépése. BOOT: a megnevezett ELF futtatása mc0:/BOOT, szükség esetén mc1:/BOOT helyről.
+OSDSYS (frissítéssel)
+PS2 böngésző
+OSDSYS (frissítés kihagyása)
+Kilépsz a RiptOPL-ből?
+Frissítések keresése
+Frissítések keresése...
+A legújabb build van fent (%d).
+Mégis letöltöd újra?
+A(z) %d. build elérhető (neked %d van). Letöltöd és telepíted?
+Frissítés letöltése... %d KB
+Frissítve a(z) %d. buildre. A RiptOPL következő megnyitásakor indul.
+A futó ELF nem azonosítható a biztonságos frissítéshez. Indítsd memóriakártyáról, MMCE-ről, USB/exFAT-ról vagy teljes APA partíció útvonalról.
+Ennek a buildnek nincs a kiadással összevethető buildszáma. Töltsd le inkább a kiadást a GitHubról.
+A hálózatot az UDPBD vagy UDPFS használja. Válaszd az SMB, HTTP vagy Ki hálózati protokollt, indítsd újra a RiptOPL-t, és próbáld újra.
+Nincs hálózat. Ellenőrizd a kábelt és a hálózati beállításokat.
+Állítsd be a konzol óráját a főmenü Dátum és idő pontjában. A biztonságos kapcsolatokhoz kell.
+A biztonságos GitHub-kapcsolat sikertelen (hiba: %d).
+A frissítés nem írható. Megtelt az eszköz? A RiptOPL nem változott.
+A letöltés nem egyezett a kiadás ellenőrzőösszegével. A RiptOPL nem változott.
+Az ELF nem cserélhető le. Ha a RiptOPL nem indul, másold újra az eszközre.
+Az ELF nem cserélhető le és nem állítható vissza. A régi %s.BAK néven van mellette. Nevezd vissza fájlkezelővel.
+Dátum és idő
+Beállítja a konzol óráját, a konzol Rendszerbeállításaiban választott időzónában.
+Dátum
+Idő
+Az óra nem lett beállítva. Ellenőrizd a dátumot, és próbáld újra.
+Beállítás internetről
+Az internetről állítja be a konzol óráját. Az Időzóna sor dönti el, hogyan jelenik meg.
+Idő lekérése az internetről...
+Az óra az internetről beállítva.
+Egy időszerver sem válaszolt. Ellenőrizd a kábelt és a hálózati beállításokat, majd próbáld újra.
+- NFS szerver -
+NFS export
+Az NFS-szerver exportja, például /srv/ps2, vagy / a teljes szerverhez. A RiptOPL NFS 4.0-t használ a 2049-es porton.
+NFS írás
+Ki: a RiptOPL csak olvassa az exportot, bármit enged a szerver, a játékbeállításokat a sajátjai mellett tartja, és nem használ ott VMC-t. Be: átnevezés, törlés, mentés és VMC-k az exporton, ahol a szerver engedi.
+%d: Nem lehet csatlakozni az NFS-szerverhez. NFS 4.0-t kell kínálnia a 2049-es porton.
+%d: Az NFS-szerver elutasította ezt a PS2-t.
+%d: Az NFS export nem nyitható meg. Ellenőrizd az NFS exportot és a szerver címét.
+Ennek a Neutrinónak nincs NFS-támogatása -- indítás az OPL maggal.
+A Neutrino nem tud VMC-t írni az NFS exportra -- indítás az OPL maggal.
+Ezek az NFS-beállítások túllépik a Neutrino korlátait -- indítás az OPL maggal.
+Az NFS írás ki van kapcsolva, így az exporton nem használható VMC. A játék a valódi memóriakártyára ment.
+A POPSTARTER nem indít NFS-en keresztül. Ehhez a játékhoz használj Embert vagy SMB-t.
+Az NFS írás ki van kapcsolva, így az Ember nem tárolhat memóriakártya-mentéseket a játék mappájában.
 mc?:/BOOT/BOOT2.ELF
 mc?:/BOOT/BOOT.ELF
-POPStarter uses MMCE Slot 1 while it is connected. Remove that card to launch this game from Slot 2.
-View/Filter
-Hold for Theme
-Tap for Filter
-Check for Updates needs the PS2 clock. Open Date and Time now?
-Could not connect to GitHub (error %d). Check the network's DNS and internet access.
-Could not verify GitHub's certificate (error %d). Check Date and Time in the main menu.
-GitHub returned an unusable update response (error %d).
-The GitHub update request timed out (error %d).
-Theme Settings
-Layout Settings
-Adjust Coverflow size, animation and dimming, or choose a Grid layout.
-Launch it now?
-The update is installed. Open RiptOPL again from your launcher.
-The ELF was installed, but version.txt could not be written (error %d). Check for Updates to retry only that file.
-Writing version.txt...
-Project Home:
-Time Zone
-Console follows the time zone and summer time set in the console's System Configuration. Pick another to show the clock in that zone instead.
-Console
-Summer Time
-Adds one hour to the chosen time zone.
-RetroAchievements Off
-Launch this game without RetroAchievements. The game starts as it does with RetroAchievements switched off. Other games keep it.
+A POPStarter az 1. MMCE foglalatot használja, amíg csatlakoztatva van. Vedd ki azt a kártyát, hogy a 2. foglalatból indítsd ezt a játékot.
+Nézet/Szűrő
+Tartsd: téma
+Koppints: szűrő
+A Frissítések kereséséhez kell a PS2 órája. Megnyitod most a Dátum és időt?
+Nem sikerült csatlakozni a GitHubhoz (hiba: %d). Ellenőrizd a hálózat DNS-ét és internet-hozzáférését.
+A GitHub tanúsítványa nem ellenőrizhető (hiba: %d). Ellenőrizd a Dátum és időt a főmenüben.
+A GitHub használhatatlan frissítési választ adott (hiba: %d).
+A GitHub frissítési kérés időtúllépés miatt megszakadt (hiba: %d).
+Téma beállításai
+Elrendezés beállításai
+A Coverflow mérete, animációja és sötétítése, vagy Rács elrendezés választása.
+Elindítod most?
+A frissítés telepítve. Nyisd meg újra a RiptOPL-t az indítódból.
+Az ELF telepítve, de a version.txt nem írható (hiba: %d). A Frissítések keresése csak ezt a fájlt próbálja újra.
+version.txt írása...
+Projekt honlapja:
+Időzóna
+A Konzol a konzol Rendszerbeállításaiban megadott időzónát és nyári időt követi. Válassz másikat, hogy az órát abban a zónában mutassa.
+Konzol
+Nyári idő
+Egy órát ad a választott időzónához.
+RetroAchievements ki
+Ezt a játékot RetroAchievements nélkül indítja. A játék úgy indul, mint kikapcsolt RetroAchievements mellett. Más játékoknál megmarad.
+Játéklista megjegyzése
+Be: ez az eszköz a legutóbb mentett játéklistával nyílik meg, így a játékai hamarabb megjelennek. Ha PC-n játékokat adott hozzá vagy törölt, nyomja meg a SELECT gombot a játéklistában az eszköz újraolvasásához. Ki (alapértelmezett): minden induláskor beolvassa az eszközt. Bekapcsolt mappaböngészésnél nem használatos, kivéve hálózaton.
+      UDPBD
+      MMCE
+      Hálózat (SMB/NFS)
+      UDPFS
+Borító alakja
+A Vegyes minden borítót a saját dobozában rajzolja. A PS2, PS1 vagy APP minden borítót abban a dobozban rajzol, a képet levágva: PS2-ben a PS1 kép elveszti bal oldali logócsíkját; PS1-ben a PS2 kép a felső logósávját.
+Borítókép
+A Normál az ART/<game ID>_COV képet használja. A PSBBN a négyzetes PSBBN Art Database képeket az ART/PSBBN/<game ID>.png helyről, ahogy a LUNA, és a Normál borítót, ha ott nincs. A Vágás minden Normál borítóról levágja a logócsíkot, és kitölti vele a PS2 tok dobozát.
+Alkalmazásképek forrása
+Honnan jönnek az ALKALMAZÁS képek. Az Alkalmazás eszköze az alkalmazás saját eszközéről olvassa. Bármely más választás minden képet annak az eszköznek az ART mappájából olvas, és az első szükségkor elindítja, ha indítási módja Kézi. A Ki eszköz nem indul: az alkalmazás saját eszköze lesz használva.
+RA hálózati kontroller (kísérleti)
+Gombok a xeRAbora PAD fülről: ebben a menüben, és követett játékokban az 1. porton 30 másodperc után
+Hálózat (xeRAbora)
+Telepítés... (%d / %d KB)
+Az ELF írásának befejezése...
+A frissítés letöltése a telepítés előtt időtúllépésbe futott. Indítsd újra a RiptOPL-t, ha a konzol még foglalt.
+A PS2-nek van hálózati címe, de nem találja az időszervereket. Kell egy út az internetre, például kábel a routerhez vagy egy kapcsolatot megosztó PC-hez. Statikus címnél ellenőrizd az Átjárót és a DNS-t a Hálózati beállításokban.
+A POPSTARTER nem nyit meg ilyen karaktereket tartalmazó nevet. Nevezd át a játékot.
+Eszközök
+Téma és borítók
+PS2 játékok
+PS1 játékok
+Hang
+Rendszer
+Hogyan néznek ki a játéklisták és mit mutatnak, mi történik induláskor, és a mentett listák.
+Mely meghajtókat, kártyákat és oldalakat indít el a RiptOPL, melyik oldalon nyílik meg, és hol keres a meghajtókon.
+A PS2 saját címe és a szerver, ahonnan a hálózati játékok jönnek.
+Videomód, képernyőpozíció és szövegméret.
+A téma, a borítók és a hátterek.
+Hogyan indulnak a PS2 játékok, és a játék közbeni reset.
+POPSTARTER és Ember, a PS1 játékok futtatásának két módja.
+Menügombok, rezgés és kontrollerbeállítások a játékokhoz.
+Menühangok, zene és ezek hangereje.
+Nyelv, hová visz a Kilépés, a szülői zár és a beállítások helye.
+Listák
+Indulás
+Mentett listák
+Indítási módok
+Mappák
+Kapcsolat
+Ez a konzol
+Szerver
+Képernyő
+Szöveg
+Borítók
+Háttér
+Játékindítás
+Reset játékban
+Illesztők
+Általános
+Nem mentett változások
+Módosítás
+Kategóriák
+A jelenlegi választásokkal itt nincs mit beállítani.
+      Belső HDD (APA)
+Olvasási puffer játékban
+Also update your language files to match this build?
+Could not download the language files. They were not changed.
+Updated %d of %d language files. The others could not be written.
+Neutrino reaches SMB on port 445 only. Starting Neutrino anyway; if it cannot reach the share, set the game to the OPL core.
+Neutrino cannot write a VMC on the network share. Start Neutrino without the VMC? Saves will go to the memory card.
+The release has none of your language files. They were not changed.
+Színséma
+Az összes lenti színt egyszerre beállítja. Az Egyéni megtartja a sajátjaidat.
+Egyéni
+Piros
+Zöld
+Lila
+Narancs
+Kékeszöld
+Rózsaszín
+Szürke
+Ember Export
+Optional. An export with the EMBER folder for Ember PS1 games, and their ART folder: /export on the same server, or server:/export on another one (an IP address or NetBIOS name). Empty: Ember games are read from the NFS Export.
+Could not read where this game's files sit on the drive (error %d). Check the drive on the PC; launch aborted.
+Devices
+Hardware
+Ember Defaults
+Select this row, then use Left or Right to change section. Select again to return to the other controls.
+Ember Share
+Optional. A second share on the same server, with the same user and password, that holds the EMBER folder for Ember PS1 games and their ART folder. Empty: Ember games are read from the Share.
+Game patches
+The companion has no patches for this game version.
+Could not look up patches. Check the image and xeRAbora connection.
+Game patches need a local PS2 image and the OPL core.
+Patch catalog unavailable. Remove the saved patches?
+Patches saved.
+Saved patches removed.
+Could not update the saved patches.
+Saved patches skipped. Check the game version in Game patches.
+Neutrino cannot run this format. Choose <OPL> in the game's Loader Core to play without achievements.
+Neutrino ELF not found. Install the RA kit's neutrino folder or choose <OPL> to play without achievements.
+Too fragmented for the OPL core (%d fragments, limit %d) -- defragment on the PC; launch aborted.
+The game file is empty on the drive. Copy it again; launch aborted.
+Mode 9
+Seek Delay -- waits like a disc seek (100 ms) before a read that jumps, for games that crash or lose sound from fast devices. Always on for Tales of the Abyss (USA)
+Cover art is still loading. Try the update again after it finishes.
+The update could not start because the I/O queue is busy. Try again.
+PCSX2 .pnach Patches
+Apply per-ELF PCSX2 .pnach patches from PATCHES/ without a mastercode.
+Neutrino connects on port 445, not the configured SMB port. The server must offer compatible SMB on port 445. Try Neutrino anyway?
+Clock on Main Menu
+Show the date and time on the main menu. Uses the Date and Time zone. Themes place it with a DateTimeText element.
+%d: The SMB server accepts no SMB version RiptOPL speaks (2.0.2 to 3.0.2). Set its minimum to SMB2 or SMB3_00, not SMB3 (3.1.1 only).
+CRT Filter
+Draws scanlines over the menu for a CRT look on flat screens. Games are not changed.
+On, with Seconds
+Console Temperature
+Shows the console's temperature (the CD/DVD controller's sensor) in the Start menu and where the theme places it. Some consoles do not report it.
+Mode 10
+Neutrino only -- fast disc reads (-gc=0). Can help games that stutter or load slowly
+Clock
+Show the time in the Start menu, and the date and time on the main menu where the theme places it (DateTimeText). Uses the Date and Time zone.
+Keep a local copy of this language for offline use?
+Language not cached. Check free space or copy the language beside the ELF. Your selection is unchanged.
+Language saved, but its font could not be cached. Some characters may be missing offline. Copy the matching font beside the language file.
+Also copy its custom font? Choose No to save space; some characters may be missing offline.
+Menu Box
+The colour of the boxes behind menus and lists. Until you change it, it follows the Background colour. Reset Colors puts that back.
+Menu Box Opacity
+How solid the boxes behind menus and lists are. Lower lets the background show through.
