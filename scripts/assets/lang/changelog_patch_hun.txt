@@ -1,3 +1,5 @@
-• A PSBBN Játékgyűjtemény mostantól jelentősen gyorsabban töltődik be. Egy körülbelül 200 játékot tartalmazó SSD-vel végzett teszt során a betöltés korábban nagyjából 12 másodpercet vett igénybe. Most már gyakorlatilag azonnal betöltődik!
+• Mostantól módosíthatod a ○ gomb működését a PSBBN rendszerbeállításaiban, és választhatsz az Enter és a Vissza funkció között. A Vissza beállítás kiválasztásakor a képernyő alján megjelenő gombfeliratok most már a megfelelő sorrendben jelennek meg: az „Belépés” bal oldalon, a „Vissza” pedig jobb oldalon.
 
-• A játéklista mostantól gyorsítótárazva van, és csak szükség esetén ellenőrzi a rendszer, hogy történt-e változás. A Játékgyűjtemény első indításakor, illetve játékok telepítése vagy eltávolítása után a betöltés hosszabb időt vesz igénybe.
+• A felhasználói felület most jelentősen gyorsabb és gördülékenyebb a titkosított rendszerfájlok eltávolításának és számos egyéb optimalizálásnak köszönhetően.
+
+• Hozzáadva a titkosítatlan játékok Internetcsatornán keresztüli letöltésének és telepítésének támogatása.

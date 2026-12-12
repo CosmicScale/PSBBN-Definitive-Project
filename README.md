@@ -65,6 +65,13 @@ Both installation options offer:
 
 # Changelog
 
+**December 12th, 2026 - PSBBN Definitive Patch 5.1.0**
+- You can now change the behaviour of the ○ button in PSBBN **System Settings**, choosing between *Enter* and *Back*. When set to *Back*, the button prompts at the bottom of the screen are now displayed in the correct orientation, with "Enter" on the left and "Back" on the right.
+- The UI is now significantly faster and smoother thanks to the removal of encrypted system files and numerous other optimisations.
+- Support has been added for downloading and installing unencrypted games via the [Internet Channel](#internet-channel).
+
+To update, select [Update PS2 System Software](#update-ps2-system-software) from the PSBBN Definitive Project [Main Menu](#main-menu).
+
 **November 26th, 2026 - Goodbye POPStarter! Hello Ember, RetroAchievements, RiptOPL & More!**
 
 <p></p>
@@ -1131,17 +1138,19 @@ The **Definitive Patch** enhances and extends its functionality, offering:
 - Large HDD support — originally limited to 128 GB. Drives up to 2 TB are now supported using [APA-Jail](#apa-jail)
 - Online system updates redirected to a custom server, allowing definitive patch updates to be installed directly to your console.
 - [Launch PS1 and PS2 Game Discs](#launching-ps1-and-ps2-game-discs) with support for Game ID, MechaPwn, and built-in PS1VmodeNeg
+- Significantly faster and smoother UI thanks to the removal of encrypted system files and numerous other optimisations.
+- A direct link to the [Game Collection](#game-collection) on the **Top Menu** for quick access
 - Faster loading of large game lists in the [Game Collection](#game-collection)
 - A music partition up to 114 GB for around 180 albums[*](#known-issues); originally limited to 5 GB
 - A contents partition up to 114 GB for the storage of movies and photos; originally limited to 5 GB
-- A direct link to the [Game Collection](#game-collection) on the **Top Menu** for quick access
 - DNAS authorization checks bypassed to enable access to the [online channels](#internet-channel)
 - [Online channels](#internet-channel) from Sony, Hudson, EA, Konami, Capcom, Namco, KOEI, Bandai, So-Net, and BIGLOBE
 - Original Japanese [online channels](#internet-channel) in Japanese on Japanese installs and in English on all other installs
+- Support for downloading unencrypted games via the [online Channel](#internet-channel)
 - **Audio Player** feature re-added to the [Music Channel](#music-channel) from an earlier release of PSBBN, allowing compatibility with NetMD MiniDisc Recorders[*](#known-issues)
 - Manual and troubleshooting pages regarding the **Audio Player** feature re-added to the user guide
 - Japanese QWERTY on-screen keyboard replaced with US English on-screen keyboard[*](#known-issues)
-- An option to swap the functions of the × and ○ buttons
+- An option to swap the functions of the × and ○ buttons added to the System Settings
 - An option to change screen settings (normally locked 4:3), with selectable modes: 4:3, Full, and 16:9.
 - Support for the PlayStation 2 DVD remote control[*](#known-issues)
 
@@ -1484,7 +1493,7 @@ Please include all relevant log files:
 - Contains data from the [OPL-Games-Infos-Database-Project](https://github.com/GDX-X/OPL-Games-Infos-Database-Project) by [GDX-X](https://github.com/GDX-X)
 - Contains data from [`vmc_groups.list`](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin/blob/main/List%20Builder/vmc_groups.list) from [XEB+ neutrino Launcher Plugin](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin) by [sync-on-luma](https://github.com/sync-on-luma)
 - PSBBN Localization Team
-  - English — [CosmicScale](https://github.com/CosmicScale)
+  - English — [CosmicScale](https://github.com/CosmicScale) & [Vincent O.](https://github.com/DWGW001)
   - German — [Argo707](https://github.com/Argo707)
   - Italian — [plamadika](https://github.com/plamadika) & [lcipria](https://github.com/lcipria)
   - Brazilian Portuguese — [Emerson Teles (Emertels)](https://github.com/Emertels)

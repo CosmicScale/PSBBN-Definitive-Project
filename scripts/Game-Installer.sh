@@ -29,7 +29,7 @@ fi
 
 term_width=110
 
-version_check="4.0.0"
+version_check="5.1.0"
 
 # Set paths
 TOOLKIT_PATH="$(pwd)"
@@ -2992,6 +2992,19 @@ if [ "$POPS_PRESENT" = "1" ]; then
     fi
 fi
 
+COMMANDS="device ${DEVICE}\n"
+COMMANDS+="lcd ${SCRIPTS_DIR}/tmp\n"
+COMMANDS+="mount __sysconf\n"
+COMMANDS+="cd conf\n"
+COMMANDS+="get system.ini\n"
+COMMANDS+="umount\n"
+COMMANDS+="exit"
+echo -e "$COMMANDS" | sudo "${PFS_SHELL}" >/dev/null 2>&1
+
+ENTER=$(sed -n '/^\[pad\]/,/^\[/ {
+    s/^[[:space:]]*enter[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p
+}' "${SCRIPTS_DIR}/tmp/system.ini" 2>/dev/null)
+
 MOUNT_OPL
 
 rm -rf "${OPL}/bbnl"
@@ -3002,10 +3015,10 @@ if [ "$OS" = "PSBBN" ]; then
     # Compare using sort -V
     if [ "$(printf '%s\n' "$psbbn_version" "$version_check" | sort -V | head -n1)" != "$version_check" ]; then
         echo "Warning: Your PSBBN Definitive Patch version ($psbbn_version) is older than the required version ($version_check)." >> "${LOG_FILE}"
-        echo "${UI_TEXT[ERROR_VERSION_3]} ($psbbn_version)"
-        echo "${UI_TEXT[ERROR_VERSION_4]} ($version_check)"
+        echo "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version"
+        echo "${UI_TEXT[ERROR_VERSION_4]} $version_check"
 
-        if (( $(echo "${psbbn_version:-0} < 2.11" | bc -l) )); then
+        if [[ "$(printf '%s\n' "${psbbn_version:-0}" "2.11" | sort -V | head -n1)" != "2.11" ]]; then
             echo "${UI_TEXT[ERROR_VERSION_5]}"
         else
             echo "${UI_TEXT[ERROR_VERSION_6]}"
@@ -3026,7 +3039,6 @@ if [[ ! "$APA_SIZE" =~ ^[0-9]+$ ]]; then
 fi
 
 lang=$(awk -F' *= *' '$1=="LANG"{print $2}' "${OPL}/version.txt")
-ENTER=$(awk -F' *= *' '$1=="ENTER"{print $2}' "${OPL}/version.txt")
 echo "Language: $lang" >> "${LOG_FILE}"
 
 if [ -z "$APA_SIZE" ] || [ -z "$lang" ]; then
@@ -4427,7 +4439,7 @@ case "$lang" in
         ;;
 esac
 
-if [[ "$ENTER" == "O" ]]; then
+if [[ "$ENTER" == "0" ]]; then
     OPL_ENTER="0"
     R3CONFIG_ENTER="1"
     WLE_ENTER="0"

@@ -1,3 +1,5 @@
-• Die PSBBN-Spielesammlung lädt jetzt deutlich schneller. Bei Tests mit einer SSD und etwa 200 Spielen dauerte das Laden zuvor ungefähr 12 Sekunden. Jetzt erfolgt es praktisch sofort!
+• Ihr könnt jetzt das Verhalten der ○-Taste in den PSBBN-Systemeinstellungen ändern und zwischen Enter und Zurück wählen. Wenn Zurück ausgewählt ist, werden die Tastenhinweise am unteren Bildschirmrand nun in der richtigen Reihenfolge angezeigt, mit „Eingabe“ links und „Zurück“ rechts.
 
-• Die Spielliste wird jetzt zwischengespeichert und nur bei Bedarf auf Änderungen überprüft. Beim ersten Start der Spielesammlung sowie nach der Installation oder dem Entfernen von Spielen dauert das Laden länger.
+• Die Benutzeroberfläche ist jetzt deutlich schneller und flüssiger, da verschlüsselte Systemdateien entfernt und zahlreiche weitere Optimierungen vorgenommen wurden.
+
+• Unterstützung für das Herunterladen und Installieren unverschlüsselter Spiele über den Internet Channel hinzugefügt.

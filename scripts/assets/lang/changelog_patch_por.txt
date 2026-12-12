@@ -1,3 +1,5 @@
-• A Coleção de Jogos do PSBBN agora carrega significativamente mais rápido. Em testes realizados com um SSD contendo aproximadamente 200 jogos, o carregamento anteriormente levava cerca de 12 segundos. Agora é praticamente instantâneo!
+• Agora é possível alterar o comportamento do botão ○ nas Configurações do Sistema do PSBBN, escolhendo entre Enter e Voltar. Quando definido como Voltar, as indicações dos botões na parte inferior da tela agora são exibidas na orientação correta, com "Confirmar" à esquerda e "Voltar" à direita.
 
-• A lista de jogos agora fica armazenada em cache e só é verificada em busca de alterações quando necessário. Na primeira vez que a Coleção de Jogos é iniciada, ou após a instalação ou remoção de jogos, o carregamento levará mais tempo.
+• A interface agora está significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a várias outras otimizações.
+
+• Adicionado suporte para baixar e instalar jogos não criptografados pelo Canal de Internet.

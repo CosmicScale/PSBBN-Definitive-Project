@@ -760,6 +760,23 @@ if [[ $? -ne 0 ]]; then
     error_msg "${UI_TEXT[ERROR_OSDMENU_CNF]}"
 fi
 
+if [[ "$lang" == "jpn" ]]; then
+    ENTER="0"
+else
+    ENTER="1"
+fi
+
+mkdir -p "${STORAGE_DIR}/__sysconf/conf/"
+    cat >> "${STORAGE_DIR}/__sysconf/conf/system.ini" <<EOL
+[pad]
+	enter = ${ENTER};	# 0:circle 1:cross
+
+EOL
+
+if [[ $? -ne 0 ]]; then
+    echo "[!] Warning: Failed to update ${STORAGE_DIR}/__sysconf/conf/system.ini." >> "${LOG_FILE}"
+fi
+
 BOOTSTRAP
 clean_up
 echo | tee -a "${LOG_FILE}"

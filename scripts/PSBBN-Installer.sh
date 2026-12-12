@@ -1457,13 +1457,6 @@ if [ "$LANG_UPDATE" != "no" ]; then
         echo "[X] Error: Failed to install $LANG_DISPLAY language pack." >> "${LOG_FILE}"
         error_msg "${UI_TEXT[ERROR_INSTALL_LANG]}"
     }
-    if [[ "$lang" == "jpn" ]]; then
-        cp -f "${ASSETS_DIR}/kernel/vmlinux_jpn" "${STORAGE_DIR}/__system/p2lboot/vmlinux" 2>> "${LOG_FILE}" || {
-            echo "[X] Error: Failed to copy PSBBN kernel file." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_KERNEL_1]}"
-        }
-
-    fi
 fi
 
 if [ "$CHAN_UPDATE" == "yes" ]; then
@@ -1597,6 +1590,30 @@ else
     sed -i '/^OSDSYS_Inner_Browser/d; /^OSDSYS_Skip_Logo/d;' "${STORAGE_DIR}/__sysconf/osdmenu/OSDMENU.CNF" 2>> "${LOG_FILE}"
 fi
 
+ENTER=$(sed -n '/^\[pad\]/,/^\[/ {
+    s/^[[:space:]]*enter[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p
+}' "${STORAGE_DIR}/__sysconf/conf/system.ini" 2>/dev/null)
+
+if [[ -z "$ENTER" ]]; then
+    if [[ "$lang" == "jpn" ]]; then
+        cat >> "${STORAGE_DIR}/__sysconf/conf/system.ini" <<'EOL'
+[pad]
+	enter = 0;	# 0:circle 1:cross
+
+EOL
+    else
+        cat >> "${STORAGE_DIR}/__sysconf/conf/system.ini" <<'EOL'
+[pad]
+	enter = 1;	# 0:circle 1:cross
+
+EOL
+    fi
+
+    if [[ $? -ne 0 ]]; then
+        echo "[!] Warning: Failed to update ${STORAGE_DIR}/__sysconf/conf/system.ini." >> "${LOG_FILE}"
+    fi
+fi
+
 if [ "$OS" = "PSBBN" ] && [ "$MODE" = "update" ] && version_le "${psbbn_version:-0}" "4.0.0"; then
     echo "Cleaning up files from older installs:" >> "${LOG_FILE}"
     rm -rf "${STORAGE_DIR}/__system/osd110u" 2>> "${LOG_FILE}"
@@ -1624,26 +1641,6 @@ if [ "$OS" = "PSBBN" ] && [ "$MODE" = "update" ] && version_le "${psbbn_version:
 fi
 
 if [ "$OS" = "PSBBN" ] && [ "$MODE" = "update" ]; then
-    if [[ "$ENTER" == "O" ]] || { [[ -z "$ENTER" ]] && [[ "$lang" == "jpn" ]]; }; then
-        if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux_jpn" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-            && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-            && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1 ; then
-            echo "Enter button swapped to O" >> "${LOG_FILE}"
-        else
-            echo "[X] Error: Failed to swap enter button. See log for details." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_BUTTON_SWAP]}"
-        fi
-    elif [[ "$ENTER" == "X" ]] || { [[ -z "$ENTER" ]] && [[ "$lang" != "jpn" ]]; }; then
-        if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-            && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-            && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1 ; then
-            echo "Enter button swapped to X" >> "${LOG_FILE}"
-        else
-            echo "[X] Error: Failed to swap enter button. See log for details." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_BUTTON_SWAP]}"
-        fi
-    fi
-
     if [[ "$SCREEN" == "full" ]]; then
         case "$lang" in
             jpn) SIZE_NAME="フル" ;;
@@ -1815,11 +1812,6 @@ if [ "$MODE" = "install" ]; then
     echo "LANG = $lang" >> "${OPL}/version.txt"
     echo "LANG_VER = $LATEST_LANG" >> "${OPL}/version.txt"
     echo "CHAN_VER = $LATEST_CHAN" >> "${OPL}/version.txt"
-    if [[ "$lang" == "jpn" ]]; then
-        echo "ENTER = O" >> "$OPL/version.txt"
-    else
-        echo "ENTER = X" >> "$OPL/version.txt"
-    fi
     echo "SCREEN = 4:3" >> "$OPL/version.txt"
 fi
 
@@ -1850,14 +1842,6 @@ if [ "$OS" = "PSBBN" ] && [ "$MODE" = "update" ]; then
             sed -i "s|^CHAN_VER =.*|CHAN_VER = $LATEST_CHAN|" "${OPL}/version.txt"
         else
             echo "CHAN_VER = $LATEST_CHAN" >> "${OPL}/version.txt"
-        fi
-
-        if [[ -z "$ENTER" ]]; then
-            if [[ "$lang" == "jpn" ]]; then
-                echo "ENTER = O" >> "$OPL/version.txt"
-            else
-                echo "ENTER = X" >> "$OPL/version.txt"
-            fi
         fi
 
         if [[ -z "$SCREEN" ]]; then
@@ -1935,10 +1919,6 @@ else
         echo "  ${UI_TEXT[UPDATE_NOTE_5]}"
     fi
 
-    if [[ ( "$PSBBN_UPDATE" != "no" || "$LANG_UPDATE" != "no" ) && -z "$ENTER" ]]; then
-        echo
-        echo "  ${UI_TEXT[UPDATE_NOTE_6]}"
-    fi
     echo
     echo "=============================================================================================================="
 fi
