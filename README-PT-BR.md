@@ -1454,8 +1454,7 @@ Você pode encontrar mais orientações de solução de problemas no site do xeR
 ## Problemas Conhecidos
 - O PSBBN travará no logotipo "PlayStation 2" ao iniciar se um adaptador de HDD não oficial de terceiros for usado. **Um Adaptador de Rede oficial da Sony é obrigatório**.
 - O PSBBN travará ao iniciar jogos ou aplicativos se um modchip estiver ativo. Para usar o PSBBN, os modchips devem ser desativados.  
-- No PSBBN, a inversão das funções dos botões × e ○ só é suportada em controles DualShock 2.
-- No PSBBN, os botões de mídia do Controle Remoto de DVD do PS2 só são suportados em consoles SCPH-5000x com receptor IR (infravermelho) embutido. O controle remoto pode se comportar de forma errática se não houver um controle conectado na Porta 1.
+- No PSBBN, os botões de mídia do Controle Remoto de DVD do PS2 só são suportados em consoles SCPH-5000x com receptor IR (infravermelho) embutido.
 - O suporte para MiniDisc parou de funcionar a partir da versão 2.10 do patch e superiores. Espero corrigir isso em uma futura atualização.  
 - O teclado virtual padrão do PSBBN está configurado para Japonês. No entanto, um teclado virtual em Inglês (EUA) foi adicionado, embora você precise pressionar o botão `SELECT` várias vezes para alternar para ele. Há um bug onde a barra de espaço não funciona no teclado virtual em Inglês, mas você pode inserir um espaço pressionando o botão **△** no controle como alternativa.  
 - As músicas instaladas com o Instalador de Música só podem ser reproduzidas se forem gravadas nos primeiros 3 GB da partição de música. Músicas extraídas de CDs de áudio no [Canal de Música](#canal-de-música) não são afetadas e podem usar a capacidade total da partição.

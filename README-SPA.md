@@ -1454,9 +1454,8 @@ Puede encontrar más consejos para la solución de problemas en el sitio web de 
 ## Problemas Conocidos
 - PSBBN se congelará en el logotipo de "PlayStation 2" al iniciar, si se utiliza un adaptador HDD no oficial de terceros. **Se requiere un adaptador de red oficial de Sony**.
 - PSBBN se congelará al iniciar juegos o aplicaciones si un chip mod está activo. Para usar PSBBN, los chips mod deben estar desactivados.
-- En PSBBN, el intercambio de botones × y ○ solo se admite en controladores DualShock 2
-- En PSBBN, los botones multimedia en el control remoto de DVD de PS2 solo se admiten en consolas SCPH-5000x con un receptor de infrarrojos incorporado. El control remoto puede comportarse de manera errática si no hay ningún controlador conectado al puerto del controlador 1.
-- La compatibilidad con MiniDisc no funciona a partir de la versión del parche 2.10 y superiores. Espero solucionar este problema en una actualización futura
+- En PSBBN, los botones multimedia en el control remoto de DVD de PS2 solo se admiten en consolas SCPH-5000x con un receptor de infrarrojos incorporado.
+- La compatibilidad con MiniDisc no funciona a partir de la versión del parche 2.10 y superiores. Espero solucionar este problema en una actualización futura.
 - PSBBN tiene por defecto un teclado japonés en pantalla. También está disponible un teclado en inglés de EE. UU. Presione SELECT repetidamente para cambiar a él. Debido a un error, la barra espaciadora del teclado en inglés de EE. UU. no funciona. En su lugar, use el botón △ en el controlador para ingresar un espacio.
 - La música instalada con Music Installer solo se puede reproducir si se escribe en los primeros 3 GB de la partición de música. La música extraída de CD de audio en el [Canal de música](#canal-de-música) no se ve afectada y puede utilizar toda la capacidad de la partición.
 - PSBBN solo admite fechas hasta finales de 2030. Al configurar la hora y la fecha, el año debe establecerse en 2030 o menos.
