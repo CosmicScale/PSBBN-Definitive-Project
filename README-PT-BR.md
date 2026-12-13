@@ -58,12 +58,19 @@ Ambas as opções de instalação oferecem:
 - **PSBBN Definitive Patch** — uma versão aprimorada do software [PSBBN](#psbbn) da Sony que oferece [muitas vantagens](#psbbn) em relação à versão padrão
 - Visualizar, navegar e iniciar os jogos e aplicativos diretamente da [Coleção de Jogos](#coleção-de-jogos) com uma interface no estilo 'cover-flow'
 - [Canal de Música](#canal-de-música) para reprodução de música e extração de CDs. Use o [Instalador de Música](#instalar-música) para instalar arquivos de música a partir do PC (`.mp3`, `.m4a`, `.flac`, `.ogg`)
-- [Canal de Filmes](#canal-de-filmes) para reprodução de vídeo. Baixe vídeos dos [canais online](#canal-de-internet) ou use o [Instalador de Filmes](#instalar-filmes) para instalar arquivos de vídeo a partir do PC (`.mp4`, `.m4v`, `.mkv`, `.vob`, `.pss`, `.psm` e outros formatos populares)
+- [Canal de Filmes](#canal-de-filmes) para reprodução de vídeo. Baixe vídeos dos [canais online](#canal-de-internet) ou use o [Instalador de Filmes](#instalar-filmes) para instalar arquivos de vídeo a partir do PC (`.mp4` `.m4v`, `.mkv`, `.vob`, `.pss`, `.psm` e outros formatos populares)
 - [Canal de Fotos](#canal-de-fotos) para visualização de imagens. Importe imagens de unidades USB ou câmeras digitais, ou instale-as a partir do PC usando o [Instalador de Fotos](#instalar-fotos) (`.jpg`, `.png`, `.tif`, `.gif`, `.bmp` e outros formatos comuns)
 - [Canal de Internet](#canal-de-internet) que oferece acesso a espelhos (mirrors) dos canais de jogos online originais de várias produtoras, permitindo que você baixe trailers de jogos, capturas de tela e jogue jogos retrô clássicos
 - [Extras opcionais](#extras-opcionais), como a instalação do [PS2 Linux](#instalar-ps2-linux)
 
 # Registro de Alterações
+
+**12 de dezembro de 2026 - PSBBN Definitive Patch 5.1.0**
+- Agora você pode alterar o comportamento do botão ○ nas **Configurações do Sistema** do PSBBN, escolhendo entre *Confirmar* e *Voltar*. Quando definido como *Voltar*, os indicadores de botões na parte inferior da tela agora são exibidos na orientação correta, com "Confirmar" à esquerda e "Voltar" à direita.
+- A interface agora está significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a diversas outras otimizações.
+- Adicionado suporte para baixar e instalar jogos não criptografados através do [Canal de Internet](#canal-de-internet).
+
+Para atualizar, selecione [Atualizar Software de Sistema do PS2](#atualizar-software-de-sistema-do-ps2) no [Menu Principal](#menu-principal) do PSBBN Definitive Project.
 
 **26 de novembro de 2026 - Adeus POPStarter! Olá Ember, RetroAchievements, RiptOPL e Mais!**
 
@@ -1131,17 +1138,19 @@ O **Definitive Patch** aprimora e expande suas funcionalidades, oferecendo:
 - Suporte para HDDs de grande capacidade — originalmente limitado a 128 GB. Unidades de até 2 TB agora são suportadas usando o [APA-Jail](#apa-jail)
 - Atualizações de sistema online redirecionadas para um servidor personalizado, permitindo que as atualizações do definitive patch sejam instaladas diretamente no seu console.
 - [Iniciar Discos de Jogos de PS1 e PS2](#iniciando-discos-de-jogos-de-ps1-e-ps2) com suporte a ID do Jogo, MechaPwn e PS1VmodeNeg integrado
+- Interface significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a diversas outras otimizações.
+- Um link direto para a [Coleção de Jogos](#coleção-de-jogos) no **Menu Principal** (Top Menu) para acesso rápido
 - Carregamento mais rápido de grandes listas de jogos na [Coleção de Jogos](#coleção-de-jogos)
 - Uma partição de música de até 114 GB para cerca de 180 álbuns[*](#problemas-conhecidos); originalmente limitada a 5 GB
 - Uma partição de conteúdos de até 114 GB para o armazenamento de filmes e fotos; originalmente limitada a 5 GB
-- Um link direto para a [Coleção de Jogos](#coleção-de-jogos) no **Menu Principal** (Top Menu) para acesso rápido
 - Verificações de autorização DNAS burladas para permitir o acesso aos [canais online](#canal-de-internet)
 - [Canais online](#canal-de-internet) da Sony, Hudson, EA, Konami, Capcom, Namco, KOEI, Bandai, So-Net e BIGLOBE
 - [Canais online](#canal-de-internet) japoneses originais em Japonês nas instalações japonesas e em Inglês em todas as outras instalações
+- Suporte para baixar jogos não criptografados através do [Canal Online](#canal-de-internet)
 - O recurso **Audio Player** foi readicionado ao [Canal de Música](#canal-de-música) a partir de uma versão anterior do PSBBN, permitindo compatibilidade com gravadores MiniDisc NetMD[*](#problemas-conhecidos)
 - Manuais e páginas de solução de problemas sobre o recurso **Audio Player** foram readicionados ao guia do usuário
 - Teclado virtual QWERTY Japonês substituído por um teclado virtual em Inglês (EUA)[*](#problemas-conhecidos)
-- Uma opção para trocar as funções dos botões × e ○
+- Uma opção para trocar as funções dos botões × e ○ adicionada às Configurações do Sistema
 - Uma opção para alterar as configurações de tela (normalmente bloqueadas em 4:3), com modos selecionáveis: 4:3, Completo e 16:9.
 - Suporte para o controle remoto de DVD do PlayStation 2[*](#problemas-conhecidos)
 
@@ -1484,7 +1493,7 @@ Usuários de **Linux** podem encontrar esses arquivos de log em `PSBBN-Definitiv
 - Contém dados de [`TitlesDB_PS1_English.txt`](https://github.com/GDX-X/PFS-BatchKit-Manager/blob/main/PFS-BatchKit-Manager/BAT/TitlesDB/TitlesDB_PS1_English.txt) e [`TitlesDB_PS2_English.txt`](https://github.com/GDX-X/PFS-BatchKit-Manager/blob/main/PFS-BatchKit-Manager/BAT/TitlesDB/TitlesDB_PS2_English.txt) do [PFS-BatchKit-Manager](https://github.com/GDX-X/PFS-BatchKit-Manager) fornecidos por [GDX-X](https://github.com/GDX-X)
 - Contém dados de [`vmc_groups.list`](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin/blob/main/List%20Builder/vmc_groups.list) do [XEB+ neutrino Launcher Plugin](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin) feitos por [sync-on-luma](https://github.com/sync-on-luma)
 - Equipe de Localização do PSBBN
-  - Inglês — [CosmicScale](https://github.com/CosmicScale)
+  - Inglês — [CosmicScale](https://github.com/CosmicScale) & [Vincent O.](https://github.com/DWGW001)
   - Alemão — [Argo707](https://github.com/Argo707)
   - Italiano — [plamadika](https://github.com/plamadika) & [lcipria](https://github.com/lcipria)
   - Português do Brasil — [Emerson Teles (Emertels)](https://github.com/Emertels)

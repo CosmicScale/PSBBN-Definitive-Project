@@ -65,6 +65,13 @@ Ambas opciones de instalación ofrecen:
 
 # Registro de Cambios
 
+**12 de diciembre de 2026 - PSBBN Definitive Patch 5.1.0**
+- Ahora puedes cambiar el comportamiento del botón ○ en los **Ajustes del sistema** de PSBBN, eligiendo entre *Aceptar* y *Atrás*. Cuando se selecciona *Atrás*, las indicaciones de los botones que aparecen en la parte inferior de la pantalla se muestran ahora con la orientación correcta, con «Aceptar» a la izquierda y «Atrás» a la derecha.
+- La interfaz de usuario ahora es considerablemente más rápida y fluida gracias a la eliminación de los archivos del sistema cifrados y a numerosas optimizaciones adicionales.
+- Se ha añadido compatibilidad con la descarga e instalación de juegos sin cifrar a través del [Canal de Internet](#canal-de-internet).
+
+Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-software-del-sistema-ps2) desde el [Menú principal](#main-menu) del PSBBN Definitive Project.
+
 **26 de Noviembre de 2026: ¡Adiós POPStarter! ¡Hola Ember, RetroAchievements, RiptOPL y Más!**
 
 <p></p>
@@ -114,7 +121,7 @@ Ambas opciones de instalación ofrecen:
 
 [![Actualización PSBBN: ¡Actualizaciones del Sistema en Línea Restauradas!](https://github.com/user-attachments/assets/f783552d-b7ba-4e5d-a516-cf998b26a353)](https://youtu.be/GNqpk_AuRhk)
 
-- PSBBN ahora admite la descarga de actualizaciones del sistema directamente a la consola PS2 a través de un servidor de actualizaciones personalizado. Esta característica requiere PSBBN Definitive Patch v4.3.0. Actualice usando la opción [Actualizar software del sistema PS2](#actualizar-el-software-del-sistema-ps2).
+- PSBBN ahora admite la descarga de actualizaciones del sistema directamente a la consola PS2 a través de un servidor de actualizaciones personalizado. Esta característica requiere PSBBN Definitive Patch v4.3.0. Actualice usando la opción [Actualizar software del sistema PS2](#actualizar-software-del-sistema-ps2).
 </details>
 
 <details>
@@ -308,7 +315,7 @@ Ambas opciones de instalación ofrecen:
 **Más Idiomas:**
 - Además de inglés, japonés y alemán, PSBBN ahora está disponible en italiano, portugués brasileño y español.
 
-**[Actualizar el Software del Sistema PS2:](#actualizar-el-software-del-sistema-ps2)**
+**[Actualizar software del sistema PS2:](#actualizar-software-del-sistema-ps2)**
 - Reemplaza **Actualizar el software PSBBN**. Esta nueva opción actualiza el software del sistema **[PSBBN](#psbbn)** y **[OSDMenu](#hosdmenu)**.
 - **PSBBN Definitive Project** **[Menú Principal](#menú-principal)** ahora muestra una notificación cuando **actualizaciones de software del sistema PS2** están disponibles
 
@@ -888,7 +895,7 @@ Realiza una instalación nueva de [PSBBN](#psbbn) y [HOSDMenu](#hosdmenu)
 2. [Instalar HOSDMenu únicamente](#instalar-hosdmenu-únicamente) (se admiten adaptadores HDD de terceros)
 Realiza una instalación nueva [HOSDMenu](#hosdmenu)
 
-3. [Actualizar el software del sistema PS2](#actualizar-el-software-del-sistema-ps2)
+3. [Actualizar software del sistema PS2](#actualizar-software-del-sistema-ps2)
 Actualiza una instalación existente de [PSBBN](#psbbn) y [HOSDMenu](#hosdmenu) a la última versión
 
 4. [Instalar juegos y aplicaciones](#instalar-juegos-y-aplicaciones)
@@ -936,7 +943,7 @@ Opcionalmente, puede reservar espacio en la unidad para uso futuro. Este espacio
 
 Luego se crea una partición exFAT utilizando el espacio restante en el disco (hasta 2 TB) para almacenar juegos y aplicaciones.
 
-## Actualizar el Software del Sistema PS2
+## Actualizar software del sistema PS2
 Al seleccionar esta opción, se buscan en línea las últimas versiones del **software del sistema PSBBN**, **Paquete de idiomas**, [Canales en línea](#canal-de-internet) y [Menú OSDM](#hosdmenu), y luego instala automáticamente las actualizaciones disponibles. Todos tus juegos, configuraciones y datos personales permanecen intactos.
 
 ## Instalar Juegos y Aplicaciones
@@ -1131,17 +1138,19 @@ El **Parche Definitivo** mejora y amplía su funcionalidad, ofreciendo:
 - Compatibilidad con discos duros grandes: originalmente limitado a 128 GB. Ahora se admiten unidades de hasta 2 TB mediante [APA-Jail](#apa-jail)
 - Las actualizaciones del sistema en línea se redirigen a un servidor personalizado, lo que permite instalar actualizaciones de parches definitivas directamente en su consola.
 - [Inicie discos de juegos de PS1 y PS2](#lanzamiento-de-discos-de-juegos-de-ps1-y-ps2) con soporte para Game ID, MechaPwn y PS1VmodeNeg integrado
+- Interfaz de usuario considerablemente más rápida y fluida gracias a la eliminación de los archivos del sistema cifrados y a numerosas optimizaciones adicionales
+- Un enlace directo a la [Colección de juegos](#colección-de-juegos) en el **Menú superior** para un acceso rápido
 - Carga más rápida de listas de juegos grandes en la [Colección de juegos](#colección-de-juegos)
 - Una partición de música de hasta 114 GB para alrededor de 180 álbumes[*](#problemas-conocidos); originalmente limitado a 5 GB
 - Una partición de contenidos de hasta 114 GB para el almacenamiento de películas y fotografías; originalmente limitado a 5 GB
-- Un enlace directo a la [Colección de juegos](#colección-de-juegos) en el **Menú superior** para un acceso rápido
 - Se omiten las comprobaciones de autorización de DNAS para permitir el acceso a los [canales en línea](#canal-de-internet)
 - [Canales en línea](#canal-de-internet) de Sony, Hudson, EA, Konami, Capcom, Namco, KOEI, Bandai, So-Net y BIGLOBE
+- Compatibilidad con la descarga de juegos sin cifrar a través del [Canales en línea](#canal-de-internet).
 - Japonés original [canales en línea](#canal-de-internet) en japonés en instalaciones japonesas y en inglés en todas las demás instalaciones
 - Función **Reproductor de audio** agregada nuevamente al [Canal de música](#canal-de-música) desde una versión anterior de PSBBN, lo que permite compatibilidad con grabadoras MiniDisc NetMD[*](#problemas-conocidos)
 - Páginas de manual y solución de problemas relacionadas con la función **Reproductor de audio** agregadas nuevamente a la guía del usuario
 - Teclado en pantalla QWERTY japonés reemplazado por teclado en pantalla en inglés estadounidense[*](#problemas-conocidos)
-- Una opción para intercambiar las funciones de los botones × y ○
+- Se ha añadido a los Ajustes del sistema una opción para intercambiar las funciones de los botones × y ○.
 - Una opción para cambiar la configuración de la pantalla (normalmente bloqueada 4:3), con modos seleccionables: 4:3, Completo y 16:9.
 - Soporte para el control remoto del DVD de PlayStation 2[*](#problemas-conocidos)
 
@@ -1484,7 +1493,7 @@ Los usuarios de **Linux** pueden encontrar estos registros en `PSBBN-Definitive-
 - Contiene datos del [OPL-Games-Infos-Database-Project](https://github.com/GDX-X/OPL-Games-Infos-Database-Project) de [GDX-X](https://github.com/GDX-X)
 - Contiene datos de [`vmc_groups.list`](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin/blob/main/List%20Builder/vmc_groups.list) de [XEB+ neutrino Launcher Plugin](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin) de [sync-on-luma](https://github.com/sync-on-luma)
 - PSBBN Equipo de localización
-  - Inglés — [CosmicScale](https://github.com/CosmicScale)
+  - Inglés — [CosmicScale](https://github.com/CosmicScale) & [Vincent O.](https://github.com/DWGW001)
   - Alemán — [Argo707](https://github.com/Argo707)
   - Italiano — [plamadika](https://github.com/plamadika) & [lcipria](https://github.com/lcipria)
   - Portugués brasileño — [Emerson Teles (Emertels)](https://github.com/Emertels)
