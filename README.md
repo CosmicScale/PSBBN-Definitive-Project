@@ -13,7 +13,7 @@ PSBBN is official Sony software for the PlayStation 2, released exclusively in J
 - Watching videos in the Movie Channel
 - Transferring photos from a digital camera and viewing them in the Photo Channel
 
-The **PSBBN Definitive Project** (formerly the PSBBN Definitive English Patch) began in 2023 as an English-language patch for PSBBN, but steadily expanded well beyond its original scope. This project now supports multiple languages and aims to provide the ultimate setup for the PlayStation 2's internal drive.
+The **PSBBN Definitive Project** (formerly the PSBBN Definitive English Patch) began in 2023 as an English-language patch for PSBBN, but steadily expanded well beyond its original scope. This project now supports multiple languages and strives to preserve the original aesthetic and experience of PSBBN while introducing quality-of-life improvements, with the aim of providing the ultimate setup for the PlayStation 2's internal hard drive.
 
 You can find out more about the original PSBBN software on [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_Broadband_Navigator) and follow the development of this project on my [YouTube channel](https://www.youtube.com/@CosmicScaleFactor).
 

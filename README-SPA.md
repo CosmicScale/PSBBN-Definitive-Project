@@ -13,7 +13,7 @@ PSBBN es el software oficial de Sony para PlayStation 2, lanzado exclusivamente 
 - Ver videos en el Canal de Películas
 - Transferir fotos desde una cámara digital y verlas en el Canal de Fotos
 
-El **PSBBN Definitive Project** (anteriormente el parche definitivo en inglés PSBBN) comenzó en 2023 como un parche en inglés para PSBBN, pero se expandió constantemente mucho más allá de su alcance original. Este proyecto ahora admite varios idiomas y tiene como objetivo proporcionar la configuración definitiva para el disco interno de PlayStation 2.
+El **PSBBN Definitive Project** (anteriormente el parche definitivo en inglés PSBBN) comenzó en 2023 como un parche en inglés para PSBBN, pero se expandió constantemente mucho más allá de su alcance original. Este proyecto ahora es compatible con varios idiomas y busca preservar la estética y la experiencia originales de PSBBN, al mismo tiempo que introduce mejoras de calidad de vida, con el objetivo de ofrecer la configuración definitiva para el disco duro interno de PlayStation 2.
 
 Puede obtener más información sobre el software PSBBN original en [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_Broadband_Navigator) y seguir el desarrollo de este proyecto en mi [canal de YouTube](https://www.youtube.com/@CosmicScaleFactor).
 
