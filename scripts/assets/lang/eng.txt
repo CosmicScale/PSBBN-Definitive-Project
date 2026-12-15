@@ -288,6 +288,7 @@ GAME_INSTALLER_94=• No ZSO compression support
 GAME_INSTALLER_95=• No ability to reset or power off the console with the controller
 GAME_INSTALLER_96=• Slower game loading compared to OPL
 GAME_INSTALLER_97=RetroAchievements:
+GAME_INSTALLER_98=Preparing artwork for the PSBBN Game Collection...
 GAME_SELECTOR_1=Game Selector
 GAME_SELECTOR_2=Choose which games appear in the Game Collection and Browser, and set the category order.
 GAME_SELECTOR_3=If you have a large collection, limiting the game list can reduce loading times and make browsing easier.

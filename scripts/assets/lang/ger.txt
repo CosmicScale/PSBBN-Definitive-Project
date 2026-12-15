@@ -288,6 +288,7 @@ GAME_INSTALLER_94=• Keine Unterstützung für ZSO-Komprimierung
 GAME_INSTALLER_95=• Konsole kann nicht über den Controller neu gestartet oder ausgeschaltet werden
 GAME_INSTALLER_96=• Langsamere Ladezeiten als bei OPL
 GAME_INSTALLER_97=RetroAchievements:
+GAME_INSTALLER_98=Bereite Artwork für die PSBBN-Spielesammlung vor...
 GAME_SELECTOR_1=Spieleauswahl
 GAME_SELECTOR_2=Wählen Sie Spiele für die Spielesammlung und den Browser aus und legen Sie die Kategorienreihenfolge fest.
 GAME_SELECTOR_3=Bei großen Sammlungen kann eine begrenzte Spieleliste Ladezeiten verkürzen und die Navigation erleichtern.

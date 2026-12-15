@@ -10,6 +10,7 @@ scripts/assets/NHDDL/system.cnf
 scripts/assets/extras/
 scripts/assets/ps2str/
 scripts/helper/genvmc
+scripts/helper/mkcover
 scripts/helper/.libs
 games/ART/*.png
 scripts/assets/HDD-OSD/
