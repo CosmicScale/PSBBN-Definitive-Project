@@ -4724,7 +4724,7 @@ unmount_apa
 
 HDL_TOC
 
-delete_partition=$(grep -o 'PP\.[^ ]\+' "$hdl_output")
+delete_partition=$(awk '$4 == "8MB" && $5 ~ /^PP\./ {print $5}' "$hdl_output")
 
 echo >> "${LOG_FILE}"
 echo "Existing PP Partitions:" >> "${LOG_FILE}"
@@ -4746,7 +4746,7 @@ if [ -n "$delete_partition" ]; then
 
     HDL_TOC
 
-    delete_partition=$(grep -o 'PP\.[^ ]\+' "$hdl_output")
+    delete_partition=$(awk '$4 == "8MB" && $5 ~ /^PP\./ {print $5}' "$hdl_output")
     
     if [ -n "$delete_partition" ]; then
         echo | tee -a "${LOG_FILE}"
