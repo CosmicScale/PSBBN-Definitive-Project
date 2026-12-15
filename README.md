@@ -65,14 +65,17 @@ Both installation options offer:
 
 # Changelog
 
-**December 12th, 2026 - PSBBN Definitive Patch 5.1.0**
+**December 15, 2026 - Russian localisation**  
+The PSBBN Definitive Project is now fully localised into Russian. Windows users should download the latest [PSBBN Launcher for Windows](#installing-on-windows). You can change the language of your [PSBBN](#psbbn) installation via the [Optional Extras](#optional-extras) menu.
+
+**December 12, 2026 - PSBBN Definitive Patch 5.1.0**
 - You can now change the behaviour of the ○ button in PSBBN **System Settings**, choosing between *Enter* and *Back*. When set to *Back*, the button prompts at the bottom of the screen are now displayed in the correct orientation, with "Enter" on the left and "Back" on the right.
 - The UI is now significantly faster and smoother thanks to the removal of encrypted system files and numerous other optimisations.
 - Support has been added for downloading and installing unencrypted games via the [Internet Channel](#internet-channel).
 
 To update, select [Update PS2 System Software](#update-ps2-system-software) from the PSBBN Definitive Project [Main Menu](#main-menu).
 
-**November 26th, 2026 - Goodbye POPStarter! Hello Ember, RetroAchievements, RiptOPL & More!**
+**November 26, 2026 - Goodbye POPStarter! Hello Ember, RetroAchievements, RiptOPL & More!**
 
 <p></p>
 
