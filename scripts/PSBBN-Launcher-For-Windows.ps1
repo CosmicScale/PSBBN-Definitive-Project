@@ -10,7 +10,7 @@ param(
 )
 
 # the version of this script itself, useful to know if a user is running the latest version
-$version = "1.3.2"
+$version = "1.3.0"
 
 # the label of the WSL machine. Still based on Debian, but this label makes sure we get the
 # machine created by this script and not some pre-existing Debian the user had.
@@ -21,7 +21,7 @@ $wslLabel = "PSBBN"
 $oplVolumeName = "OPL"
 
 # a list of subfolders to be created in the main folder if missing
-$defaultFolders = @('DVD', 'CD', 'Ember', 'POPS', 'APPS', 'music', 'movie', 'photo')
+$defaultFolders = @('DVD', 'CD', 'POPS', 'APPS', 'music', 'movie', 'photo')
 
 # the specific git branch to be checked out
 $gitBranch = "main"
@@ -71,6 +71,7 @@ switch -wildcard ($winLang) {
     "it*" { $winLang = "ita" }
     "pt*" { $winLang = "por" }
     "hu*" { $winLang = "hun" }
+    "uk*" { $winLang = "ukr" }
     default { $winLang = "eng" }
 }
 
@@ -451,6 +452,53 @@ $TEXT = @{
         error_11 = "WSL no está disponible en este ordenador."
         error_12 = "Las unidades USB y los lectores de tarjetas SD no son compatibles con el lanzador PSBBN para Windows."
   }
+
+    ukr = @{
+        prompt_01 = "Потрібно перезавантажити комп'ютер, щоб застосувати щойно встановлені функції."
+        prompt_02 = "Після перезавантаження просто запустіть цей скрипт знову."
+        prompt_03 = "Зараз комп'ютер буде перезавантажено. Збережіть роботу, введіть 'restart' і натисніть ENTER."
+        prompt_04 = "Дистрибутив WSL запропонує встановити ім'я користувача та пароль."
+        prompt_05 = "Ім'я користувача має починатися з малої літери та містити лише літери й цифри."
+        prompt_06 = "Потрібно встановити пароль."
+        prompt_07 = "Після завершення введіть 'exit' і натисніть ENTER, щоб продовжити."
+        prompt_08 = "Список доступних дисків:"
+        prompt_09 = "Оберіть диск для PSBBN, ввівши номер, або натисніть 'r' для оновлення списку."
+        prompt_10 = "Невірне введення. Спробуйте ще раз."
+        prompt_11 = "Обраний номер диска:"
+        prompt_12 = "Раніше використовувався такий шлях:"
+        prompt_13 = "Бажаєте продовжити його використання?"
+        prompt_14 = "Далі вам буде запропоновано обрати або створити папку на ПК (наприклад, C:\PSBBN)."
+        prompt_15 = "У цій папці зберігатимуться всі ігри, музика, відео та зображення, які ви плануєте встановити."
+        prompt_16 = "Обрано такий шлях:"
+        prompt_17 = "Перед продовженням можна додати ігри та інші медіафайли до цієї папки:"
+        prompt_18 = "Докладніше дивіться у Readme проєкту PSBBN Definitive Project."
+        prompt_19 = "Обрано мережевий диск, тому його потрібно підключити. Буде запитано пароль Linux."
+        prompt_20 = "Мережевий диск потрібно відключити. Буде запитано пароль Linux."
+        prompt_21 = "Приємного знайомства з PSBBN!"
+
+        warn_01 = "Для PSBBN потрібен диск місткістю щонайменше 32 ГБ."
+        warn_02 = "Віртуалізацію не увімкнено. Вона потрібна для запуску скриптів PSBBN."
+        warn_03 = "Якщо у вас процесор AMD, увімкніть SVM у BIOS."
+        warn_04 = "Якщо у вас процесор Intel, увімкніть VT-x у BIOS."
+        warn_05 = "Зверніться до інструкції материнської плати, якщо не можете знайти цей параметр."
+        warn_06 = "Не зберігайте файли у файловій системі Linux."
+        warn_07 = "Створіть папку на диску Windows і помістіть туди ISO та інші файли."
+        warn_08 = "Після цього можна знову запустити скрипт і обрати нову папку."
+        warn_09 = "Папку не обрано. Запустіть скрипт знову та оберіть папку."
+
+        error_01 = "Ваша версія Windows застаріла."
+        error_02 = "Потрібна збірка новіша за 19041."
+        error_03 = "Скрипт не зміг установити Git і не може продовжити."
+        error_04 = "Перевірте підключення до інтернету та спробуйте запустити скрипт знову."
+        error_05 = "Якщо проблема не зникне, спробуйте встановити для WSL мережевий режим 'mirrored' і повторіть спробу."
+        error_06 = "Для цього відкрийте програму 'WSL Settings', потім вкладку 'Networking'."
+        error_07 = "Там має бути параметр 'Networking Mode'. Оберіть 'Mirrored'."
+        error_08 = "Скрипт не зміг отримати список дисків."
+        error_09 = "Часто це спричинено пошкодженим сховищем WMI."
+        error_10 = "Виконайте пошук у мережі за запитом '0x80041031,Get-Disk', щоб знайти рішення."
+        error_11 = "WSL недоступний на цьому комп'ютері."
+        error_12 = "USB-накопичувачі та картридери SD не підтримуються PSBBN Launcher for Windows."
+    }
 }
 
 # --- Simple text function ---
@@ -553,8 +601,26 @@ function main {
     " -ForegroundColor Red
     Exit
   }
+  
+  # if a folder with the previous name of the git repository exists,
+  # rename it and move the git remote origin to the new url
+  wsl -d $wslLabel --cd "~" -- [ -d ./PSBBN-Definitive-English-Patch ] `
+    `&`& `( `
+      mv ./PSBBN-Definitive-English-Patch ./PSBBN-Definitive-Project `
+      `&`& cd PSBBN-Definitive-Project/ `
+      `&`& git remote set-url origin https://github.com/CosmicScale/PSBBN-Definitive-Project.git `
+    `)
 
-  setupRepository
+  # clone the PSBBN repo into ~, or pull if it's already there
+  Write-Host
+  wsl -d $wslLabel --cd "~" -- [ -d PSBBN-Definitive-Project/.git ] `
+    `&`& `( `
+      cd PSBBN-Definitive-Project/ `
+      `&`& git fetch origin $gitBranch `
+      `&`& git checkout $gitBranch `
+      `&`& git pull --ff-only `
+    `) `
+    `|`| git clone -b $gitBranch https://github.com/CosmicScale/PSBBN-Definitive-Project.git
 
   if (-Not ($isWslInstalled)) {
     Write-Host "------- Linux magic finishes ---------`n"
@@ -886,8 +952,8 @@ function getTargetPath {
   Write-Host "
     📀 PS2 DVD → /DVD (.iso, .zso)
     💿 PS2 CD → /CD (.bin+.cue, .iso, .zso)
-    💿 PS1 → /Ember (.bin+.cue, .VCD)
-    🎮 POPSTARTER.ELF → /POPS (SB.*.ELF XX.*.ELF)
+    💿 PS1 → /POPS (.bin+.cue, .VCD)
+    🎮 POPStarter → /POPS (SB.*.ELF)
     🛠️ Homebrew → /APPS (.elf, SAS .psu)
     🎵 Music → /music (.mp3, .m4a, .flac, .ogg)
     🎬 Video → /movie (.mp4, .m4v, .mkv, .vob, .mpg, ...)
@@ -999,52 +1065,6 @@ function preventsPickingWslPath ($path) {
     $(T 'warn_08')
     $(T 'warn_09')
     " -ForegroundColor Yellow
-    Exit
-  }
-}
-
-# set up the PSBBN-Definitive-Project git repository in the WSL machine
-function setupRepository {
-  # if a folder with the previous name of the git repository exists,
-  # rename it and move the git remote origin to the new url
-  wsl -d $wslLabel --cd "~" -- [ -d ./PSBBN-Definitive-English-Patch ] `
-    `&`& `( `
-      mv ./PSBBN-Definitive-English-Patch ./PSBBN-Definitive-Project `
-      `&`& cd PSBBN-Definitive-Project/ `
-      `&`& git remote set-url origin https://github.com/CosmicScale/PSBBN-Definitive-Project.git `
-    `)
-
-  # clone the PSBBN repo into ~, or pull if it's already there
-  Write-Host
-  $dirExists = wsl -d $wslLabel --cd "~" -- `
-    [ -d PSBBN-Definitive-Project/.git ] `
-    `&`& echo True `
-    `|`| echo False
-
-  if ([System.Convert]::ToBoolean($dirExists)) {
-    Write-Host "Pulling latest repo commit..."
-    $output = wsl -d $wslLabel --cd "~/PSBBN-Definitive-Project" -- `
-      git fetch origin $gitBranch `
-      `&`& git checkout $gitBranch `
-      `&`& git clean -dfq `
-      `&`& git pull --ff-only `
-      `|`| echo pull-error
-  }
-  else {
-    Write-Host "Cloning repo..."
-    $output = wsl -d $wslLabel --cd "~" -- `
-      git clone -b $gitBranch https://github.com/CosmicScale/PSBBN-Definitive-Project.git `
-      `|`| echo clone-error
-  }
-
-  if (($output -eq "pull-error") -or ($output -eq "clone-error")) {
-    Write-Host "
-    ❌ $(T 'error_03')
-    $(T 'error_04')
-    $(T 'error_05')
-    $(T 'error_06')
-    $(T 'error_07')
-    " -ForegroundColor Red
     Exit
   }
 }
