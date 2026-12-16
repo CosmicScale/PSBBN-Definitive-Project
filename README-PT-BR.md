@@ -13,7 +13,7 @@ O PSBBN é um software oficial da Sony para o PlayStation 2, lançado exclusivam
 - Assistir a vídeos no Canal de Filmes
 - Transferência de fotos de uma câmera digital e visualização delas no Canal de Fotos
 
-O **PSBBN Definitive Project** (anteriormente PSBBN Definitive English Patch) começou em 2023 como um patch de idioma Inglês para o PSBBN, mas expandiu-se continuamente bem além de seu escopo original. Este projeto agora oferece suporte a vários idiomas e busca preservar a estética e a experiência originais do PSBBN, ao mesmo tempo que introduz melhorias de qualidade de vida, com o objetivo de oferecer a configuração definitiva para o disco rígido interno do PlayStation 2.
+O **PSBBN Definitive Project** (anteriormente PSBBN Definitive English Patch) começou em 2023 como um patch de idioma Inglês para o PSBBN, mas expandiu-se continuamente bem além de seu escopo original. Este projeto agora oferece suporte a vários idiomas e busca preservar a estética e a experiência originais do PSBBN ao mesmo tempo em que introduz melhorias de qualidade de vida, com o objetivo de fornecer a configuração definitiva para o disco rígido interno do PlayStation 2.
 
 Você pode saber mais sobre o software PSBBN original na [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_Broadband_Navigator) e acompanhar o desenvolvimento deste projeto no meu [canal do YouTube](https://www.youtube.com/@CosmicScaleFactor).
 
@@ -65,6 +65,9 @@ Ambas as opções de instalação oferecem:
 
 # Registro de Alterações
 
+**15 de dezembro de 2026 - Localização em Russo**  
+O PSBBN Definitive Project agora está totalmente localizado para o Russo. Usuários do Windows devem baixar a versão mais recente do [PSBBN Launcher for Windows](#instalando-no-windows). Você pode alterar o idioma da sua instalação do [PSBBN](#psbbn) através do menu [Extras Opcionais](#extras-opcionais).
+
 **12 de dezembro de 2026 - PSBBN Definitive Patch 5.1.0**
 - Agora você pode alterar o comportamento do botão ○ nas **Configurações do Sistema** do PSBBN, escolhendo entre *Confirmar* e *Voltar*. Quando definido como *Voltar*, os indicadores de botões na parte inferior da tela agora são exibidos na orientação correta, com "Confirmar" à esquerda e "Voltar" à direita.
 - A interface agora está significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a diversas outras otimizações.
@@ -91,10 +94,10 @@ Para atualizar, selecione [Atualizar Software de Sistema do PS2](#atualizar-soft
 - Suporta jogos no formato `bin/cue`. Chega de converter jogos para `.vcd`!
 - Um menu no jogo facilita a troca de discos em jogos multidisco.
 - Chega de patches de compatibilidade individuais para cada jogo. A compatibilidade é significativamente aprimorada em relação ao POPStarter, com muitos jogos anteriormente injogáveis agora funcionando perfeitamente.
-- Não é mais necessário instalar o driver ATA BDM Assault no Memory Card do PS2.
+- Não é mais necessário instalar ATA BDM Assault Driver no Memory Card do PS2.
 - As instalações existentes de jogos de PS1 são migradas automaticamente do POPS para o [Ember](#ember), incluindo seus arquivos de save.
 
-**[RiptOPL](#riptopl) - O inicializador definitivo estilo Frankenstein para PS2 substitui o OPL, NHDDL e POPSLoader:**
+**[RiptOPL](#riptopl) - O Definitive Frankenstein PS2 Loader substitui o OPL, NHDDL e POPSLoader:**
 - Atua como o backend para inicialização de jogos de PS2 a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu)
 - Reduz os tempos de carregamento em até 12 segundos ao iniciar jogos de PS2 a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu) (com o [RetroAchievements](#retroachievements) desativado)
 - Suporta a inicialização de jogos de PS1 e PS2.
@@ -202,10 +205,10 @@ Para atualizar, selecione [Atualizar Software de Sistema do PS2](#atualizar-soft
 - [R3CONFIGURATOR](#r3configurator) atualizado para a versão [v1.3.0](https://github.com/saildot4k/R3CONFIGURATOR/releases/tag/v1.3.0).
 
 Outras alterações:
-- [POPSLoader](#popsloader) atualizado para a versão contínua mais recente.
-- Instalação mais fácil dos [drivers ATA BDM Assault](#instalando-o-ata-bdm-assault) com o [POPSLoader](#popsloader).
+- POPSLoader atualizado para a versão contínua mais recente.
+- Instalação mais fácil do ATA BDM Assault Driver com o POPSLoader.
 - [wLaunchELF_R3Z](#wlaunchelf-r3z) atualizado para a v4.75.
-- A configuração de idioma do [wLaunchELF_R3Z](#wlaunchelf-r3z) e do [POPSLoader](#popsloader) agora é definida automaticamente.
+- A configuração de idioma do [wLaunchELF_R3Z](#wlaunchelf-r3z) e do POPSLoader agora é definida automaticamente.
 - O idioma e a [configuração dos botões](#reatribuir-botões-cruz-e-círculo) para o [wLaunchELF_R3Z](#wlaunchelf-r3z) agora são definidos automaticamente
 - Adicionada a tradução em Português do Brasil do README do PSBBN Definitive Project.
 - Diversas correções de bugs e limpeza de código.
@@ -221,10 +224,10 @@ Outras alterações:
 - Um registro de alterações agora é exibido antes do [Menu Principal](#menu-principal) sempre que uma nova atualização é lançada.
 - Os scripts do **PSBBN Definitive Project** foram totalmente localizados para Inglês, Japonês, Francês, Espanhol, Alemão, Italiano e Português do Brasil. O idioma do sistema operacional é detectado automaticamente, e o projeto é executado nesse idioma, assumindo o Inglês como padrão caso não esteja disponível. Usuários de **Windows** precisarão atualizar para a versão mais recente do **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** para que este recurso funcione.
 - O [Instalador de Jogos](#instalar-jogos-e-aplicativos) agora conta com um [Seletor de Jogos](#seletor-de-jogos), permitindo selecionar quais jogos exibir na [Coleção de Jogos](#coleção-de-jogos) e na [Rotina de pesquisa](#hosdmenu). Se você tiver uma coleção grande, limitar o número de jogos exibidos pode melhorar sua experiência de navegação.
-- Os jogos de PS1 agora são instalados na partição exFAT junto com os jogos e aplicativos de PS2, removendo as limitações de espaço causadas pelo APA. Jogos instalados anteriormente permanecerão na partição `POPS` e ainda estarão funcionais. Para jogar jogos de PS1 a partir da partição exFAT, você **DEVE** instalar os [drivers do ATA BDM Assault](#installing-ata-bdm-assault) em um Memory Card de PS2.
+- Os jogos de PS1 agora são instalados na partição exFAT junto com os jogos e aplicativos de PS2, removendo as limitações de espaço causadas pelo APA. Jogos instalados anteriormente permanecerão na partição `POPS` e ainda estarão funcionais. Para jogar jogos de PS1 a partir da partição exFAT, você **DEVE** instalar o ATA BDM Assault Driver em um Memory Card de PS2.
 - Jogos de PS1 armazenados em um [compartilhamento de rede SMB](#iniciando-jogos-de-ps1-via-smb) agora podem ser iniciados a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu). Coloque um arquivo `POPSTARTER.ELF` renomeado com o prefixo `SB.` na pasta `POPS` e, em seguida, execute o [Instalador de Jogos](#instalar-jogos-e-aplicativos).
-- O aplicativo [POPSLoader](#popsloader) foi adicionado. Ele permite navegar e carregar jogos de PS1 facilmente. O [POPSLoader](#popsloader) pode ser iniciado pela [Coleção de Jogos](#game-collection), Menu Navigator, Rotina de pesquisa do [HOSDMenu](#hosdmenu), menu do sistema ou segurando [△](#boot-options) durante a inicialização.
-- A integração com o [POPSLoader](#popsloader) foi adicionada ao [Instalador de Jogos](#instalar-jogos-e-aplicativos); a arte do jogo é baixada automaticamente para todos os jogos de PS1.
+- O aplicativo POPSLoader foi adicionado. Ele permite navegar e carregar jogos de PS1 facilmente. O POPSLoader pode ser iniciado pela [Coleção de Jogos](#game-collection), Menu Navigator, Rotina de pesquisa do [HOSDMenu](#hosdmenu), menu do sistema ou segurando [△](#boot-options) durante a inicialização.
+- A integração com o POPSLoader foi adicionada ao [Instalador de Jogos](#instalar-jogos-e-aplicativos); a arte do jogo é baixada automaticamente para todos os jogos de PS1.
 - O **wLaunchELF-ISR** foi substituído pelo [wLaunchELF-R3Z](#wlaunchelf-r3z), adicionando suporte para o gerenciamento de arquivos na partição exFAT da unidade interna. Ele agora pode ser iniciado na inicialização segurando o botão [START](#opções-de-inicialização).
 - O **OSDMenu Configurator** foi substituído pelo [R3CONFIGURATOR](#r3configurator), adicionando suporte multilíngue.
 
@@ -1492,7 +1495,7 @@ Usuários de **Linux** podem encontrar esses arquivos de log em `PSBBN-Definitiv
 - Contém dados de [`TitlesDB_PS1_English.txt`](https://github.com/GDX-X/PFS-BatchKit-Manager/blob/main/PFS-BatchKit-Manager/BAT/TitlesDB/TitlesDB_PS1_English.txt) e [`TitlesDB_PS2_English.txt`](https://github.com/GDX-X/PFS-BatchKit-Manager/blob/main/PFS-BatchKit-Manager/BAT/TitlesDB/TitlesDB_PS2_English.txt) do [PFS-BatchKit-Manager](https://github.com/GDX-X/PFS-BatchKit-Manager) fornecidos por [GDX-X](https://github.com/GDX-X)
 - Contém dados de [`vmc_groups.list`](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin/blob/main/List%20Builder/vmc_groups.list) do [XEB+ neutrino Launcher Plugin](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin) feitos por [sync-on-luma](https://github.com/sync-on-luma)
 - Equipe de Localização do PSBBN
-  - Inglês — [CosmicScale](https://github.com/CosmicScale) & [Vincent O.](https://github.com/DWGW001)
+  - Inglês — [CosmicScale](https://github.com/CosmicScale)
   - Alemão — [Argo707](https://github.com/Argo707)
   - Italiano — [plamadika](https://github.com/plamadika) & [lcipria](https://github.com/lcipria)
   - Português do Brasil — [Emerson Teles (Emertels)](https://github.com/Emertels)
