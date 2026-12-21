@@ -979,14 +979,14 @@ option_two() {
         
         if [[ "$(printf '%s\n' "$psbbn_version" "2.10" | sort -V | head -n1)" != "2.10" ]]; then
             # $psbbn_version < 2.10
-            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 3.00. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 3.00" " " "${UI_TEXT[ERROR_VERSION_5]}"
+            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 5.1.0. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
+            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 5.1.0" " " "${UI_TEXT[ERROR_VERSION_5]}"
             UNMOUNT_OPL
             return 1
-        elif [[ "$(printf '%s\n' "$psbbn_version" "3.00" | sort -V | head -n1)" = "$psbbn_version" ]] \
-            && [[ "$psbbn_version" != "3.00" ]]; then
-            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 3.00. To update, please select Update PSBBN Software from the main menu and try again." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 3.00" " " "${UI_TEXT[ERROR_VERSION_6]}"
+        elif [[ "$(printf '%s\n' "$psbbn_version" "5.1.0" | sort -V | head -n1)" = "$psbbn_version" ]] \
+            && [[ "$psbbn_version" != "5.1.0" ]]; then
+            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 5.1.0. To update, please select Update PSBBN Software from the main menu and try again." >> "${LOG_FILE}"
+            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 5.1.0" " " "${UI_TEXT[ERROR_VERSION_6]}"
             UNMOUNT_OPL
             return 1
         fi
@@ -1020,32 +1020,23 @@ option_two() {
         esac
     done
 
+    case "$choice" in
+    b|B)
+        UNMOUNT_OPL
+        return 0
+        ;;
+    esac
+
     if [[ "$choice" == "1" ]]; then
-        BUTTON="X"
+        ENTER="1"
         OPL_ENTER="1"
         R3CONFIG_ENTER="0"
         WLE_ENTER="1"
     else
-        BUTTON="O"
+        ENTER="0"
         OPL_ENTER="0"
         R3CONFIG_ENTER="1"
         WLE_ENTER="0"
-    fi
-
-    if grep -q '^ENTER =' "$OPL/version.txt" 2>> "${LOG_FILE}"; then
-        sed -i "s/^ENTER =.*/ENTER = $BUTTON/" "$OPL/version.txt" || {
-            echo "[X] Error: Failed to update button config in version.txt." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_CHANGE_LANGUAGE_3]}" "$OPL/version.txt"
-            UNMOUNT_OPL
-            return 1
-        }
-    else
-        echo "ENTER = $BUTTON" >> "$OPL/version.txt" || {
-            echo "[X] Error: Failed to add button config to version.txt." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_CHANGE_LANGUAGE_3]}" "$OPL/version.txt"
-            UNMOUNT_OPL
-            return 1
-        }
     fi
 
     if grep -q '^swap_select_btn=' "${OPL}/settings_riptopl.cfg" 2>> "${LOG_FILE}"; then
@@ -1102,72 +1093,49 @@ option_two() {
 
     UNMOUNT_OPL || return 1
 
-    if [ "$OS" = "HOSD" ]; then
-        SWAP_SPLASH
-        echo "[✓] Buttons Swapped Successfully" >> "${LOG_FILE}"
-        center_title "[✓] ${UI_TEXT[REASSIGN_BUTTONS_4]}"
-        echo
-        center_text "${UI_TEXT[CONTINUE]}"
-        echo
-        read -n 1 -s -r -p "$text" </dev/tty
-        return 0
-    fi
-
-    LINUX_PARTITIONS=("__linux.4" )
-    APA_PARTITIONS=("__system" )
+    APA_PARTITIONS=("__sysconf" )
 
     mapper_probe && \
-    mount_cfs    && \
     mount_pfs    || return 1
 
     ls -l "$(platform_mapper_dir)" >> "${LOG_FILE}"
     df >> "${LOG_FILE}"
 
-    case "$choice" in
-        1)
-            echo "Western layout selected." >> "${LOG_FILE}"
-            if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1
-            then
-                SWAP_SPLASH
-                echo "[✓] Buttons Swapped Successfully" >> "${LOG_FILE}"
-                center_title "[✓] ${UI_TEXT[REASSIGN_BUTTONS_4]}"
-                echo
-                center_text "${UI_TEXT[CONTINUE]}"
-                read -n 1 -s -r -p "$text" </dev/tty
-            else
-                SWAP_SPLASH
-                echo "[X] Error: Failed to swap buttons." >> "${LOG_FILE}"
-                error_msg "${UI_TEXT[ERROR_REASSIGN_BUTTONS_3]}"
-                return 1
-            fi
-            ;;
+    CURRENT_ENTER=$(sed -n '/^\[pad\]/,/^\[/ {
+        s/^[[:space:]]*enter[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p
+    }' "${STORAGE_DIR}/__sysconf/conf/system.ini" 2>/dev/null)
 
-                
-        2)
-            echo "Japanese layout selected." >> "${LOG_FILE}"
-            if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux_jpn" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1
-            then
-                SWAP_SPLASH
-                echo "[✓] Buttons Swapped Successfully" >> "${LOG_FILE}"
-                center_title "[✓] ${UI_TEXT[REASSIGN_BUTTONS_4]}"
-                echo
-                center_text "${UI_TEXT[CONTINUE]}"
-                echo
-                read -n 1 -s -r -p "$text" </dev/tty
-            else
-                SWAP_SPLASH
-                echo "[X] Error: Failed to swap buttons." >> "${LOG_FILE}"
-                error_msg "${UI_TEXT[ERROR_REASSIGN_BUTTONS_3]}"
-                return 1
-            fi
-            ;;
-        b|B)
-            ;;
-    esac
+    if [[ -z "$CURRENT_ENTER" ]]; then
+        mkdir -p "${STORAGE_DIR}/__sysconf/conf/"
+        cat >> "${STORAGE_DIR}/__sysconf/conf/system.ini" <<EOL
+[pad]
+	enter = ${ENTER};	# 0:circle 1:cross
+
+EOL
+
+        if [[ $? -ne 0 ]]; then
+            echo "[X] Error: Failed to swap buttons." >> "${LOG_FILE}"
+            error_msg "${UI_TEXT[ERROR_REASSIGN_BUTTONS_3]}"
+            clean_up
+            return 1
+        fi
+
+    else
+        sed -i '/^\[pad\]/,/^\[/ s/^\([[:space:]]*enter[[:space:]]*=[[:space:]]*\)[^;]*/\1'"$ENTER"'/' "${STORAGE_DIR}/__sysconf/conf/system.ini" || {
+        echo "[X] Error: Failed to swap buttons." >> "${LOG_FILE}"
+        error_msg "${UI_TEXT[ERROR_REASSIGN_BUTTONS_3]}"
+        clean_up
+        return 1
+    }
+    fi
+
+    SWAP_SPLASH
+    echo "[✓] Buttons Swapped Successfully" >> "${LOG_FILE}"
+    center_title "[✓] ${UI_TEXT[REASSIGN_BUTTONS_4]}"
+    echo
+    center_text "${UI_TEXT[CONTINUE]}"
+    echo
+    read -n 1 -s -r -p "$text" </dev/tty
 
     clean_up || return 1
     echo clean up afterwards: >> "${LOG_FILE}"
@@ -1187,16 +1155,7 @@ option_three() {
     
     if [ "$OS" = "PSBBN" ]; then
         psbbn_version=$(head -n 1 "$OPL/version.txt" 2>/dev/null)
-        ENTER=$(awk -F' *= *' '$1=="ENTER"{print $2}' "${OPL}/version.txt")
         SCREEN=$(awk -F' *= *' '$1=="SCREEN"{print $2}' "${OPL}/version.txt")
-
-        if [[ -z "$ENTER" ]]; then
-            if [[ "$lang" == "jpn" ]]; then
-                echo "ENTER = O" >> "$OPL/version.txt"
-            else
-                echo "ENTER = X" >> "$OPL/version.txt"
-            fi
-        fi
 
         if [[ -z "$SCREEN" ]]; then
             echo "SCREEN = 4:3" >> "$OPL/version.txt"
@@ -1204,14 +1163,14 @@ option_three() {
 
         if [[ "$(printf '%s\n' "$psbbn_version" "2.10" | sort -V | head -n1)" != "2.10" ]]; then
             # $psbbn_version < 2.10
-            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 4.1.0. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 4.1.0" " " "${UI_TEXT[ERROR_VERSION_5]}"
+            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 5.1.0. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
+            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 5.1.0" " " "${UI_TEXT[ERROR_VERSION_5]}"
             UNMOUNT_OPL
             return 1
-        elif [[ "$(printf '%s\n' "$psbbn_version" "4.1.0" | sort -V | head -n1)" = "$psbbn_version" ]] \
-            && [[ "$psbbn_version" != "4.1.0" ]]; then
-            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 4.1.0. To update, please select Update PSBBN Software from the main menu and try again." >> "${LOG_FILE}"
-            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 4.1.0" " " "${UI_TEXT[ERROR_VERSION_6]}"
+        elif [[ "$(printf '%s\n' "$psbbn_version" "5.1.0" | sort -V | head -n1)" = "$psbbn_version" ]] \
+            && [[ "$psbbn_version" != "5.1.0" ]]; then
+            echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 5.1.0. To update, please select Update PSBBN Software from the main menu and try again." >> "${LOG_FILE}"
+            error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 5.1.0" " " "${UI_TEXT[ERROR_VERSION_6]}"
             UNMOUNT_OPL
             return 1
         fi
@@ -1483,27 +1442,6 @@ option_three() {
             return 1
         }
         
-        # Update buttons
-        if [[ "$ENTER" == "O" ]] || { [[ -z "$ENTER" ]] && [[ "$lang" == "jpn" ]]; }; then
-            if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux_jpn" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1 ; then
-                echo "Copied kernel and enter button set to O" >> "${LOG_FILE}"
-            else
-                echo "[X] Error: Failed to copy kernel file." >> "$LOG_FILE"
-                error_msg "${UI_TEXT[ERROR_CHANGE_LANGUAGE_5]}"
-            fi
-        elif [[ "$ENTER" == "X" ]] || { [[ -z "$ENTER" ]] && [[ "$lang" != "jpn" ]]; }; then
-            if sudo cp -f "${ASSETS_DIR}/kernel/vmlinux" "${STORAGE_DIR}/__system/p2lboot/vmlinux" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/x.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_r.tm2" >> "${LOG_FILE}" 2>&1 \
-                && sudo cp -f "${ASSETS_DIR}/kernel/o.tm2" "${STORAGE_DIR}/__linux.4/bn/data/tex/btn_d.tm2" >> "${LOG_FILE}" 2>&1 ; then
-                echo "Copied kernel and enter button set to X" >> "${LOG_FILE}"
-            else
-                echo "[X] Error: Failed to copy kernel file." >> "$LOG_FILE"
-                error_msg "${UI_TEXT[ERROR_CHANGE_LANGUAGE_5]}"
-            fi
-        fi
-
         if [[ "$SCREEN" == "full" ]]; then
             SIZE_NAME="Full"
             case "$lang" in
@@ -1559,15 +1497,8 @@ option_three() {
     center_title "[✓] ${UI_TEXT[CHANGE_LANGUAGE_13]} $LANG_DISPLAY"
 
     printf '\n  %s\n\n' "${UI_TEXT[CHANGE_LANGUAGE_14]}"
+    printf '  %s\n\n' "${UI_TEXT[CHANGE_LANGUAGE_15]}"
 
-    if [ "$OS" = "PSBBN" ]; then
-        printf '  %s\n\n' "${UI_TEXT[CHANGE_LANGUAGE_15]}"
-        if [[ -z "$ENTER" ]]; then
-            printf '  %s\n\n' "${UI_TEXT[CHANGE_LANGUAGE_16]}"
-        fi
-    else
-        printf '  %s\n\n' "${UI_TEXT[CHANGE_LANGUAGE_17]}"
-    fi
     printf "==============================================================================================================\n\n"
     center_text "${UI_TEXT[CONTINUE]}"
     read -n 1 -s -r -p "$text" </dev/tty
@@ -1593,7 +1524,7 @@ option_four() {
     
     if [[ "$(printf '%s\n' "$psbbn_version" "2.10" | sort -V | head -n1)" != "2.10" ]]; then
         # $psbbn_version < 2.10
-        echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 4.0. 0. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
+        echo "[X] Error: PSBBN Definitive Patch version $psbbn_version is lower than the required version of 4.0.0. To update, please select 'Install PSBBN' from the main menu and try again." >> "${LOG_FILE}"
         error_msg "${UI_TEXT[ERROR_VERSION_3]} $psbbn_version" "${UI_TEXT[ERROR_VERSION_4]} 4.0.0" " " "${UI_TEXT[ERROR_VERSION_5]}"
         return 1
     elif [[ "$(printf '%s\n' "$psbbn_version" "4.0.0" | sort -V | head -n1)" = "$psbbn_version" ]] \

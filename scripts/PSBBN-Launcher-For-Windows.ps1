@@ -71,6 +71,7 @@ switch -wildcard ($winLang) {
     "it*" { $winLang = "ita" }
     "pt*" { $winLang = "por" }
     "hu*" { $winLang = "hun" }
+    "ru*" { $winLang = "rus" }
     default { $winLang = "eng" }
 }
 
@@ -403,9 +404,9 @@ $TEXT = @{
         error_10 = "Faça uma pesquisa na web por '0x80041031,Get-Disk' para encontrar soluções."
         error_11 = "O WSL não está disponível neste computador."
         error_12 = "Unidades USB e leitores de cartão SD não são suportados pelo PSBBN Launcher for Windows."
-  }
+    }
 
-  spa = @{
+    spa = @{
         prompt_01 = "Debe reiniciar su equipo para aplicar las funciones recién instaladas."
         prompt_02 = "Una vez que haya reiniciado, simplemente ejecute este script de nuevo."
         prompt_03 = "Está a punto de reiniciar su PC. Guarde su trabajo, escriba 'restart' y presione ENTER."
@@ -450,7 +451,55 @@ $TEXT = @{
         error_10 = "Realice una búsqueda web de '0x80041031,Get-Disk' para encontrar soluciones."
         error_11 = "WSL no está disponible en este ordenador."
         error_12 = "Las unidades USB y los lectores de tarjetas SD no son compatibles con el lanzador PSBBN para Windows."
-  }
+    }
+
+
+    rus = @{
+        prompt_01 = "Вам необходимо перезагрузить компьютер, чтобы применить новые установленные функции."
+        prompt_02 = "После перезапуска просто запустите этот скрипт еще раз."
+        prompt_03 = "Вы собираетесь перезагрузить компьютер. Сохраните свою работу, введите 'restart' и нажмите Enter."
+        prompt_04 = "Дистрибутив WSL предложит вам установить имя пользователя и пароль."
+        prompt_05 = "Имя пользователя должно начинаться со строчной буквы и содержать только буквы и цифры."
+        prompt_06 = "Вы должны установить пароль."
+        prompt_07 = "После завершения введите 'exit' и нажмите ENTER, чтобы продолжить."
+        prompt_08 = "Список доступных дисков:"
+        prompt_09 = "Выберите диск для PSBBN, введя номер, или нажмите 'r', чтобы обновить список."
+        prompt_10 = "Неверный ввод. Пожалуйста, попробуйте еще раз."
+        prompt_11 = "Выбранный номер диска:"
+        prompt_12 = "Ранее использовался следующий путь:"
+        prompt_13 = "Хотите продолжить его использование?"
+        prompt_14 = "Далее вам будет предложено выбрать или создать папку на вашем ПК (например, C:\\PSBBN)."
+        prompt_15 = "В этой папке хранятся все игры, музыка, видео и файлы изображений, которые вы планируете установить."
+        prompt_16 = "Был выбран следующий путь:"
+        prompt_17 = "Прежде чем продолжить, вы можете добавить в эту папку свои игры и другие медиафайлы:"
+        prompt_18 = "Дополнительную информацию см. в файле Readme PSBBN Definitive Project."
+        prompt_19 = "Выбран сетевой диск, его необходимо смонтировать. Вам будет предложено ввести пароль Linux."
+        prompt_20 = "Сетевой диск необходимо отключить. Вам будет предложено ввести пароль Linux."
+        prompt_21 = "Удачи, исследуя PSBBN!"
+
+        warn_01 = "Для PSBBN тре��уется диск минимальной емкостью 32 ГБ."
+        warn_02 = "Виртуализация не включена. Требуется для запуска скриптов PSBBN."
+        warn_03 = "Если у вас процессор AMD, включите SVM в BIOS."
+        warn_04 = "Если у вас процессор Intel, включите VT-x в BIOS."
+        warn_05 = "Если у вас возникли проблемы с поиском этой настройки, обратитесь к руководству по материнской плате."
+        warn_06 = "Не следует хранить файлы в файловой системе Linux."
+        warn_07 = "Создайте папку на диске Windows и поместите туда свои ISO и другие файлы."
+        warn_08 = "Как только это будет сделано, вы можете запустить этот скрипт еще раз и выбрать новую папку."
+        warn_09 = "Папка не выбрана, перезапустите этот скрипт и выберите папку."
+
+        error_01 = "Ваша версия Windows устарела."
+        error_02 = "Требуется сборка выше 19041."
+        error_03 = "Скрипту не удалось установить Git, и поэтому он не может продолжить работу."
+        error_04 = "Проверьте подключение к Интернету и попробуйте з��пустить скрипт еще раз."
+        error_05 = "Если проблема не устранена, попробуйте установить сетевой режим WSL на 'mirrored' и повторите попытку."
+        error_06 = "Для этого откройте приложение 'WSL Settings', затем вкладку 'Networking'."
+        error_07 = "Вы должны увидеть там опцию 'Networking Mode'. Выберите 'Зеркало'."
+        error_08 = "Скрипту не удалось вывести список дисков."
+        error_09 = "Часто это происходит из-за повреждения репозитория WMI."
+        error_10 = "Чтобы найти решения, выполните поиск в Интернете по запросу '0x80041031,Get-Disk'."
+        error_11 = "WSL недоступен на этом компьютере."
+        error_12 = "USB-накопители и устройства чтения SD-карт не поддерживаются PSBBN Launcher for Windows."
+    }
 }
 
 # --- Simple text function ---

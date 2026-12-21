@@ -1,3 +1,5 @@
-• La Bibliothèque de Jeux de PSBBN se charge désormais beaucoup plus rapidement. Lors de tests effectués avec un SSD contenant environ 200 jeux, le chargement prenait auparavant environ 12 secondes. Il est désormais quasiment instantané !
+• Vous pouvez désormais modifier le comportement du bouton ○ dans les paramètres système de PSBBN, en choisissant entre Entrée et Retour. Lorsque Retour est sélectionné, les indications des boutons en bas de l'écran s'affichent désormais dans le bon ordre, avec « Entrée » à gauche et « Retour » à droite.
 
-• La liste des jeux est maintenant mise en cache et n'est vérifiée qu'en cas de besoin pour détecter d'éventuelles modifications. Le premier lancement de la Bibliothèque de Jeux, ou après l'installation ou la suppression de jeux, le chargement prendra plus de temps.
+• L'interface est désormais nettement plus rapide et fluide grâce à la suppression des fichiers système chiffrés et à de nombreuses autres optimisations.
+
+• Ajout de la prise en charge du téléchargement et de l'installation de jeux non chiffrés via la Chaîne Internet.

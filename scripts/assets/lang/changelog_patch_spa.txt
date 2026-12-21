@@ -1,3 +1,5 @@
-• La Colección de juegos de PSBBN ahora se carga mucho más rápido. En las pruebas realizadas con un SSD que contenía aproximadamente 200 juegos, la carga tardaba antes unos 12 segundos. ¡Ahora es prácticamente instantánea!
+• Ahora puedes cambiar el comportamiento del botón ○ en los Ajustes del sistema de PSBBN, eligiendo entre Enter y Atrás. Cuando se selecciona Atrás, las indicaciones de los botones en la parte inferior de la pantalla se muestran ahora en la orientación correcta, con «Aceptar» a la izquierda y «Atrás» a la derecha.
 
-• La lista de juegos ahora se almacena en caché y solo se comprueba si hay cambios cuando es necesario. La primera vez que se inicia la Colección de juegos, o después de instalar o eliminar juegos, la carga tardará más tiempo.
+• La interfaz ahora es mucho más rápida y fluida gracias a la eliminación de los archivos del sistema cifrados y a muchas otras optimizaciones.
+
+• Se ha añadido compatibilidad con la descarga e instalación de juegos sin cifrar a través del Canal de Internet.

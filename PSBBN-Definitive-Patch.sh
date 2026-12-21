@@ -136,9 +136,9 @@ case "$SYS_LANG" in
     hu*)
         LANG_FILE="hun"
        ;;
-    #ru*)
-    #    LANG_FILE="rus"
-    #   ;;
+    ru*)
+        LANG_FILE="rus"
+       ;;
     *)
         LANG_FILE="eng"
         ;;
@@ -297,13 +297,16 @@ def wrap_japanese(text):
     return lines
 
 
-def is_mostly_latin(text):
-    return sum(1 for c in text if ord(c) < 128) > len(text) * 0.5
-
+def is_cjk(text):
+    return any(
+        '\u3040' <= c <= '\u30ff' or
+        '\u3400' <= c <= '\u4dbf' or
+        '\u4e00' <= c <= '\u9fff'
+        for c in text
+    )
 
 def wrap(line):
-    return wrap_english(line) if is_mostly_latin(line) else wrap_japanese(line)
-
+    return wrap_japanese(line) if is_cjk(line) else wrap_english(line)
 
 wrapped = []
 max_w = 0
@@ -482,12 +485,8 @@ check_required_files() {
         "${ASSETS_DIR}/Icon-templates/PS1-Template.png"
         "${ASSETS_DIR}/music/bitrate"
         "${ASSETS_DIR}/music/music.db"
-        "${ASSETS_DIR}/kernel/vmlinux"
-        "${ASSETS_DIR}/kernel/vmlinux_jpn"
         "${ASSETS_DIR}/kernel/ps2-linux-ntsc"
         "${ASSETS_DIR}/kernel/ps2-linux-vga"
-        "${ASSETS_DIR}/kernel/o.tm2"
-        "${ASSETS_DIR}/kernel/x.tm2"
         "${ASSETS_DIR}/autorun.ico"
         "${TOOLKIT_PATH}/.envrc"
         "${SCRIPTS_DIR}/nix/flake.lock"

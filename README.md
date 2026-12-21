@@ -13,7 +13,7 @@ PSBBN is official Sony software for the PlayStation 2, released exclusively in J
 - Watching videos in the Movie Channel
 - Transferring photos from a digital camera and viewing them in the Photo Channel
 
-The **PSBBN Definitive Project** (formerly the PSBBN Definitive English Patch) began in 2023 as an English-language patch for PSBBN, but steadily expanded well beyond its original scope. This project now supports multiple languages and aims to provide the ultimate setup for the PlayStation 2's internal drive.
+The **PSBBN Definitive Project** (formerly the PSBBN Definitive English Patch) began in 2023 as an English-language patch for PSBBN, but steadily expanded well beyond its original scope. This project now supports multiple languages and strives to preserve the original aesthetic and experience of PSBBN while introducing quality-of-life improvements, with the aim of providing the ultimate setup for the PlayStation 2's internal hard drive.
 
 You can find out more about the original PSBBN software on [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_Broadband_Navigator) and follow the development of this project on my [YouTube channel](https://www.youtube.com/@CosmicScaleFactor).
 
@@ -65,7 +65,17 @@ Both installation options offer:
 
 # Changelog
 
-**November 26th, 2026 - Goodbye POPStarter! Hello Ember, RetroAchievements, RiptOPL & More!**
+**December 15, 2026 - Russian localisation**  
+The PSBBN Definitive Project is now fully localised into Russian. Windows users should download the latest [PSBBN Launcher for Windows](#installing-on-windows). You can change the language of your [PSBBN](#psbbn) installation via the [Optional Extras](#optional-extras) menu.
+
+**December 12, 2026 - PSBBN Definitive Patch 5.1.0**
+- You can now change the behaviour of the ○ button in PSBBN **System Settings**, choosing between *Enter* and *Back*. When set to *Back*, the button prompts at the bottom of the screen are now displayed in the correct orientation, with "Enter" on the left and "Back" on the right.
+- The UI is now significantly faster and smoother thanks to the removal of encrypted system files and numerous other optimisations.
+- Support has been added for downloading and installing unencrypted games via the [Internet Channel](#internet-channel).
+
+To update, select [Update PS2 System Software](#update-ps2-system-software) from the PSBBN Definitive Project [Main Menu](#main-menu).
+
+**November 26, 2026 - Goodbye POPStarter! Hello Ember, RetroAchievements, RiptOPL & More!**
 
 <p></p>
 
@@ -1131,17 +1141,19 @@ The **Definitive Patch** enhances and extends its functionality, offering:
 - Large HDD support — originally limited to 128 GB. Drives up to 2 TB are now supported using [APA-Jail](#apa-jail)
 - Online system updates redirected to a custom server, allowing definitive patch updates to be installed directly to your console.
 - [Launch PS1 and PS2 Game Discs](#launching-ps1-and-ps2-game-discs) with support for Game ID, MechaPwn, and built-in PS1VmodeNeg
+- Significantly faster and smoother UI thanks to the removal of encrypted system files and numerous other optimisations.
+- A direct link to the [Game Collection](#game-collection) on the **Top Menu** for quick access
 - Faster loading of large game lists in the [Game Collection](#game-collection)
 - A music partition up to 114 GB for around 180 albums[*](#known-issues); originally limited to 5 GB
 - A contents partition up to 114 GB for the storage of movies and photos; originally limited to 5 GB
-- A direct link to the [Game Collection](#game-collection) on the **Top Menu** for quick access
 - DNAS authorization checks bypassed to enable access to the [online channels](#internet-channel)
 - [Online channels](#internet-channel) from Sony, Hudson, EA, Konami, Capcom, Namco, KOEI, Bandai, So-Net, and BIGLOBE
 - Original Japanese [online channels](#internet-channel) in Japanese on Japanese installs and in English on all other installs
+- Support for downloading unencrypted games via the [online Channel](#internet-channel)
 - **Audio Player** feature re-added to the [Music Channel](#music-channel) from an earlier release of PSBBN, allowing compatibility with NetMD MiniDisc Recorders[*](#known-issues)
 - Manual and troubleshooting pages regarding the **Audio Player** feature re-added to the user guide
 - Japanese QWERTY on-screen keyboard replaced with US English on-screen keyboard[*](#known-issues)
-- An option to swap the functions of the × and ○ buttons
+- An option to swap the functions of the × and ○ buttons added to the System Settings
 - An option to change screen settings (normally locked 4:3), with selectable modes: 4:3, Full, and 16:9.
 - Support for the PlayStation 2 DVD remote control[*](#known-issues)
 
@@ -1445,13 +1457,12 @@ You can find more troubleshooting advice on the xeRAbora website [here](https://
 ## Known Issues
 - PSBBN will freeze at the "PlayStation 2" logo when booting, if a third-party, unofficial HDD adapter is used. **An official Sony Network Adapter is required**.
 - PSBBN will freeze when launching games or apps if a mod chip is active. To use PSBBN, mod chips must be disabled.
-- In PSBBN, the × and ○ button swap is only supported on DualShock 2 controllers
-- In PSBBN, the media buttons on the PS2 DVD Remote Control are only supported on SCPH-5000x consoles with a built-in IR receiver. The remote control can behave erratically if no controller is plugged into Controller Port 1.
-- MiniDisc support is broken as of patch version 2.10 and above. I hope to fix this in a future update  
+- In PSBBN, the media buttons on the PS2 DVD Remote Control are only supported on SCPH-5000x consoles with a built-in IR receiver.
+- MiniDisc support is broken as of patch version 2.10 and above. I hope to fix this in a future update.
 - PSBBN defaults to a Japanese on-screen keyboard. A US English keyboard is also available. Press SELECT repeatedly to switch to it. Due to a bug, the spacebar on the US English keyboard doesn’t work. Instead, use the △ button on the controller to enter a space.
 - Music installed with the Music Installer is only playable if written to the first 3 GB of the music partition. Music ripped from audio CDs in the [Music Channel](#music-channel) is unaffected and can use the full capacity of the partition.
 - PSBBN only supports dates up to the end of 2030. When setting the time and date, the year must be set to 2030 or below.
-- Japanese PSBBN installations will fail on drives smaller than 128 GB
+- Japanese PSBBN installations will fail on drives smaller than 128 GB.
 - exFAT partition cannot exceed 2 TB. When using a larger drive, remaining space beyond that will be unusable.
 - **wLaunchELF** and other native PS2 apps may fail to create APA partitions on the PS2 drive. To avoid drive corruption, new APA partitions should only be created using the version of **PFS Shell** included with this project.
 - APA partitions must not be created beyond the space reserved for APA during installation. Doing so will overwrite data on the exFAT partition.
@@ -1484,7 +1495,7 @@ Please include all relevant log files:
 - Contains data from the [OPL-Games-Infos-Database-Project](https://github.com/GDX-X/OPL-Games-Infos-Database-Project) by [GDX-X](https://github.com/GDX-X)
 - Contains data from [`vmc_groups.list`](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin/blob/main/List%20Builder/vmc_groups.list) from [XEB+ neutrino Launcher Plugin](https://github.com/sync-on-luma/xebplus-neutrino-loader-plugin) by [sync-on-luma](https://github.com/sync-on-luma)
 - PSBBN Localization Team
-  - English — [CosmicScale](https://github.com/CosmicScale)
+  - English — [CosmicScale](https://github.com/CosmicScale) & [Vincent O.](https://github.com/DWGW001)
   - German — [Argo707](https://github.com/Argo707)
   - Italian — [plamadika](https://github.com/plamadika) & [lcipria](https://github.com/lcipria)
   - Brazilian Portuguese — [Emerson Teles (Emertels)](https://github.com/Emertels)

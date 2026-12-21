@@ -1,3 +1,5 @@
-• The PSBBN Game Collection now loads significantly faster. In tests using an SSD with approximately 200 games, loading previously took around 12 seconds. It is now virtually instantaneous!
+• You can now change the behaviour of the ○ button in PSBBN System Settings, choosing between Enter and Back. When set to Back, the button prompts at the bottom of the screen are now displayed in the correct orientation, with "Enter" on the left and "Back" on the right.
 
-• The games list is now cached and only checked for changes when necessary. The first time the Game Collection is launched, or after games are installed or removed, loading will take longer.
+• The UI is now significantly faster and smoother thanks to the removal of encrypted system files and numerous other optimisations.
+
+• Added support for downloading and installing unencrypted games via the Internet Channel.

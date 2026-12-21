@@ -13,7 +13,7 @@ O PSBBN é um software oficial da Sony para o PlayStation 2, lançado exclusivam
 - Assistir a vídeos no Canal de Filmes
 - Transferência de fotos de uma câmera digital e visualização delas no Canal de Fotos
 
-O **PSBBN Definitive Project** (anteriormente PSBBN Definitive English Patch) começou em 2023 como um patch de idioma Inglês para o PSBBN, mas expandiu-se continuamente bem além de seu escopo original. Este projeto agora oferece suporte a vários idiomas e tem como objetivo fornecer a configuração definitiva para a unidade interna do PlayStation 2.
+O **PSBBN Definitive Project** (anteriormente PSBBN Definitive English Patch) começou em 2023 como um patch de idioma Inglês para o PSBBN, mas expandiu-se continuamente bem além de seu escopo original. Este projeto agora oferece suporte a vários idiomas e busca preservar a estética e a experiência originais do PSBBN ao mesmo tempo em que introduz melhorias de qualidade de vida, com o objetivo de fornecer a configuração definitiva para o disco rígido interno do PlayStation 2.
 
 Você pode saber mais sobre o software PSBBN original na [Wikipedia](https://en.wikipedia.org/wiki/PlayStation_Broadband_Navigator) e acompanhar o desenvolvimento deste projeto no meu [canal do YouTube](https://www.youtube.com/@CosmicScaleFactor).
 
@@ -58,12 +58,22 @@ Ambas as opções de instalação oferecem:
 - **PSBBN Definitive Patch** — uma versão aprimorada do software [PSBBN](#psbbn) da Sony que oferece [muitas vantagens](#psbbn) em relação à versão padrão
 - Visualizar, navegar e iniciar os jogos e aplicativos diretamente da [Coleção de Jogos](#coleção-de-jogos) com uma interface no estilo 'cover-flow'
 - [Canal de Música](#canal-de-música) para reprodução de música e extração de CDs. Use o [Instalador de Música](#instalar-música) para instalar arquivos de música a partir do PC (`.mp3`, `.m4a`, `.flac`, `.ogg`)
-- [Canal de Filmes](#canal-de-filmes) para reprodução de vídeo. Baixe vídeos dos [canais online](#canal-de-internet) ou use o [Instalador de Filmes](#instalar-filmes) para instalar arquivos de vídeo a partir do PC (`.mp4`, `.m4v`, `.mkv`, `.vob`, `.pss`, `.psm` e outros formatos populares)
+- [Canal de Filmes](#canal-de-filmes) para reprodução de vídeo. Baixe vídeos dos [canais online](#canal-de-internet) ou use o [Instalador de Filmes](#instalar-filmes) para instalar arquivos de vídeo a partir do PC (`.mp4` `.m4v`, `.mkv`, `.vob`, `.pss`, `.psm` e outros formatos populares)
 - [Canal de Fotos](#canal-de-fotos) para visualização de imagens. Importe imagens de unidades USB ou câmeras digitais, ou instale-as a partir do PC usando o [Instalador de Fotos](#instalar-fotos) (`.jpg`, `.png`, `.tif`, `.gif`, `.bmp` e outros formatos comuns)
 - [Canal de Internet](#canal-de-internet) que oferece acesso a espelhos (mirrors) dos canais de jogos online originais de várias produtoras, permitindo que você baixe trailers de jogos, capturas de tela e jogue jogos retrô clássicos
 - [Extras opcionais](#extras-opcionais), como a instalação do [PS2 Linux](#instalar-ps2-linux)
 
 # Registro de Alterações
+
+**15 de dezembro de 2026 - Localização em Russo**  
+O PSBBN Definitive Project agora está totalmente localizado para o Russo. Usuários do Windows devem baixar a versão mais recente do [PSBBN Launcher for Windows](#instalando-no-windows). Você pode alterar o idioma da sua instalação do [PSBBN](#psbbn) através do menu [Extras Opcionais](#extras-opcionais).
+
+**12 de dezembro de 2026 - PSBBN Definitive Patch 5.1.0**
+- Agora você pode alterar o comportamento do botão ○ nas **Configurações do Sistema** do PSBBN, escolhendo entre *Confirmar* e *Voltar*. Quando definido como *Voltar*, os indicadores de botões na parte inferior da tela agora são exibidos na orientação correta, com "Confirmar" à esquerda e "Voltar" à direita.
+- A interface agora está significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a diversas outras otimizações.
+- Adicionado suporte para baixar e instalar jogos não criptografados através do [Canal de Internet](#canal-de-internet).
+
+Para atualizar, selecione [Atualizar Software de Sistema do PS2](#atualizar-software-de-sistema-do-ps2) no [Menu Principal](#menu-principal) do PSBBN Definitive Project.
 
 **26 de novembro de 2026 - Adeus POPStarter! Olá Ember, RetroAchievements, RiptOPL e Mais!**
 
@@ -84,10 +94,10 @@ Ambas as opções de instalação oferecem:
 - Suporta jogos no formato `bin/cue`. Chega de converter jogos para `.vcd`!
 - Um menu no jogo facilita a troca de discos em jogos multidisco.
 - Chega de patches de compatibilidade individuais para cada jogo. A compatibilidade é significativamente aprimorada em relação ao POPStarter, com muitos jogos anteriormente injogáveis agora funcionando perfeitamente.
-- Não é mais necessário instalar o driver ATA BDM Assault no Memory Card do PS2.
+- Não é mais necessário instalar ATA BDM Assault Driver no Memory Card do PS2.
 - As instalações existentes de jogos de PS1 são migradas automaticamente do POPS para o [Ember](#ember), incluindo seus arquivos de save.
 
-**[RiptOPL](#riptopl) - O inicializador definitivo estilo Frankenstein para PS2 substitui o OPL, NHDDL e POPSLoader:**
+**[RiptOPL](#riptopl) - O Definitive Frankenstein PS2 Loader substitui o OPL, NHDDL e POPSLoader:**
 - Atua como o backend para inicialização de jogos de PS2 a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu)
 - Reduz os tempos de carregamento em até 12 segundos ao iniciar jogos de PS2 a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu) (com o [RetroAchievements](#retroachievements) desativado)
 - Suporta a inicialização de jogos de PS1 e PS2.
@@ -195,10 +205,10 @@ Ambas as opções de instalação oferecem:
 - [R3CONFIGURATOR](#r3configurator) atualizado para a versão [v1.3.0](https://github.com/saildot4k/R3CONFIGURATOR/releases/tag/v1.3.0).
 
 Outras alterações:
-- [POPSLoader](#popsloader) atualizado para a versão contínua mais recente.
-- Instalação mais fácil dos [drivers ATA BDM Assault](#instalando-o-ata-bdm-assault) com o [POPSLoader](#popsloader).
+- POPSLoader atualizado para a versão contínua mais recente.
+- Instalação mais fácil do ATA BDM Assault Driver com o POPSLoader.
 - [wLaunchELF_R3Z](#wlaunchelf-r3z) atualizado para a v4.75.
-- A configuração de idioma do [wLaunchELF_R3Z](#wlaunchelf-r3z) e do [POPSLoader](#popsloader) agora é definida automaticamente.
+- A configuração de idioma do [wLaunchELF_R3Z](#wlaunchelf-r3z) e do POPSLoader agora é definida automaticamente.
 - O idioma e a [configuração dos botões](#reatribuir-botões-cruz-e-círculo) para o [wLaunchELF_R3Z](#wlaunchelf-r3z) agora são definidos automaticamente
 - Adicionada a tradução em Português do Brasil do README do PSBBN Definitive Project.
 - Diversas correções de bugs e limpeza de código.
@@ -214,10 +224,10 @@ Outras alterações:
 - Um registro de alterações agora é exibido antes do [Menu Principal](#menu-principal) sempre que uma nova atualização é lançada.
 - Os scripts do **PSBBN Definitive Project** foram totalmente localizados para Inglês, Japonês, Francês, Espanhol, Alemão, Italiano e Português do Brasil. O idioma do sistema operacional é detectado automaticamente, e o projeto é executado nesse idioma, assumindo o Inglês como padrão caso não esteja disponível. Usuários de **Windows** precisarão atualizar para a versão mais recente do **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** para que este recurso funcione.
 - O [Instalador de Jogos](#instalar-jogos-e-aplicativos) agora conta com um [Seletor de Jogos](#seletor-de-jogos), permitindo selecionar quais jogos exibir na [Coleção de Jogos](#coleção-de-jogos) e na [Rotina de pesquisa](#hosdmenu). Se você tiver uma coleção grande, limitar o número de jogos exibidos pode melhorar sua experiência de navegação.
-- Os jogos de PS1 agora são instalados na partição exFAT junto com os jogos e aplicativos de PS2, removendo as limitações de espaço causadas pelo APA. Jogos instalados anteriormente permanecerão na partição `POPS` e ainda estarão funcionais. Para jogar jogos de PS1 a partir da partição exFAT, você **DEVE** instalar os [drivers do ATA BDM Assault](#installing-ata-bdm-assault) em um Memory Card de PS2.
+- Os jogos de PS1 agora são instalados na partição exFAT junto com os jogos e aplicativos de PS2, removendo as limitações de espaço causadas pelo APA. Jogos instalados anteriormente permanecerão na partição `POPS` e ainda estarão funcionais. Para jogar jogos de PS1 a partir da partição exFAT, você **DEVE** instalar o ATA BDM Assault Driver em um Memory Card de PS2.
 - Jogos de PS1 armazenados em um [compartilhamento de rede SMB](#iniciando-jogos-de-ps1-via-smb) agora podem ser iniciados a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu). Coloque um arquivo `POPSTARTER.ELF` renomeado com o prefixo `SB.` na pasta `POPS` e, em seguida, execute o [Instalador de Jogos](#instalar-jogos-e-aplicativos).
-- O aplicativo [POPSLoader](#popsloader) foi adicionado. Ele permite navegar e carregar jogos de PS1 facilmente. O [POPSLoader](#popsloader) pode ser iniciado pela [Coleção de Jogos](#game-collection), Menu Navigator, Rotina de pesquisa do [HOSDMenu](#hosdmenu), menu do sistema ou segurando [△](#boot-options) durante a inicialização.
-- A integração com o [POPSLoader](#popsloader) foi adicionada ao [Instalador de Jogos](#instalar-jogos-e-aplicativos); a arte do jogo é baixada automaticamente para todos os jogos de PS1.
+- O aplicativo POPSLoader foi adicionado. Ele permite navegar e carregar jogos de PS1 facilmente. O POPSLoader pode ser iniciado pela [Coleção de Jogos](#game-collection), Menu Navigator, Rotina de pesquisa do [HOSDMenu](#hosdmenu), menu do sistema ou segurando [△](#boot-options) durante a inicialização.
+- A integração com o POPSLoader foi adicionada ao [Instalador de Jogos](#instalar-jogos-e-aplicativos); a arte do jogo é baixada automaticamente para todos os jogos de PS1.
 - O **wLaunchELF-ISR** foi substituído pelo [wLaunchELF-R3Z](#wlaunchelf-r3z), adicionando suporte para o gerenciamento de arquivos na partição exFAT da unidade interna. Ele agora pode ser iniciado na inicialização segurando o botão [START](#opções-de-inicialização).
 - O **OSDMenu Configurator** foi substituído pelo [R3CONFIGURATOR](#r3configurator), adicionando suporte multilíngue.
 
@@ -1131,17 +1141,19 @@ O **Definitive Patch** aprimora e expande suas funcionalidades, oferecendo:
 - Suporte para HDDs de grande capacidade — originalmente limitado a 128 GB. Unidades de até 2 TB agora são suportadas usando o [APA-Jail](#apa-jail)
 - Atualizações de sistema online redirecionadas para um servidor personalizado, permitindo que as atualizações do definitive patch sejam instaladas diretamente no seu console.
 - [Iniciar Discos de Jogos de PS1 e PS2](#iniciando-discos-de-jogos-de-ps1-e-ps2) com suporte a ID do Jogo, MechaPwn e PS1VmodeNeg integrado
+- Interface significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a diversas outras otimizações.
+- Um link direto para a [Coleção de Jogos](#coleção-de-jogos) no **Menu Principal** (Top Menu) para acesso rápido
 - Carregamento mais rápido de grandes listas de jogos na [Coleção de Jogos](#coleção-de-jogos)
 - Uma partição de música de até 114 GB para cerca de 180 álbuns[*](#problemas-conhecidos); originalmente limitada a 5 GB
 - Uma partição de conteúdos de até 114 GB para o armazenamento de filmes e fotos; originalmente limitada a 5 GB
-- Um link direto para a [Coleção de Jogos](#coleção-de-jogos) no **Menu Principal** (Top Menu) para acesso rápido
 - Verificações de autorização DNAS burladas para permitir o acesso aos [canais online](#canal-de-internet)
 - [Canais online](#canal-de-internet) da Sony, Hudson, EA, Konami, Capcom, Namco, KOEI, Bandai, So-Net e BIGLOBE
 - [Canais online](#canal-de-internet) japoneses originais em Japonês nas instalações japonesas e em Inglês em todas as outras instalações
+- Suporte para baixar jogos não criptografados através do [Canal Online](#canal-de-internet)
 - O recurso **Audio Player** foi readicionado ao [Canal de Música](#canal-de-música) a partir de uma versão anterior do PSBBN, permitindo compatibilidade com gravadores MiniDisc NetMD[*](#problemas-conhecidos)
 - Manuais e páginas de solução de problemas sobre o recurso **Audio Player** foram readicionados ao guia do usuário
 - Teclado virtual QWERTY Japonês substituído por um teclado virtual em Inglês (EUA)[*](#problemas-conhecidos)
-- Uma opção para trocar as funções dos botões × e ○
+- Uma opção para trocar as funções dos botões × e ○ adicionada às Configurações do Sistema
 - Uma opção para alterar as configurações de tela (normalmente bloqueadas em 4:3), com modos selecionáveis: 4:3, Completo e 16:9.
 - Suporte para o controle remoto de DVD do PlayStation 2[*](#problemas-conhecidos)
 
@@ -1445,8 +1457,7 @@ Você pode encontrar mais orientações de solução de problemas no site do xeR
 ## Problemas Conhecidos
 - O PSBBN travará no logotipo "PlayStation 2" ao iniciar se um adaptador de HDD não oficial de terceiros for usado. **Um Adaptador de Rede oficial da Sony é obrigatório**.
 - O PSBBN travará ao iniciar jogos ou aplicativos se um modchip estiver ativo. Para usar o PSBBN, os modchips devem ser desativados.  
-- No PSBBN, a inversão das funções dos botões × e ○ só é suportada em controles DualShock 2.
-- No PSBBN, os botões de mídia do Controle Remoto de DVD do PS2 só são suportados em consoles SCPH-5000x com receptor IR (infravermelho) embutido. O controle remoto pode se comportar de forma errática se não houver um controle conectado na Porta 1.
+- No PSBBN, os botões de mídia do Controle Remoto de DVD do PS2 só são suportados em consoles SCPH-5000x com receptor IR (infravermelho) embutido.
 - O suporte para MiniDisc parou de funcionar a partir da versão 2.10 do patch e superiores. Espero corrigir isso em uma futura atualização.  
 - O teclado virtual padrão do PSBBN está configurado para Japonês. No entanto, um teclado virtual em Inglês (EUA) foi adicionado, embora você precise pressionar o botão `SELECT` várias vezes para alternar para ele. Há um bug onde a barra de espaço não funciona no teclado virtual em Inglês, mas você pode inserir um espaço pressionando o botão **△** no controle como alternativa.  
 - As músicas instaladas com o Instalador de Música só podem ser reproduzidas se forem gravadas nos primeiros 3 GB da partição de música. Músicas extraídas de CDs de áudio no [Canal de Música](#canal-de-música) não são afetadas e podem usar a capacidade total da partição.
