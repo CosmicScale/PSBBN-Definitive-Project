@@ -65,6 +65,9 @@ Ambas opciones de instalación ofrecen:
 
 # Registro de Cambios
 
+**15 de diciembre de 2026: Localización al ruso**  
+El proyecto PSBBN Definitive ya está completamente localizado al ruso. Los usuarios de Windows deben descargar la versión más reciente del [PSBBN Launcher For Windows:](#instalación-en-windows). Puedes cambiar el idioma de tu instalación de [PSBBN](#psbbn) desde el menú [Extras opcionales](#extras-opcionales).
+
 **12 de diciembre de 2026 - PSBBN Definitive Patch 5.1.0**
 - Ahora puedes cambiar el comportamiento del botón ○ en los **Ajustes del sistema** de PSBBN, eligiendo entre *Aceptar* y *Atrás*. Cuando se selecciona *Atrás*, las indicaciones de los botones que aparecen en la parte inferior de la pantalla se muestran ahora con la orientación correcta, con «Aceptar» a la izquierda y «Atrás» a la derecha.
 - La interfaz de usuario ahora es considerablemente más rápida y fluida gracias a la eliminación de los archivos del sistema cifrados y a numerosas optimizaciones adicionales.
