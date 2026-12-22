@@ -3352,7 +3352,7 @@ fi
 if { find "${GAMES_PATH}/Ember/" -type f -iname "*.bin" -print -quit | grep -q . ||
      find "${GAMES_PATH}/Ember/" -maxdepth 1 -type f -iname "*.vcd" -print -quit | grep -q .; } ||
    { [ "$INSTALL_TYPE" = "copy" ] &&
-     { find "${OPL}/Ember/" -type f -iname "*.bin" -print -quit | grep -q . ||
+     { find "${OPL}/Ember/" -type f -iname "*.bin" ! -iname "bios.bin" -print -quit | grep -q . ||
        find "${OPL}/Ember/" -maxdepth 1 -type f -iname "*.vcd" -print -quit | grep -q .; }; }; then
     if [[ -f "${OPL}/Ember/settings.txt" ]]; then
         sed -i '/^display:/d' "${OPL}/Ember/settings.txt"
