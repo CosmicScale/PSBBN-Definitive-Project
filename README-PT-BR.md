@@ -199,7 +199,7 @@ Para atualizar, selecione [Atualizar Software de Sistema do PS2](#atualizar-soft
 - Personalize a ordem em que as categorias são exibidas, como Jogos de PS2, Jogos de PS1, Inicializadores e Aplicativos, para ter controle total sobre a organização da biblioteca.
 
 **OSDMenu:**
-- [OSDMenu MBR](#osdmenu-mbr) e [HOSDMenu](#hosdmenu) atualizados para a versão [v1.3.0](#https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
+- [OSDMenu MBR](#osdmenu-mbr) e [HOSDMenu](#hosdmenu) atualizados para a versão [v1.3.0](https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
 - Melhorados os tempos de inicialização do [PSBBN](#psbbn) e do [HOSDMenu](#hosdmenu).
 - Adicionado suporte para [botões adicionais de inicialização pelo controle](#opções-de-inicialização). Agora todas as teclas são suportadas, exceto L3 e R3.
 - [R3CONFIGURATOR](#r3configurator) atualizado para a versão [v1.3.0](https://github.com/saildot4k/R3CONFIGURATOR/releases/tag/v1.3.0).
@@ -225,7 +225,7 @@ Outras alterações:
 - Os scripts do **PSBBN Definitive Project** foram totalmente localizados para Inglês, Japonês, Francês, Espanhol, Alemão, Italiano e Português do Brasil. O idioma do sistema operacional é detectado automaticamente, e o projeto é executado nesse idioma, assumindo o Inglês como padrão caso não esteja disponível. Usuários de **Windows** precisarão atualizar para a versão mais recente do **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** para que este recurso funcione.
 - O [Instalador de Jogos](#instalar-jogos-e-aplicativos) agora conta com um [Seletor de Jogos](#seletor-de-jogos), permitindo selecionar quais jogos exibir na [Coleção de Jogos](#coleção-de-jogos) e na [Rotina de pesquisa](#hosdmenu). Se você tiver uma coleção grande, limitar o número de jogos exibidos pode melhorar sua experiência de navegação.
 - Os jogos de PS1 agora são instalados na partição exFAT junto com os jogos e aplicativos de PS2, removendo as limitações de espaço causadas pelo APA. Jogos instalados anteriormente permanecerão na partição `POPS` e ainda estarão funcionais. Para jogar jogos de PS1 a partir da partição exFAT, você **DEVE** instalar o ATA BDM Assault Driver em um Memory Card de PS2.
-- Jogos de PS1 armazenados em um [compartilhamento de rede SMB](#iniciando-jogos-de-ps1-via-smb) agora podem ser iniciados a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu). Coloque um arquivo `POPSTARTER.ELF` renomeado com o prefixo `SB.` na pasta `POPS` e, em seguida, execute o [Instalador de Jogos](#instalar-jogos-e-aplicativos).
+- Jogos de PS1 armazenados em um [compartilhamento de rede SMB](#iniciando-jogos-de-ps1-via-smb-e-dispositivos-externos) agora podem ser iniciados a partir da [Coleção de Jogos](#coleção-de-jogos) e da [Rotina de pesquisa](#hosdmenu). Coloque um arquivo `POPSTARTER.ELF` renomeado com o prefixo `SB.` na pasta `POPS` e, em seguida, execute o [Instalador de Jogos](#instalar-jogos-e-aplicativos).
 - O aplicativo POPSLoader foi adicionado. Ele permite navegar e carregar jogos de PS1 facilmente. O POPSLoader pode ser iniciado pela [Coleção de Jogos](#game-collection), Menu Navigator, Rotina de pesquisa do [HOSDMenu](#hosdmenu), menu do sistema ou segurando [△](#boot-options) durante a inicialização.
 - A integração com o POPSLoader foi adicionada ao [Instalador de Jogos](#instalar-jogos-e-aplicativos); a arte do jogo é baixada automaticamente para todos os jogos de PS1.
 - O **wLaunchELF-ISR** foi substituído pelo [wLaunchELF-R3Z](#wlaunchelf-r3z), adicionando suporte para o gerenciamento de arquivos na partição exFAT da unidade interna. Ele agora pode ser iniciado na inicialização segurando o botão [START](#opções-de-inicialização).
@@ -297,7 +297,7 @@ Outras alterações:
 - Melhorias gerais
 
 **27 de março de 2026 - Memory Cards Virtuais (VMCs) para jogos de PS2**
-- O **[Instalador de Jogos e Aplicativos](#instalador-de-jogos-e-aplicativos)** agora ofereça a opção de ativar **[VMCs](#memory-cards-virtuais)** para jogos de PS2. Nenhuma configuração adicional é necessária
+- O **[Instalador de Jogos e Aplicativos](#instalar-jogos-e-aplicativos)** agora ofereça a opção de ativar **[VMCs](#memory-cards-virtuais)** para jogos de PS2. Nenhuma configuração adicional é necessária
 - Este recurso é compatível tanto com o **[OPL](#open-ps2-loader-opl)** quanto com o **[NHDDL](#nhddl)**
 - Suporta **[Grupos VMC](#memory-cards-virtuais)**
 
@@ -469,7 +469,7 @@ Aplica correções no **HDD-OSD** e introduz diversas melhorias:
 - O **[Instalador de Jogos](#instalar-jogos-e-aplicativos)** agora requer o **PSBBN Definitive Project v4.0.0** ou superior, ou a instalação apenas do **[HOSDMenu](#instalar-apenas-o-hosdmenu)**.
 - Adiciona suporte para configurações exclusivas do **[HOSDMenu](#hosdmenu)**
 - Atualiza o **[OSDMenu MBR](#osdmenu-mbr)** e o **[HOSDMenu](#hosdmenu)** caso versões mais recentes estejam disponíveis
-- Atualiza o **Menu Navigator** com atalhos para o iniciador de jogos selecionado (**[OPL](#open-ps2-loader-opl)** ou **[NHDDL](#nhddl)**), **[HOSDMenu](#hosdmenu)** e **[wLaunchELF_ISR](#wlaunchelf_isr)**
+- Atualiza o **Menu Navigator** com atalhos para o iniciador de jogos selecionado (**[OPL](#open-ps2-loader-opl)** ou **[NHDDL](#nhddl)**), **[HOSDMenu](#hosdmenu)** e **wLaunchELF_ISR**
 - Atualiza a configuração do **[HOSDMenu](#hosdmenu)** para exibir os aplicativos homebrew instalados no menu do **OSDSYS**
 - Converte automaticamente arquivos `BIN/CUE` de PS1 para `VCD` e arquivos `BIN/CUE` de PS2 para `ISO`
 - Os jogos de PS1 agora são copiados e sincronizados através do `PFS FUSE` usando o `rsync`, exibindo o progresso durante a transferência
@@ -517,7 +517,7 @@ Aplica correções no **HDD-OSD** e introduz diversas melhorias:
 
 **Geral:**
 - Adicionado suporte para sistemas ARM64. Testado em um Raspberry Pi executando a última versão do Raspberry Pi OS
-- `BOOT.ELF` substituído pela versão do [wLaunchELF_ISR](#wlaunchelf_isr) v4.43x_isr-bb13043, compatível com o [SAS](#save-application-system-sas)
+- `BOOT.ELF` substituído pela versão do wLaunchELF_ISR v4.43x_isr-bb13043, compatível com o [SAS](#save-application-system-sas)
 - Removido o arquivo `PS1VModeNeg.elf`
 - Altera a configuração de localidade (locale) de `en_US.UTF-8` para `C.UTF-8` (alguns sistemas não possuíam o `en_US.UTF-8`), garantindo que a saída do script e os logs permaneçam em Inglês e evitando falhas relacionadas
 - Melhoria no manuseio de montagem e desmontagem de partições APA
@@ -614,7 +614,7 @@ O patch v2.11 pode ser instalado executando o [script do Instalador do PSBBN](#i
 - Adiciona suporte a Grupos VMC e correções de bugs.
 
 **wLaunchELF**
-- Atualizado para a versão [wLaunchELF v4.43x_isr](#wlaunchelf_isr). Melhora a estabilidade e adiciona suporte ao sistema de arquivos exFAT em unidades externas e ao MMCE (navegação em cartões SD no MemCard Pro 2/SD2PSX).
+- Atualizado para a versão wLaunchELF v4.43x_isr. Melhora a estabilidade e adiciona suporte ao sistema de arquivos exFAT em unidades externas e ao MMCE (navegação em cartões SD no MemCard Pro 2/SD2PSX).
 
 </details>
 
@@ -696,7 +696,7 @@ O patch v2.11 pode ser instalado executando o [script do Instalador do PSBBN](#i
 
 - Adicionado suporte ao [Save Application System (SAS)](#save-application-system-sas). Os arquivos `PSU` agora também podem ser colocados na pasta local `games/APPS` do PC e serão instalados pelo script `03-Game-Installer.sh`
 - Suporte ao HDD-OSD foi adicionado ao script `03-Game-Installer.sh`. Os ícones 3D agora são baixados através do [HDD-OSD Icon Database](https://github.com/cosmicscale/hdd-osd-icon-database)
-- Novo script: [04-Extras.sh](#extras-opcionais). Adicionada a capacidade de instalar o HDD-OSD e o [PlayStation 2 Basic Boot Loader (PS2BBL)](#playstation-2-basic-boot-loader-ps2bbl)
+- Novo script: [04-Extras.sh](#extras-opcionais). Adicionada a capacidade de instalar o HDD-OSD e o PlayStation 2 Basic Boot Loader (PS2BBL)
 - Crie os seus próprios ícones para o HDD-OSD usando os [Modelos de Ícones do HDD-OSD](https://github.com/CosmicScale/HDD-OSD-Icon-Database/releases/download/v1.0.0/HDD-OSD-Icon-Templates.zip)
 - Traduza o PSBBN através do [Pacote de Tradução](https://github.com/CosmicScale/PSBBN-Definitive-English-Patch/issues/299) para localizar o software em vários idiomas.
 
@@ -1098,7 +1098,7 @@ Esta opção permite que você inverta as funções dos botões × e ○ no cont
 **NOTA: Este recurso se aplica apenas ao [PSBBN](#psbbn), [RiptOPL](#riptopl), [wLaunchELF-R3Z](#wlaunchelf-r3z) e [R3CONFIGURATOR](#r3configurator). Ele não altera o layout dos botões no [HOSDMenu](#hosdmenu).**  
 
 ### Mudar Idioma
-Quando o [PSBBN](#psbbn) está instalado, esta opção altera o idioma do sistema. Selecione entre Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro e o Japonês original. Mais idiomas serão adicionados em futuras atualizações. Para os usuários do idioma Japonês, a ferramenta também baixa e instala as versões Japonesas dos [Canais Online](#canal-de-internet).
+Quando o [PSBBN](#psbbn) está instalado, esta opção altera o idioma do sistema do PSBBN e dos manuais dos jogos de PlayStation para jogos de PS1 armazenados em [dispositivos externos](#iniciando-jogos-de-ps1-via-smb-e-dispositivos-externos). Selecione entre Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro e o Japonês original. Mais idiomas serão adicionados em futuras atualizações. Para os usuários do idioma Japonês, a ferramenta também baixa e instala as versões Japonesas dos [Canais Online](#canal-de-internet).
 
 Tanto para os usuários do [PSBBN](#psbbn) quanto do [HOSDMenu](#hosdmenu), esta opção também altera o idioma do [RiptOPL](#riptopl), do [wLaunchELF-R3Z](#wlaunchelf-r3z) e do [R3CONFIGURATOR](#r3configurator), além das preferências de idioma usadas pelo [Instalador de Jogos](#instalar-jogos-e-aplicativos).
 
@@ -1166,7 +1166,7 @@ Você pode encontrar a **Coleção de Jogos** no **Menu Principal** (Top Menu) d
 - Os jogos são classificados em ordem alfabética e organizados por série, com as entradas de cada série ordenadas por data de lançamento.
 - Quando o idioma está definido como Japonês, os títulos de jogos da região Japonesa são exibidos em Japonês e classificados na ordem 'gojūon' (五十音).
 - Os aplicativos homebrew são divididos nas seguintes categorias: Emuladores, Jogos, Demoscene, Aplicativos, Aplicativos de PS1, Aplicativos de Sistema, Ferramentas de Diagnóstico, Aplicativos de Debug e Ambientes de Execução.
-- Você pode visualizar um manual para jogos de PS1 que lista as [teclas de atalho](#popstarter) suportadas. Para acessar o manual, pressione **△** sobre um jogo de PS1 destacado e selecione *Manual*.
+- Você pode consultar um manual dos jogos de PS1 armazenados em [dispositivos externos](#iniciando-jogos-de-ps1-via-smb-e-dispositivos-externos), que lista as [teclas de atalho](#popstarter) compatíveis. Para acessar o manual, pressione **△** sobre um jogo de PS1 destacado e selecione *Manual*.
 - Você pode definir atalhos para até quatro itens pressionando **△** sobre um jogo destacado e selecionando *Adicionar ao Menu Navigator*. Você pode acessar rapidamente os atalhos pressionando **SELECT**.
 
 ### Canal de Música

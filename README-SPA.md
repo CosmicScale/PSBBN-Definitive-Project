@@ -199,7 +199,7 @@ Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-so
 - Personalice el orden en que aparecen las categorías, como Juegos de PS2, Juegos de PS1, Iniciadores y Aplicaciones, lo que le brinda control total sobre cómo está organizada su biblioteca.
 
 **Menú OSD:**
-- [OSDMenu MBR](#osdmenu-mbr) y [HOSDMenu](#hosdmenu) actualizados a [v1.3.0](#https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
+- [OSDMenu MBR](#osdmenu-mbr) y [HOSDMenu](#hosdmenu) actualizados a [v1.3.0](https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
 - Se redujo el tiempo de inicio de [PSBBN](#psbbn).
 - Se agregó soporte para [teclas de inicio del gamepad] adicionales (#opciones-de-arranque). Ahora se admiten todas las claves excepto `L3` y `R3`.
 - [R3CONFIGURADOR](#configurador-r3) actualizado a [v1.3.0](https://github.com/saildot4k/R3CONFIGURATOR/releases/tag/v1.3.0).
@@ -207,7 +207,7 @@ Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-so
 **Otros Cambios:**
 - POPSLoader actualizado a la última versión rodante
 - Instalación del controlador ATA BDM Assault más sencilla con POPSLoader
-- [wLaunchELF_R3Z](#lanzamientoelf-r3z) actualizado a [v4.75](#https://github.com/saildot4k/wLaunchELF_R3Z/releases/tag/v4.75)
+- [wLaunchELF_R3Z](#lanzamientoelf-r3z) actualizado a [v4.75](https://github.com/saildot4k/wLaunchELF_R3Z/releases/tag/v4.75)
 - La configuración de idioma para [wLaunchELF_R3Z](#lanzamientoelf-r3z) y POPSLoader ahora se configura automáticamente.
 - La configuración de [Configuración del botón](#reassign-X-and-Círculo-buttons) para [wLaunchELF_R3Z](#lanzamientoelf-r3z) ahora se establece automáticamente.
 - Se agregó una traducción al portugués brasileño de [PSBBN Definitive Project README](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-PT-BR.md).
@@ -225,7 +225,7 @@ Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-so
 - Los scripts **PSBBN Definitive Project** se han traducido completamente al inglés, japonés, francés, español, alemán, italiano y portugués de Brasil. El idioma de su sistema operativo se detecta automáticamente y el proyecto se ejecuta en ese idioma, siendo el inglés de forma predeterminada si no está disponible. Los usuarios de **Windows** deberán actualizar a la última versión de **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-Project/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** para que esta función funcione.
 - El [Instalador de juegos](#instalar-juegos-y-aplicaciones) ahora cuenta con un [Selector de juegos](#selector-de-juegos), que le permite seleccionar qué juegos mostrar en la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu). Si tiene una colección grande, limitar la cantidad de juegos mostrados puede mejorar su experiencia de navegación.
 - Los juegos de PS1 ahora se instalan en la partición exFAT junto con los juegos y aplicaciones de PS2, eliminando las limitaciones de espacio causadas por APA. Los juegos previamente instalados permanecerán en la partición `POPS` y seguirán siendo reproducibles. Para jugar juegos de PS1 desde la partición exFAT, **DEBE** instalar los controladores ATA BDM Assault en una tarjeta de memoria de PS2.
-- Los juegos de PS1 almacenados en un [recurso compartido de red SMB](#launching-ps1-games-from-smb) ahora se pueden iniciar desde la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu). Coloque un `POPSTARTER.ELF` renombrado con el prefijo `SB.` en la carpeta `POPS`, luego ejecute el [Instalador del juego] (#instalar-juegos-y-aplicaciones).
+- Los juegos de PS1 almacenados en un [recurso compartido de red SMB](#lanzamiento-de-juegos-de-ps1-desde-smb-y-dispositivos-externos) ahora se pueden iniciar desde la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu). Coloque un `POPSTARTER.ELF` renombrado con el prefijo `SB.` en la carpeta `POPS`, luego ejecute el [Instalador del juego] (#instalar-juegos-y-aplicaciones).
 - Se ha agregado la aplicación POPSLoader. Esto te permite navegar y cargar fácilmente juegos de PS1. POPSLoader se puede iniciar desde la [Colección de juegos](#colección-de-juegos) o Menu Navigator, el [HOSDMenu](#hosdmenu) Navegador o menú del sistema, y ​​manteniendo presionado [△](#opciones-de-arranque) en el arranque.
 - La integración de POPSLoader se agregó al [Instalador de juegos] (#instalar-juegos-y-aplicaciones), las ilustraciones del juego se descargan automáticamente para todos tus juegos de PS1.
 - **wLaunchELF-ISR** ha sido reemplazado por [wLaunchELF-R3Z](#lanzamientoelf-r3z), agregando soporte para administrar archivos en la partición exFAT del disco interno. Ahora se puede iniciar en el arranque manteniendo presionado el botón [START](#opciones-de-arranque).
@@ -237,7 +237,7 @@ Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-so
   - Se ha eliminado la selección de idioma. Ahora se instala automáticamente en el mismo idioma que su sistema operativo y, de forma predeterminada, se instala en inglés si ese idioma no está disponible.
 - [Instalador exclusivo de HOSDMenu](#instalar-hosdmenu-únicamente):
   - Le permite reservar espacio para futuras particiones APA. Se puede reservar hasta el 50% de la capacidad del disco (máximo 2 TB).
-- [Instalador del juego](https://u0.link):
+- [Instalador del juego](#instalar-juegos-y-aplicaciones):
   - La configuración de idioma y botones ahora se establece automáticamente en OPL y [R3CONFIGURATOR](#configurador-r3) para que coincida con la configuración de instalación.
   - Los juegos de PS2 ahora se muestran primero en la [Colección de juegos](#colección-de-juegos) y el [Navegador](#hosdmenu), seguidos de los juegos de PS1 y las aplicaciones caseras.
   - La salida del [Game Installer](#instalar-juegos-y-aplicaciones) se ha optimizado y ahora incluye barras de progreso.
@@ -469,7 +469,7 @@ Parcha **HDD-OSD** e introduce varias mejoras:
 - **[Game Installer](#instalar-juegos-y-aplicaciones)** ahora requiere **PSBBN Definitive Project v4.0.0** y superior o **[HOSDMenu-only](#instalar-hosdmenu-únicamente)**
 - Agrega compatibilidad solo con configuraciones **[HOSDMenu](#hosdmenu)**
 - Actualizaciones **[OSDMenu MBR](#osdmenu-mbr)** y **[HOSDMenu](#hosdmenu)** si hay versiones más nuevas disponibles
-- Actualiza **Menu Navigator** con accesos directos al iniciador de juegos seleccionado (**OPL** o **NHDDL**), **[HOSDMenu](#hosdmenu)** y **[wLaunchELF_ISR](#wlaunchelf_isr)**
+- Actualiza **Menu Navigator** con accesos directos al iniciador de juegos seleccionado (**OPL** o **NHDDL**), **[HOSDMenu](#hosdmenu)** y **wLaunchELF_ISR**
 - Actualiza la configuración **[HOSDMenu](#hosdmenu)** para mostrar las aplicaciones homebrew instaladas en el **menú OSDSYS**
 - Convierte automáticamente archivos `BIN/CUE` de PS1 a `VCD` y archivos `BIN/CUE` de PS2 a `ISO`
 - Los juegos de PS1 ahora se copian y sincronizan a través de `PFS FUSE` usando `rsync`, con progreso visible durante la transferencia
@@ -517,7 +517,7 @@ Parcha **HDD-OSD** e introduce varias mejoras:
 
 **General:**
 - Se agregó soporte para sistemas ARM64. Probado en una Raspberry Pi con la última versión del sistema operativo Raspberry Pi
-- `BOOT.ELF` reemplazado con [compatible con SAS](#save-application-system-sas) [wLaunchELF_ISR](#wlaunchelf_isr) versión 4.43x_isr-bb13043
+- `BOOT.ELF` reemplazado con [compatible con SAS](#save-application-system-sas) wLaunchELF_ISR versión 4.43x_isr-bb13043
 - Se eliminó `PS1VModeNeg.elf`
 - Cambia la configuración regional de `en_US.UTF-8` a `C.UTF-8` (algunos sistemas carecían de `en_US.UTF-8`), lo que garantiza que la salida del script y los registros permanezcan en inglés y previene fallas relacionadas
 - Manejo mejorado del montaje y desmontaje de particiones APA
@@ -614,7 +614,7 @@ El parche v2.11 se puede instalar ejecutando el [script del instalador PSBBN] (#
 - Agrega soporte para Grupos de VMC y corrección de errores.
 
 **LanzamientoELF**
-- Actualizado a [wLaunchELF v4.43x_isr](#wlaunchelf_isr). Mejora la estabilidad y agrega soporte para exFAT en unidades externas y MMCE (exploración de tarjetas SD en MemCard Pro 2/SD2PSX).
+- Actualizado a wLaunchELF v4.43x_isr. Mejora la estabilidad y agrega soporte para exFAT en unidades externas y MMCE (exploración de tarjetas SD en MemCard Pro 2/SD2PSX).
 
 </details>
 
@@ -696,7 +696,7 @@ El parche v2.11 se puede instalar ejecutando el [script del instalador PSBBN] (#
 
 - Se agregó soporte para [Save Application System (SAS)](#save-application-system-sas). Los archivos `PSU` ahora también se pueden colocar en la carpeta local `games/APPS` de su PC y se instalarán mediante el script `03-Game-Installer.sh`.
 - Se agregó soporte para HDD-OSD al script `03-Game-Installer.sh`. Los iconos 3D ahora se descargan desde [HDD-OSD Icon Database](https://github.com/cosmicscale/hdd-osd-icon-database)
-- Nuevo script: [04-Extras.sh](#extras-opcionales). Se agregó la capacidad de instalar HDD-OSD y [PlayStation 2 Basic Boot Loader (PS2BBL)](#playstation-2-basic-boot-loader-ps2bbl)
+- Nuevo script: [04-Extras.sh](#extras-opcionales). Se agregó la capacidad de instalar HDD-OSD y PlayStation 2 Basic Boot Loader (PS2BBL)
 - Cree sus propios íconos HDD-OSD con las [Plantillas de íconos HDD-OSD] (https://github.com/CosmicScale/HDD-OSD-Icon-Database/releases/download/v1.0.0/HDD-OSD-Icon-Templates.zip)
 - Traduzca PSBBN usando el [Paquete de traducción](https://github.com/CosmicScale/PSBBN-Definitive-Project/issues/299) para localizar el software a diferentes idiomas.
 

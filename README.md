@@ -199,7 +199,7 @@ To update, select [Update PS2 System Software](#update-ps2-system-software) from
 - Customise the order in which categories appear, such as PS2 Games, PS1 Games, Launchers, and Applications, giving you full control over how your library is organised.
 
 **OSDMenu:**
-- [OSDMenu MBR](#osdmenu-mbr) and [HOSDMenu](#hosdmenu) updated to [v1.3.0](#https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
+- [OSDMenu MBR](#osdmenu-mbr) and [HOSDMenu](#hosdmenu) updated to [v1.3.0](https://github.com/pcm720/OSDMenu/releases/tag/v1.3.0).
 - Reduced [PSBBN](#psbbn) boot time.
 - Added support for additional [gamepad launch keys](#boot-options). All keys are now supported except `L3` and `R3`.
 - [R3CONFIGURATOR](#r3configurator) updated to [v1.3.0](https://github.com/saildot4k/R3CONFIGURATOR/releases/tag/v1.3.0).
@@ -207,7 +207,7 @@ To update, select [Update PS2 System Software](#update-ps2-system-software) from
 **Other Changes:**
 - POPSLoader updated to latest rolling release
 - Easier ATA BDM Assault Driver Installation with POPSLoader
-- [wLaunchELF_R3Z](#wlaunchelf-r3z) updated to [v4.75](#https://github.com/saildot4k/wLaunchELF_R3Z/releases/tag/v4.75)
+- [wLaunchELF_R3Z](#wlaunchelf-r3z) updated to [v4.75](https://github.com/saildot4k/wLaunchELF_R3Z/releases/tag/v4.75)
 - Language setting for [wLaunchELF_R3Z](#wlaunchelf-r3z) and POPSLoader are now automatically set.
 - [Button configuration](#reassign-cross-and-circle-buttons) setting for [wLaunchELF_R3Z](#wlaunchelf-r3z) is now automatically set.
 - Added a Brazilian Portuguese translation of the [PSBBN Definitive Project README](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-PT-BR.md).
@@ -225,7 +225,7 @@ To update, select [Update PS2 System Software](#update-ps2-system-software) from
 - The **PSBBN Definitive Project** scripts have been fully localised into English, Japanese, French, Spanish, German, Italian, and Brazilian Portuguese. Your operating system's language is detected automatically, and the project runs in that language, defaulting to English if it is not available. **Windows** users will need to update to the latest version of the **[PSBBN Launcher for Windows](https://github.com/CosmicScale/PSBBN-Definitive-Project/releases/download/latest/PSBBN-Launcher-For-Windows.ps1)** for this feature to work.
 - The [Game Installer](#install-games-and-apps) now features a [Game Selector](#game-selector), allowing you to select which games to display in the [Game Collection](#game-collection) and [Browser](#hosdmenu). If you have a large collection, limiting the number of displayed games can improve your browsing experience.
 - PS1 games are now installed to the exFAT partition alongside your PS2 games and apps, removing the space limitations caused by APA. Previously installed games will remain on the `POPS` partition and will still be playable. To play PS1 games from the exFAT partition, you **MUST** install the ATA BDM Assault drivers on a PS2 Memory Card.
-- PS1 games stored on an [SMB network share](#launching-ps1-games-from-smb) can now be launched from the [Game Collection](#game-collection) and [Browser](#hosdmenu). Place a renamed `POPSTARTER.ELF` with the `SB.` prefix in the `POPS` folder, then run the [Game Installer](#install-games-and-apps).
+- PS1 games stored on an [SMB network share](#launching-ps1-games-from-smb-and-external-devices) can now be launched from the [Game Collection](#game-collection) and [Browser](#hosdmenu). Place a renamed `POPSTARTER.ELF` with the `SB.` prefix in the `POPS` folder, then run the [Game Installer](#install-games-and-apps).
 - The POPSLoader application has been added. This allows you to easily browse and load PS1 games. POPSLoader can be launched from the [Game Collection](#game-collection) or Navigator Menu, the [HOSDMenu](#hosdmenu) Browser or system menu, and by holding [△](#boot-options) at boot.
 - POPSLoader integration has been added to the [Game Installer](#install-games-and-apps), game artwork is automatically downloaded for all your PS1 games.
 - **wLaunchELF-ISR** has been replaced with [wLaunchELF-R3Z](#wlaunchelf-r3z), adding support for managing files on the internal drive's exFAT partition. It can now be launched at boot by holding the [START](#boot-options) button.
@@ -297,7 +297,7 @@ To update, select [Update PS2 System Software](#update-ps2-system-software) from
 - General improvements
 
 **March 27, 2026 - Virtual Memory Cards (VMCs) for PS2 games**
-- The **[Game Installer](#game-and-app-installer)** now offers the option to enable **[VMCs](#virtual-memory-cards)** for PS2 games. No additional setup is necessary
+- The **[Game Installer](#install-games-and-apps)** now offers the option to enable **[VMCs](#virtual-memory-cards)** for PS2 games. No additional setup is necessary
 - This feature is compatible with both **OPL** and **NHDDL**
 - Supports **[VMC Groups](#virtual-memory-cards)**
 
@@ -469,7 +469,7 @@ Patches **HDD-OSD** and introduces several improvements:
 - **[Game Installer](#install-games-and-apps)** now requires **PSBBN Definitive Project v4.0.0** and above or **[HOSDMenu-only](#install-hosdmenu-only)**
 - Adds support for **[HOSDMenu](#hosdmenu)**-only setups
 - Updates **[OSDMenu MBR](#osdmenu-mbr)** and **[HOSDMenu](#hosdmenu)** if newer versions are available
-- Updates the **Navigator Menu** with shortcuts to your selected game launcher (**OPL** or **NHDDL**), **[HOSDMenu](#hosdmenu)** and **[wLaunchELF_ISR](#wlaunchelf_isr)**
+- Updates the **Navigator Menu** with shortcuts to your selected game launcher (**OPL** or **NHDDL**), **[HOSDMenu](#hosdmenu)** and **wLaunchELF_ISR**
 - Updates the **[HOSDMenu](#hosdmenu)** config to display installed homebrew apps in the **OSDSYS menu**
 - Automatically converts PS1 `BIN/CUE` files to `VCD` and PS2 `BIN/CUE` file to `ISO`
 - PS1 games are now copied and synced through `PFS FUSE` using `rsync`, with visible progress during transfer
@@ -517,7 +517,7 @@ Patches **HDD-OSD** and introduces several improvements:
 
 **General:**
 - Added support for ARM64 systems. Tested on a Raspberry Pi with the latest version of Raspberry Pi OS
-- `BOOT.ELF` replaced with [SAS-compliant](#save-application-system-sas) [wLaunchELF_ISR](#wlaunchelf_isr) version 4.43x_isr-bb13043
+- `BOOT.ELF` replaced with [SAS-compliant](#save-application-system-sas) wLaunchELF_ISR version 4.43x_isr-bb13043
 - Removed `PS1VModeNeg.elf`
 - Changes locale setting from `en_US.UTF-8` to `C.UTF-8` (some systems lacked `en_US.UTF-8`), ensuring script output and logs remain in English and preventing related failures
 - Improved handling of mounting and unmounting APA partitions
@@ -614,7 +614,7 @@ Patch v2.11 can be installed by running the [PSBBN Installer script](#install-ps
 - Adds support for VMC Groups and bug fixes.
 
 **wLaunchELF**
-- Upgraded to [wLaunchELF v4.43x_isr](#wlaunchelf_isr). Improves stability, and adds support for exFAT on external drives and MMCE (SD card browsing on MemCard Pro 2/SD2PSX).
+- Upgraded to wLaunchELF v4.43x_isr. Improves stability, and adds support for exFAT on external drives and MMCE (SD card browsing on MemCard Pro 2/SD2PSX).
 
 </details>
 
@@ -696,7 +696,7 @@ Patch v2.11 can be installed by running the [PSBBN Installer script](#install-ps
 
 - Added support for the [Save Application System (SAS)](#save-application-system-sas). `PSU` files can now also be placed in the local `games/APPS` folder on your PC and will be installed by the `03-Game-Installer.sh` script
 - Added support for HDD-OSD to the `03-Game-Installer.sh` script. 3D icons are now downloaded from the [HDD-OSD Icon Database](https://github.com/cosmicscale/hdd-osd-icon-database)
-- New script: [04-Extras.sh](#optional-extras). Added ability to install HDD-OSD and [PlayStation 2 Basic Boot Loader (PS2BBL)](#playstation-2-basic-boot-loader-ps2bbl)
+- New script: [04-Extras.sh](#optional-extras). Added ability to install HDD-OSD and PlayStation 2 Basic Boot Loader (PS2BBL)
 - Make your own HDD-OSD icons with the [HDD-OSD Icon Templates](https://github.com/CosmicScale/HDD-OSD-Icon-Database/releases/download/v1.0.0/HDD-OSD-Icon-Templates.zip)
 - Translate PSBBN using the [Translation Pack](https://github.com/CosmicScale/PSBBN-Definitive-Project/issues/299) to localize the software into different languages.
 
