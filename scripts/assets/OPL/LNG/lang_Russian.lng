@@ -1303,7 +1303,7 @@ Neutrino ELF not found. Install the RA kit's neutrino folder or choose <OPL> to 
 Too fragmented for the OPL core (%d fragments, limit %d) -- defragment on the PC; launch aborted.
 The game file is empty on the drive. Copy it again; launch aborted.
 Mode 9
-Seek Delay -- waits like a disc seek (100 ms) before a read that jumps, for games that crash or lose sound from fast devices. Always on for Tales of the Abyss (USA)
+Seek Delay -- waits as long as a disc seek (about 60-400 ms, by distance) before a read that jumps, for games that crash or lose sound from fast devices. Always on for Tales of the Abyss (USA)
 Cover art is still loading. Try the update again after it finishes.
 The update could not start because the I/O queue is busy. Try again.
 PCSX2 .pnach Patches
@@ -1329,3 +1329,20 @@ Menu Box
 The colour of the boxes behind menus and lists. Until you change it, it follows the Background colour. Reset Colors puts that back.
 Menu Box Opacity
 How solid the boxes behind menus and lists are. Lower lets the background show through.
+Error writing the POPSTARTER UDPFS network configuration to the memory card.
+Launch Disc with Neutrino
+Neutrino
+Neutrino (ESR)
+Neutrino not found. Install the complete runtime or set Neutrino Path.
+ESR runtime incomplete. Install the complete updated Neutrino runtime, including all three ESR modules.
+Disc launch arguments conflict with the optical mode or exceed the launch limit. Check Neutrino Defaults.
+PS1 Art Naming
+Both (default) shows filename art at once and reads the selected game's disc ID. GameID uses disc IDs only. File/Folder Name uses the filename or folder.
+Both artwork naming methods can add extra lookups. Enable Both?
+retrOPLore settings
+Set the legacy compatibility modes and extra arguments for this game.
+Set -gsm= or -mc0=/-mc1= in Additional retrOPLore arguments.
+This setting is available for the OPL and Neutrino cores.
+RA exact memory read
+Writes the data cache to RAM before every RA read; can cost speed
+Patches are off in hardcore mode. Turn hardcore off in the PC client.
