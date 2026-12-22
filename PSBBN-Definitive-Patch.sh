@@ -682,7 +682,7 @@ UNMOUNT_ALL() {
         sudo umount -- "$mount_point" \
             && echo "[✓] Successfully unmounted $mount_point." >> "${LOG_FILE}" || {
                 echo "[X] Error: Failed to unmount: $mount_point"
-                error_msg "${UI_TEXT[ERROR_UNMOUNT]} $mount_point"
+                error_msg "${UI_TEXT[ERROR_UNMOUNT_1]} $mount_point"
             }
     done < <(lsblk -ln -o MOUNTPOINT "$DEVICE")
 
@@ -692,7 +692,7 @@ UNMOUNT_ALL() {
                 echo "Unmounting: <$line>" >> "$LOG_FILE"
                 sudo umount "$line" || {
                     echo "[X] Error: Failed to unmount $line" >> "${LOG_FILE}"
-                    error_msg "${UI_TEXT[ERROR_UNMOUNT]} $line"
+                    error_msg "${UI_TEXT[ERROR_UNMOUNT_1]} $line"
                     }
                 ;;
         esac

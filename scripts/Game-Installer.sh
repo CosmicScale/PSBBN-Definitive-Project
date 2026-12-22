@@ -2812,7 +2812,7 @@ create_launcher_partitions() {
         # Check the value of available
         if [ "$available" -lt 8 ]; then
             echo "[!] Warning: Insufficient space for another partition." >> "${LOG_FILE}"
-            error_msg "Warning" "${UI_TEXT[WARN_PARTITION_MAX]}"
+            error_msg "Warning" "${UI_TEXT[ERROR_PARTITION_MAX]}"
             break
         fi
 

@@ -719,7 +719,7 @@ downoad_latest_file() {
         # Construct the full URL for the .gz file and download it
         TAR_URL="$URL/$LATEST_FILE"
         echo "Downloading ${LATEST_FILE}..." >> "${LOG_FILE}"
-        echo "${UI_TEXT[DOWNLAD_LATEST_FILE_2]}"
+        echo "${UI_TEXT[DOWNLOAD_LATEST_FILE_2]}"
         axel -n 8 -a "$TAR_URL" -o "${ASSETS_DIR}"
 
         # Check if the file was downloaded successfully
