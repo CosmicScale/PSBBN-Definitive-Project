@@ -937,22 +937,14 @@ OPL_SIZE_CKECK() {
     fi
 }
 
+# Keep the end of the APA chain aligned, or bn reports no free space
+APA_PAD() {
+    sudo python3 -I "${HELPER_DIR}/apa-pad.py" "$1" "${DEVICE}" "${APA_SIZE}" "${PFS_SHELL}" 2>> "${LOG_FILE}"
+}
+
 # Function to find available space
 APA_SIZE_CHECK() {
-    HDL_TOC
-
-    # Extract the "used" value, remove "MB" and any commas
-    used=$(cat "$hdl_output" | awk '/used:/ {print $6}' | sed 's/,//; s/MB//')
-
-    if [[ ! "$used" =~ ^[0-9]+$ ]]; then
-        echo "ERROR: Invalid used-space value extracted from HDL output" >> "${LOG_FILE}"
-        printf 'used=<%q>\n' "$used" >> "${LOG_FILE}"
-        error_msg "Error" "${UI_TEXT[ERROR_PS2_LINUX_4]}"
-    fi
-
-    # Calculate available space (APA_SIZE - used)
-    available=$((APA_SIZE - used))
-    pp_max=$(((available / 8) - 1))
+    pp_max=$(APA_PAD capacity) || error_msg "Error" "${UI_TEXT[ERROR_PS2_LINUX_4]}"
 }
 
 md5_check() {
@@ -2807,15 +2799,6 @@ create_launcher_partitions() {
     for line in "${reversed_lines[@]}"; do
         IFS='|' read -r title game_id publisher disc_type file_name jpn_title partition_label <<< "$line"
 
-        APA_SIZE_CHECK
-
-        # Check the value of available
-        if [ "$available" -lt 8 ]; then
-            echo "[!] Warning: Insufficient space for another partition." >> "${LOG_FILE}"
-            error_msg "Warning" "${UI_TEXT[WARN_PARTITION_MAX]}"
-            break
-        fi
-
         COMMANDS="device ${DEVICE}\n"
         COMMANDS+="mkpart ${partition_label} 8M PFS\n"
         if [ "$OS" = "PSBBN" ]; then
@@ -2844,6 +2827,14 @@ create_launcher_partitions() {
 
         PFS_COMMANDS
 
+        i=$((i + 1))
+        show_progress "$i" "$((2 * collection_count))"
+    done
+
+    # modify_header drops free partitions from the APA chain, so create every partition first
+    for line in "${reversed_lines[@]}"; do
+        partition_label=${line##*|}
+
         cd "${SCRIPTS_DIR}/tmp/$partition_label" 2>>"${LOG_FILE}" || {
             echo "[X] Error: Failed to change directory: ${SCRIPTS_DIR}/tmp/$partition_label" 2>>"${LOG_FILE}"
             error_msg "Error" "${UI_TEXT[ERROR_CD]} ${SCRIPTS_DIR}/tmp/$partition_label"
@@ -2856,7 +2847,7 @@ create_launcher_partitions() {
         echo >> "${LOG_FILE}"
 
         i=$((i + 1))
-        show_progress "$i" "$collection_count"
+        show_progress "$i" "$((2 * collection_count))"
     done
 }
 
@@ -4720,6 +4711,9 @@ unmount_apa
 
 ################################### Create Launcher Partitions ###################################
 
+# Relink free partitions dropped by HDL Dump and remove the old padding
+APA_PAD prepare || error_msg "Error" "${UI_TEXT[ERROR_PFS_COMMANDS]}"
+
 # Delete existing PP partitions
 
 HDL_TOC
@@ -4772,6 +4766,8 @@ if [ -s "$SELECTED_LIST" ]; then
     collection_count=$(grep -c '^[^[:space:]]' "${SELECTED_LIST}")
     create_launcher_partitions
 fi
+
+APA_PAD pad || error_msg "Error" "${UI_TEXT[ERROR_PFS_COMMANDS]}"
 
 ################################### Submit missing artwork to the PSBBN Art Database ###################################
 
