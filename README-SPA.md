@@ -65,6 +65,16 @@ Ambas opciones de instalación ofrecen:
 
 # Registro de Cambios
 
+**23 de diciembre de 2026 - ¡Actualizaciones del software del sistema PSBBN completamente restauradas!**
+
+<img width="480" height="480" alt="5 1 2-mini" src="https://github.com/user-attachments/assets/8ec7ea4a-db7a-4a62-b347-560b9fc36bf1" />
+
+En una actualización anterior del PSBBN Definitive Project, se restauraron las actualizaciones del sistema en línea, pero la funcionalidad estaba limitada a la actualización del menú principal.
+
+Con la versión 5.1.2, ahora se ofrece compatibilidad completa con las actualizaciones del software del sistema. Las actualizaciones estarán firmadas digitalmente, y esta versión incorpora la clave pública que PSBBN necesita para verificarlas. Con la actualización de HOSDMenu MBR, estas eran las últimas piezas que faltaban para completar el rompecabezas.
+
+Para actualizar, selecciona [Actualizar software del sistema PS2](#actualizar-software-del-sistema-ps2) desde el [Menú principal](#main-menu) del PSBBN Definitive Project. Después de actualizar a la versión 5.1.2, todas las actualizaciones futuras se distribuirán en línea directamente a tu consola.
+
 **15 de diciembre de 2026: Localización al ruso**  
 El proyecto PSBBN Definitive ya está completamente localizado al ruso. Los usuarios de Windows deben descargar la versión más reciente del [PSBBN Launcher For Windows:](#instalación-en-windows). Puedes cambiar el idioma de tu instalación de [PSBBN](#psbbn) desde el menú [Extras opcionales](#extras-opcionales).
 
