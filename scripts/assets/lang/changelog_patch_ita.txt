@@ -1,5 +1,1 @@
-• Ora è possibile modificare il comportamento del tasto ○ nelle Impostazioni di sistema di PSBBN, scegliendo tra Enter e Indietro. Quando è impostato su Indietro, le indicazioni dei pulsanti nella parte inferiore dello schermo vengono ora visualizzate nell'ordine corretto, con «Invio» a sinistra e «Indietro» a destra.
-
-• L'interfaccia è ora notevolmente più veloce e fluida grazie alla rimozione dei file di sistema crittografati e a numerose altre ottimizzazioni.
-
-• Aggiunto il supporto per il download e l'installazione di giochi non crittografati tramite il Canale di Internet.
+• Gli aggiornamenti del software di sistema della PS2 sono stati completamente ripristinati. Dopo aver aggiornato alla versione 5.1.2, tutti i futuri aggiornamenti verranno distribuiti online direttamente sulla tua console.

@@ -1,5 +1,1 @@
-• Vous pouvez désormais modifier le comportement du bouton ○ dans les paramètres système de PSBBN, en choisissant entre Entrée et Retour. Lorsque Retour est sélectionné, les indications des boutons en bas de l'écran s'affichent désormais dans le bon ordre, avec « Entrée » à gauche et « Retour » à droite.
-
-• L'interface est désormais nettement plus rapide et fluide grâce à la suppression des fichiers système chiffrés et à de nombreuses autres optimisations.
-
-• Ajout de la prise en charge du téléchargement et de l'installation de jeux non chiffrés via la Chaîne Internet.
+• Les mises à jour du logiciel système de la PS2 ont été entièrement rétablies. Après avoir effectué la mise à jour vers la version 5.1.2, toutes les futures mises à jour seront distribuées en ligne directement sur votre console.

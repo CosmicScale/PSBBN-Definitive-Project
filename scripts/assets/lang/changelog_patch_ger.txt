@@ -1,5 +1,1 @@
-• Ihr könnt jetzt das Verhalten der ○-Taste in den PSBBN-Systemeinstellungen ändern und zwischen Enter und Zurück wählen. Wenn Zurück ausgewählt ist, werden die Tastenhinweise am unteren Bildschirmrand nun in der richtigen Reihenfolge angezeigt, mit „Eingabe“ links und „Zurück“ rechts.
-
-• Die Benutzeroberfläche ist jetzt deutlich schneller und flüssiger, da verschlüsselte Systemdateien entfernt und zahlreiche weitere Optimierungen vorgenommen wurden.
-
-• Unterstützung für das Herunterladen und Installieren unverschlüsselter Spiele über den Internet Channel hinzugefügt.
+• Die Systemsoftware-Updates der PS2 wurden vollständig wiederhergestellt. Nach dem Update auf Version 5.1.2 werden alle zukünftigen Updates online direkt auf deine Konsole übertragen.

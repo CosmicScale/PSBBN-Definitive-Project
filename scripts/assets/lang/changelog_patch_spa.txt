@@ -1,5 +1,1 @@
-• Ahora puedes cambiar el comportamiento del botón ○ en los Ajustes del sistema de PSBBN, eligiendo entre Enter y Atrás. Cuando se selecciona Atrás, las indicaciones de los botones en la parte inferior de la pantalla se muestran ahora en la orientación correcta, con «Aceptar» a la izquierda y «Atrás» a la derecha.
-
-• La interfaz ahora es mucho más rápida y fluida gracias a la eliminación de los archivos del sistema cifrados y a muchas otras optimizaciones.
-
-• Se ha añadido compatibilidad con la descarga e instalación de juegos sin cifrar a través del Canal de Internet.
+• Las actualizaciones del software del sistema de PS2 se han restablecido por completo. Después de actualizar a la versión 5.1.2, todas las futuras actualizaciones se distribuirán en línea directamente a tu consola.

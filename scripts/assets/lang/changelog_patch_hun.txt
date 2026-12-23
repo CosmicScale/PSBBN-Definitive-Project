@@ -1,5 +1,1 @@
-• Mostantól módosíthatod a ○ gomb működését a PSBBN rendszerbeállításaiban, és választhatsz az Enter és a Vissza funkció között. A Vissza beállítás kiválasztásakor a képernyő alján megjelenő gombfeliratok most már a megfelelő sorrendben jelennek meg: az „Belépés” bal oldalon, a „Vissza” pedig jobb oldalon.
-
-• A felhasználói felület most jelentősen gyorsabb és gördülékenyebb a titkosított rendszerfájlok eltávolításának és számos egyéb optimalizálásnak köszönhetően.
-
-• Hozzáadva a titkosítatlan játékok Internetcsatornán keresztüli letöltésének és telepítésének támogatása.
+• A PS2 rendszerszoftver-frissítései teljes mértékben helyreálltak. Az 5.1.2-es verzióra történő frissítés után minden további frissítés közvetlenül, online érkezik majd a konzolodra.

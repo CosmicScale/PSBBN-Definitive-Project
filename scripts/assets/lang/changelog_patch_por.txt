@@ -1,5 +1,1 @@
-• Agora é possível alterar o comportamento do botão ○ nas Configurações do Sistema do PSBBN, escolhendo entre Enter e Voltar. Quando definido como Voltar, as indicações dos botões na parte inferior da tela agora são exibidas na orientação correta, com "Confirmar" à esquerda e "Voltar" à direita.
-
-• A interface agora está significativamente mais rápida e fluida graças à remoção dos arquivos de sistema criptografados e a várias outras otimizações.
-
-• Adicionado suporte para baixar e instalar jogos não criptografados pelo Canal de Internet.
+• As atualizações do software do sistema do PS2 foram totalmente restauradas. Após atualizar para a versão 5.1.2, todas as atualizações futuras serão disponibilizadas online diretamente no seu console.

@@ -1,5 +1,1 @@
-• You can now change the behaviour of the ○ button in PSBBN System Settings, choosing between Enter and Back. When set to Back, the button prompts at the bottom of the screen are now displayed in the correct orientation, with "Enter" on the left and "Back" on the right.
-
-• The UI is now significantly faster and smoother thanks to the removal of encrypted system files and numerous other optimisations.
-
-• Added support for downloading and installing unencrypted games via the Internet Channel.
+• PS2 System Software updates have been fully restored. After updating to version 5.1.2, all future updates will be served online directly to your console.
