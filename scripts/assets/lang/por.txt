@@ -288,6 +288,7 @@ GAME_INSTALLER_94=• Sem suporte à compressão ZSO
 GAME_INSTALLER_95=• Não é possível reiniciar ou desligar o console pelo controle
 GAME_INSTALLER_96=• Carregamento de jogos mais lento em comparação com o OPL
 GAME_INSTALLER_97=RetroAchievements:
+GAME_INSTALLER_98=Criando capas para a Coleção de Jogos...
 GAME_SELECTOR_1=Seletor de jogos
 GAME_SELECTOR_2=Escolha quais jogos aparecem na Coleção de Jogos e na Rotina de pesquisa, e defina a ordem das categorias.
 GAME_SELECTOR_3=Se você tem uma coleção grande, limitar a lista de jogos reduz o carregamento e facilita a navegação.

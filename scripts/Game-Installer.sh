@@ -2860,6 +2860,72 @@ create_launcher_partitions() {
     done
 }
 
+# Write the cover bn shows in the Game Collection to /opt0/covers/<partition>.tm2, after the partition is created.
+# A cover that is missing is created by bn on the console.
+create_covers() {
+    i=0
+
+    # Compile mkcover if not already compiled, or if its sources changed
+    if [[ ! -x "${HELPER_DIR}/mkcover" || "${HELPER_DIR}/mkcover.c" -nt "${HELPER_DIR}/mkcover" || "${HELPER_DIR}/tim2cover.c" -nt "${HELPER_DIR}/mkcover" ]]; then
+        echo >> "${LOG_FILE}"
+        echo "Compiling mkcover..." >> "${LOG_FILE}"
+        if ! gcc -std=gnu99 -o "${HELPER_DIR}/mkcover" "${HELPER_DIR}/mkcover.c" "${HELPER_DIR}/tim2cover.c" >> "${LOG_FILE}" 2>&1; then
+            echo "[!] Warning: Failed to compile mkcover." >> "${LOG_FILE}"
+            return
+        fi
+    fi
+
+    HDL_TOC
+    LINUX_PARTITIONS=("__linux.4")
+    mapper_probe
+    mount_cfs
+
+    covers_dir="${STORAGE_DIR}/__linux.4/covers"
+    if ! sudo mkdir -p -m 0755 "$covers_dir" >> "${LOG_FILE}" 2>&1; then
+        echo "[!] Warning: Failed to create folder: $covers_dir" >> "${LOG_FILE}"
+        unmount_apa
+        return
+    fi
+    free_kb=$(df -Pk "$covers_dir" | awk 'NR==2 {print $4}')
+
+    exec 3< "$SELECTED_LIST"
+    while IFS='|' read -r title game_id publisher disc_type file_name jpn_title partition_label <&3; do
+        i=$((i + 1))
+        show_progress "$i" "$collection_count"
+
+        png="${SCRIPTS_DIR}/tmp/${partition_label}/jkt_001.png"
+        cover="${SCRIPTS_DIR}/tmp/${partition_label}/cover.tm2"
+        target="${covers_dir}/${partition_label}.tm2"
+
+        # The APA header is the first sector of the partition: "APA" at 0x04, creation time at 0x50
+        start=$(awk -v name="$partition_label" '$5 == name {print substr($2, 1, 8); exit}' "$hdl_output")
+        header=$([ -n "$start" ] && sudo dd if="${DEVICE}" bs=512 skip=$((16#$start)) count=1 2>/dev/null | xxd -p -l 88 -c 88)
+
+        # Keep 1 MB free on __linux.4, as bn does. A cover takes 72 KB.
+        [ -e "$target" ] || free_kb=$((free_kb - 72))
+
+        if (( free_kb < 1024 )); then
+            echo "[!] Warning: Cover not created, not enough space on __linux.4: $partition_label" >> "${LOG_FILE}"
+        elif [ "$(identify -format '%wx%h' "$png" 2>/dev/null)" != "256x256" ]; then
+            echo "[!] Warning: Cover not created, jkt_001.png is missing or not 256x256: $partition_label" >> "${LOG_FILE}"
+        elif [[ "${header:8:8}" != "41504100" ]]; then
+            echo "[!] Warning: Cover not created, failed to read the APA header of $partition_label" >> "${LOG_FILE}"
+        elif convert "$png" -depth 8 rgba:- 2>/dev/null \
+            | "${HELPER_DIR}/mkcover" "${header:160:16}" "$cover" >> "${LOG_FILE}" 2>&1 \
+            && sudo cp "$cover" "$target" >> "${LOG_FILE}" 2>&1; then
+            echo "Created cover: $partition_label" >> "${LOG_FILE}"
+            continue
+        else
+            echo "[!] Warning: Failed to create cover: $partition_label" >> "${LOG_FILE}"
+        fi
+        # A cover left by an earlier run belongs to the deleted partition: without it, bn converts the PNG
+        sudo rm -f "$target" >> "${LOG_FILE}" 2>&1
+    done
+    exec 3<&-
+
+    unmount_apa
+}
+
 SPLASH() {
     clear
     cat << "EOF"
@@ -4771,6 +4837,14 @@ if [ -s "$SELECTED_LIST" ]; then
     echo "${UI_TEXT[GAME_INSTALLER_56]}"
     collection_count=$(grep -c '^[^[:space:]]' "${SELECTED_LIST}")
     create_launcher_partitions
+
+    if [ "$OS" = "PSBBN" ]; then
+        SPLASH
+        echo >> "${LOG_FILE}"
+        echo "Creating Game Collection covers..." >> "${LOG_FILE}"
+        echo "${UI_TEXT[GAME_INSTALLER_98]}"
+        create_covers
+    fi
 fi
 
 ################################### Submit missing artwork to the PSBBN Art Database ###################################
