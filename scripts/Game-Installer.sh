@@ -2215,7 +2215,7 @@ opl_game_art() {
             echo "Warning: No artwork found for $game_id" >> "${LOG_FILE}"
             i=$((i + 1))
             show_progress "$i" "$ART_TOTAL"
-            return 1
+            continue
         fi
 
         downloaded=0
