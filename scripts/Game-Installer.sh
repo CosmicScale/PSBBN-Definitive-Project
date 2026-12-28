@@ -2865,16 +2865,6 @@ create_launcher_partitions() {
 create_covers() {
     i=0
 
-    # Compile mkcover if not already compiled, or if its sources changed
-    if [[ ! -x "${HELPER_DIR}/mkcover" || "${HELPER_DIR}/mkcover.c" -nt "${HELPER_DIR}/mkcover" || "${HELPER_DIR}/tim2cover.c" -nt "${HELPER_DIR}/mkcover" ]]; then
-        echo >> "${LOG_FILE}"
-        echo "Compiling mkcover..." >> "${LOG_FILE}"
-        if ! gcc -std=gnu99 -o "${HELPER_DIR}/mkcover" "${HELPER_DIR}/mkcover.c" "${HELPER_DIR}/tim2cover.c" >> "${LOG_FILE}" 2>&1; then
-            echo "[!] Warning: Failed to compile mkcover." >> "${LOG_FILE}"
-            return
-        fi
-    fi
-
     HDL_TOC
     LINUX_PARTITIONS=("__linux.4")
     mapper_probe
@@ -2910,8 +2900,7 @@ create_covers() {
             echo "[!] Warning: Cover not created, jkt_001.png is missing or not 256x256: $partition_label" >> "${LOG_FILE}"
         elif [[ "${header:8:8}" != "41504100" ]]; then
             echo "[!] Warning: Cover not created, failed to read the APA header of $partition_label" >> "${LOG_FILE}"
-        elif convert "$png" -depth 8 rgba:- 2>/dev/null \
-            | "${HELPER_DIR}/mkcover" "${header:160:16}" "$cover" >> "${LOG_FILE}" 2>&1 \
+        elif "${HELPER_DIR}/mkcover.py" "${header:160:16}" "$png" >> "${LOG_FILE}" 2>&1 \
             && sudo cp "$cover" "$target" >> "${LOG_FILE}" 2>&1; then
             echo "Created cover: $partition_label" >> "${LOG_FILE}"
             continue
