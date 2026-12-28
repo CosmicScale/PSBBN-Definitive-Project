@@ -2323,7 +2323,7 @@ create_app_assets() {
                         error_msg "Error" "${UI_TEXT[ERROR_CONVERT]} $dir/list.icn."
                     }
                     echo "Converted list.icn: ${SCRIPTS_DIR}/tmp/${pp_name}/list.ico" >> "${LOG_FILE}"
-                    [ -f "$dir/del.icn" ] && mv "$dir/del.icn" "${SCRIPTS_DIR}/tmp/${pp_name}/del.ico" && echo "Converted del.icn: ${SCRIPTS_DIR}/tmp/${pp_name}/del.ico" >> "${LOG_FILE}"
+                    [ -f "$dir/del.icn" ] && cp "$dir/del.icn" "${SCRIPTS_DIR}/tmp/${pp_name}/del.ico" && echo "Converted del.icn: ${SCRIPTS_DIR}/tmp/${pp_name}/del.ico" >> "${LOG_FILE}"
                 else
                     ico_file="${ICONS_DIR}/ico/${title_id}_LST.ico"
                     ico_del="${ICONS_DIR}/ico/${title_id}_DEL.ico"
@@ -2794,7 +2794,6 @@ EOL
         fi
     done
     exec 3<&-
-    sleep 10
 }
 
 create_launcher_partitions() {
