@@ -801,7 +801,7 @@ El parche v2.11 se puede instalar ejecutando el [script del instalador PSBBN] (#
 </details>  
 
 # Guía de Instalación
-**PSBBN Definitive Project** se ha traducido completamente al inglés, japonés, francés, español, alemán, italiano, portugués brasileño y húngaro. El idioma de su sistema operativo se detecta automáticamente y el proyecto se ejecuta en ese idioma, siendo el inglés de forma predeterminada si no está disponible.
+**PSBBN Definitive Project** se ha traducido completamente al inglés, japonés, francés, español, alemán, italiano, portugués brasileño, húngaro y ruso. El idioma de su sistema operativo se detecta automáticamente y el proyecto se ejecuta en ese idioma, siendo el inglés de forma predeterminada si no está disponible.
 
 ## Requisitos
 Para obtener la mejor experiencia, se recomienda un modelo PS2 Fat (series SCPH-30000 a SCPH-55000).
@@ -1108,7 +1108,7 @@ Esta opción le permite intercambiar las funciones de los botones × y ○ en su
 **NOTA: Esta Función Solo Se Aplica a [PSBBN](#psbbn), [RiptOPL](#riptopl), [WLaunchELF-R3Z](#lanzamientoelf-r3z) y [R3CONFIGURATOR](#configurador-r3). no Cambia el Diseño del Botón para [HOSDMenu](#hosdmenu).**
 
 ### Cambiar Idioma
-Cuando se instala [PSBBN](#psbbn), esta opción cambia el idioma del sistema de PSBBN y los manuales de juegos de PlayStation para juegos de PS1 almacenados en [dispositivos externos](#lanzamiento-de-juegos-de-ps1-desde-smb-y-dispositivos-externos). Seleccione entre inglés, alemán, italiano, portugués brasileño, español, francés, húngaro y japonés original. Se agregarán más idiomas con futuras actualizaciones. Para los usuarios japoneses, también descarga e instala las versiones japonesas de los [Canales en línea] (#canal-de-internet).
+Cuando se instala [PSBBN](#psbbn), esta opción cambia el idioma del sistema de PSBBN y los manuales de juegos de PlayStation para juegos de PS1 almacenados en [dispositivos externos](#lanzamiento-de-juegos-de-ps1-desde-smb-y-dispositivos-externos). Seleccione entre inglés, alemán, italiano, portugués brasileño, español, francés, húngaro, ruso y japonés original. Se agregarán más idiomas con futuras actualizaciones. Para los usuarios japoneses, también descarga e instala las versiones japonesas de los [Canales en línea] (#canal-de-internet).
 
 Para los usuarios de [PSBBN](#psbbn) y [HOSDMenu](#hosdmenu), esta opción también cambia el idioma de [RiptOPL](#riptopl), [wLaunchELF-R3Z](#lanzamientoelf-r3z), [R3CONFIGURATOR](#configurador-r3), así como la preferencia de idioma utilizada por el [Juego Instalador](#instalar-juegos-y-aplicaciones).
 
@@ -1144,7 +1144,7 @@ PlayStation Broadband Navigator (también conocido como BB Navigator y PSBBN) es
 
 El **Parche Definitivo** mejora y amplía su funcionalidad, ofreciendo:
 - Una traducción completa de la versión 0.32 del software BB Navigator japonés: todos los binarios, archivos XML, texturas e imágenes han sido traducidos[*](#problemas-conocidos)
-- Disponible en inglés, alemán, italiano, portugués brasileño, español, francés, húngaro y japonés original
+- Disponible en inglés, alemán, italiano, portugués brasileño, español, francés, húngaro, ruso y japonés original
 - Compatibilidad con consolas PS2 de todas las regiones; el software original estaba restringido a las consolas japonesas
 - [OSDMenu MBR](#osdmenu-mbr): un reemplazo casero del programa MBR original de Sony con numerosas mejoras con respecto a la implementación original
 - Un `osdboot.elf` parcheado para evitar el control de seguridad CRC, permitiendo el uso de kernels personalizados
@@ -1512,6 +1512,7 @@ Los usuarios de **Linux** pueden encontrar estos registros en `PSBBN-Definitive-
   - Español — [Ignacio Trillo (Nacheras)](https://github.com/Nacheras) & [ViZoRRetrogames](https://github.com/ViZoRRetrogames)
   - Francés — [Bistroww](https://github.com/Bistroww) y [iSlickick](https://github.com/iSlickick)
   - Húngaro — [BeLANzO666](https://github.com/BeLANzO666)
+  - Ruso — [NotALuckyPey](https://github.com/NotALuckyPey)
 
 **PSBBN Definitive Project Utiliza las Siguientes Herramientas y Aplicaciones Caseras de PS2:**
 - [Base de datos de arte PSBBN](https://github.com/CosmicScale/psbbn-art-database) creada y mantenida por [CosmicScale](https://github.com/CosmicScale)

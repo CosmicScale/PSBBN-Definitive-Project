@@ -801,7 +801,7 @@ O patch v2.11 pode ser instalado executando o [script do Instalador do PSBBN](#i
 </details>  
 
 # Guia de Instalação
-O **PSBBN Definitive Project** foi totalmente localizado para Inglês, Japonês, Francês, Espanhol, Alemão, Italiano, Português do Brasil e Húngaro. O idioma do sistema operacional é detectado automaticamente, e o projeto é executado nesse idioma, assumindo o Inglês como padrão caso não esteja disponível.
+O **PSBBN Definitive Project** foi totalmente localizado para Inglês, Japonês, Francês, Espanhol, Alemão, Italiano, Português do Brasil, Húngaro e Russ. O idioma do sistema operacional é detectado automaticamente, e o projeto é executado nesse idioma, assumindo o Inglês como padrão caso não esteja disponível.
 
 ## Requisitos
 Para a melhor experiência, recomenda-se um modelo PS2 Fat (séries SCPH-30000 a SCPH-55000).
@@ -1108,7 +1108,7 @@ Esta opção permite que você inverta as funções dos botões × e ○ no cont
 **NOTA: Este recurso se aplica apenas ao [PSBBN](#psbbn), [RiptOPL](#riptopl), [wLaunchELF-R3Z](#wlaunchelf-r3z) e [R3CONFIGURATOR](#r3configurator). Ele não altera o layout dos botões no [HOSDMenu](#hosdmenu).**  
 
 ### Mudar Idioma
-Quando o [PSBBN](#psbbn) está instalado, esta opção altera o idioma do sistema do PSBBN e dos manuais dos jogos de PlayStation para jogos de PS1 armazenados em [dispositivos externos](#iniciando-jogos-de-ps1-via-smb-e-dispositivos-externos). Selecione entre Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro e o Japonês original. Mais idiomas serão adicionados em futuras atualizações. Para os usuários do idioma Japonês, a ferramenta também baixa e instala as versões Japonesas dos [Canais Online](#canal-de-internet).
+Quando o [PSBBN](#psbbn) está instalado, esta opção altera o idioma do sistema do PSBBN e dos manuais dos jogos de PlayStation para jogos de PS1 armazenados em [dispositivos externos](#iniciando-jogos-de-ps1-via-smb-e-dispositivos-externos). Selecione entre Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro, Russo e o Japonês original. Mais idiomas serão adicionados em futuras atualizações. Para os usuários do idioma Japonês, a ferramenta também baixa e instala as versões Japonesas dos [Canais Online](#canal-de-internet).
 
 Tanto para os usuários do [PSBBN](#psbbn) quanto do [HOSDMenu](#hosdmenu), esta opção também altera o idioma do [RiptOPL](#riptopl), do [wLaunchELF-R3Z](#wlaunchelf-r3z) e do [R3CONFIGURATOR](#r3configurator), além das preferências de idioma usadas pelo [Instalador de Jogos](#instalar-jogos-e-aplicativos).
 
@@ -1144,7 +1144,7 @@ O PlayStation Broadband Navigator (também conhecido como BB Navigator e PSBBN) 
 
 O **Definitive Patch** aprimora e expande suas funcionalidades, oferecendo:
 - Uma tradução completa do software BB Navigator Japonês original (versão 0.32) — Todos os binários, arquivos XML, texturas e imagens foram traduzidos[*](#problemas-conhecidos)
-- Disponibilidade em Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro e o Japonês original
+- Disponibilidade em Inglês, Alemão, Italiano, Português do Brasil, Espanhol, Francês, Húngaro, Russo e o Japonês original
 - Suporte para consoles PS2 de todas as regiões; o software original era restrito a consoles japoneses
 - [OSDMenu MBR](#osdmenu-mbr) — um substituto homebrew para o programa MBR original da Sony, com inúmeras melhorias em relação à implementação original
 - Um `osdboot.elf` corrigido (patched) para contornar a verificação de segurança CRC, permitindo o uso de kernels personalizados
@@ -1512,6 +1512,7 @@ Usuários de **Linux** podem encontrar esses arquivos de log em `PSBBN-Definitiv
   - Espanhol — [Ignacio Trillo (Nacheras)](https://github.com/Nacheras) & [ViZoRRetrogames](https://github.com/ViZoRRetrogames)
   - Francês — [Bistroww](https://github.com/Bistroww) & [iSlickick](https://github.com/iSlickick)
   - Húngaro — [BeLANzO666](https://github.com/BeLANzO666)
+  - Russo — [NotALuckyPey](https://github.com/NotALuckyPey)
 
 **O PSBBN Definitive Project usa as seguintes ferramentas e aplicativos homebrew de PS2:**
 - [PSBBN Art Database](https://github.com/CosmicScale/psbbn-art-database) criado e mantido por [CosmicScale](https://github.com/CosmicScale)

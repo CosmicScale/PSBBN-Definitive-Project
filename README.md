@@ -801,7 +801,7 @@ Patch v2.11 can be installed by running the [PSBBN Installer script](#install-ps
 </details>  
 
 # Installation Guide
-The **PSBBN Definitive Project** has been fully localised into English, Japanese, French, Spanish, German, Italian, Brazilian Portuguese, and Hungarian. Your operating system's language is detected automatically, and the project runs in that language, defaulting to English if it is not available.
+The **PSBBN Definitive Project** has been fully localised into English, Japanese, French, Spanish, German, Italian, Brazilian Portuguese, Hungarian, and Russian. Your operating system's language is detected automatically, and the project runs in that language, defaulting to English if it is not available.
 
 ## Requirements
 For the best experience, a PS2 Fat model (SCPH-30000 to SCPH-55000 series) is recommended.
@@ -1108,7 +1108,7 @@ This option lets you swap the functions of the × and ○ buttons on your contro
 **NOTE: This feature only applies to [PSBBN](#psbbn), [RiptOPL](#riptopl), [wLaunchELF-R3Z](#wlaunchelf-r3z), and [R3CONFIGURATOR](#r3configurator). It does not swap the button layout for [HOSDMenu](#hosdmenu).**
 
 ### Change Language
-When [PSBBN](#psbbn) is installed, this option changes the system language of PSBBN and the PlayStation game manuals for PS1 games stored on [external devices](#launching-ps1-games-from-smb-and-external-devices). Select from English, German, Italian, Brazilian Portuguese, Spanish, French, Hungarian, and the original Japanese. More languages will be added with future updates. For Japanese users, it also downloads and installs the Japanese versions of the [Online Channels](#internet-channel).
+When [PSBBN](#psbbn) is installed, this option changes the system language of PSBBN and the PlayStation game manuals for PS1 games stored on [external devices](#launching-ps1-games-from-smb-and-external-devices). Select from English, German, Italian, Brazilian Portuguese, Spanish, French, Hungarian, Russian, and the original Japanese. More languages will be added with future updates. For Japanese users, it also downloads and installs the Japanese versions of the [Online Channels](#internet-channel).
 
 For both [PSBBN](#psbbn) and [HOSDMenu](#hosdmenu) users, this option also changes the language for [RiptOPL](#riptopl), [wLaunchELF-R3Z](#wlaunchelf-r3z), [R3CONFIGURATOR](#r3configurator), as well as the language preference used by the [Game Installer](#install-games-and-apps).
 
@@ -1144,7 +1144,7 @@ PlayStation Broadband Navigator (also referred to as BB Navigator and PSBBN) is 
 
 The **Definitive Patch** enhances and extends its functionality, offering:
 - A full translation of the stock Japanese BB Navigator software version 0.32 — All binaries, XML files, textures, and pictures have been translated[*](#known-issues)
-- Available in English, German, Italian, Brazilian Portuguese, Spanish, French, Hungarian, and the original Japanese
+- Available in English, German, Italian, Brazilian Portuguese, Spanish, French, Hungarian, Russian, and the original Japanese
 - Support for PS2 consoles from all regions; the original software was restricted to Japanese consoles
 - [OSDMenu MBR](#osdmenu-mbr) — a homebrew replacement for Sony’s original MBR program with numerous improvements over the original implementation
 - A patched `osdboot.elf` to bypass the CRC security check, allowing the use of custom kernels
@@ -1512,6 +1512,7 @@ Please include all relevant log files:
   - Spanish — [Ignacio Trillo (Nacheras)](https://github.com/Nacheras) & [ViZoRRetrogames](https://github.com/ViZoRRetrogames)
   - French — [Bistroww](https://github.com/Bistroww) & [iSlickick](https://github.com/iSlickick)
   - Hungarian — [BeLANzO666](https://github.com/BeLANzO666)
+  - Russian — [NotALuckyPey](https://github.com/NotALuckyPey)
 
 **The PSBBN Definitive Project uses the following PS2 homebrew tools and applications:**
 - [PSBBN Art Database](https://github.com/CosmicScale/psbbn-art-database) created and maintained by [CosmicScale](https://github.com/CosmicScale)
