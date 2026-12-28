@@ -81,6 +81,8 @@
           shellHook = ''
             INTERP="$(cat $NIX_CC/nix-support/dynamic-linker)"
 
+            # Automatically detect and patch any ELF file
+            # ELF files start with the magic bytes "0x7F ELF"
             for bin in ./scripts/helper/*; do
               if [ -f "$bin" ] && [ "$(head -c 4 "$bin" 2>/dev/null)" = $'\x7fELF' ]; then
                 ${pkgs.patchelf}/bin/patchelf --set-interpreter "$INTERP" "$bin" 2>/dev/null || true
