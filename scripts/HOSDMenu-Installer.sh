@@ -29,7 +29,6 @@ if [[ "$LAUNCHED_BY_MAIN" != "1" ]]; then
 fi
 
 # Set paths
-version_check="2.10"
 TOOLKIT_PATH="$(pwd)"
 SCRIPTS_DIR="${TOOLKIT_PATH}/scripts"
 ASSETS_DIR="${SCRIPTS_DIR}/assets"
