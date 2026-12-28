@@ -79,6 +79,14 @@
             ]);
 
           shellHook = ''
+            INTERP="$(cat $NIX_CC/nix-support/dynamic-linker)"
+
+            for bin in ./scripts/helper/*; do
+              if [ -f "$bin" ] && [ "$(head -c 4 "$bin" 2>/dev/null)" = $'\x7fELF' ]; then
+                ${pkgs.patchelf}/bin/patchelf --set-interpreter "$INTERP" "$bin" 2>/dev/null || true
+              fi
+            done
+
             ${pkgs.patchelf}/bin/patchelf --set-rpath "${pkgs.fuse2.out}/lib" "./scripts/helper/PFS Fuse.elf"
 
             rm -rf scripts/venv
