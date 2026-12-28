@@ -607,7 +607,7 @@ BOLIVIAOS|BoliviaOS|APP|APP_BOLIVIAO|Josema|BoliviaOS.ELF
 PS2RD|ps2rdmod|APP|APP_PS2RD|pelvicthrustman|ps2rd.elf
 MELONDS|MelonDS|EMU|EMU_MELONDS|github.com/DanielSant0s|melonDS.elf
 LUNA|LUNA|APP|APP_LUNA|github.com/dnunezx|luna.elf
-RIPPS2|RIP PS2|APP|APP_RIPPS2|github.com/akilluminati47|RIPPS2.elf
+RIPPS2|RIPPS2|APP|APP_RIPPS2|github.com/akilluminati47|RIPPS2.elf
 OPLRA|Open PS2 Loader (RetroAchievements)|APP|APP_OPLRA|github.com/hacan359|OPNPS2LD.ELF
 2004SP|2004sp - RS2 PS2 PORT|GME|GME_2004SP|github.com/johnson-cooper|2004sp.ELF
 POUPS2|Pou PS2|GME|GME_POUPS2|elmasas|pou_ps2.elf
@@ -616,7 +616,8 @@ SD2CLOUDIGR|SD2Cloud|APP|APP_SD2CLOUD|github.com/oMrRexD|SD2CLOUD-IGR.ELF
 SD2CLOUDDEBUG|SD2Cloud|APP|APP_SD2CLOUD|github.com/oMrRexD|SD2CLOUD-DEBUG.ELF
 PS2GRID|PS2 CRT Test Suite|APP|APP_PS2GRID|github.com/alekszverr-jpg|PS2Grid.elf
 JELLYFINPS2|Jellyfin PS2|APP|APP_JELLYFIN|github.com/jimmyBizMobile|jellyfin-ps2.elf
-PS2NBDEE|Fastnet|APP|APP_FASTNET|PoyrazDereli|ps2nbd_ee.elf
+PS2NBDEE|PS2NBD|APP|APP_PS2NBD|PoyrazDereli|ps2nbd_ee.elf
+PS2NBD|PS2NBD|APP|APP_PS2NBD|PoyrazDereli|PS2NBD.ELF
 500CARDGAMEPS2501B|500 Card Game|GME|GME_500CARDG|github.com/khant735|500_Card_Game_PS2_501B.ELF
 500CARDGAME|500 Card Game|GME|GME_500CARDG|github.com/khant735|500_CARD_GAME.ELF
 GEOMETRYDASHPS2|Geometry Dash|GME|GME_GEOMETRY|OptiProjects|GeometryDashPS2.elf
