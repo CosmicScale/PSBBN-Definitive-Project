@@ -4722,6 +4722,9 @@ unmount_apa
 
 ################################### Create Launcher Partitions ###################################
 
+# Link back the free partitions that older versions of HDL Dump dropped from the APA chain
+sudo "${HDL_DUMP}" relink_empty "${DEVICE}" >> "${LOG_FILE}" 2>&1
+
 # Delete existing PP partitions
 
 HDL_TOC
