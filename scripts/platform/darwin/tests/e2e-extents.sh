@@ -43,7 +43,8 @@ bs=0; count=0; of=""
 for a in "\$@"; do
     case "\$a" in bs=*) bs=\${a#bs=} ;; count=*) count=\${a#count=} ;; of=*) of=\${a#of=} ;; esac
 done
-[[ "\$of" == "$img" ]] && echo \$((bs * count)) >> "$written"
+{ out=\$(/usr/bin/stat -f %d:%i <&4); } 4>&1
+[[ "\$of" == "$img" || "\$out" == "\$(/usr/bin/stat -f %d:%i "$img")" ]] && echo \$((bs * count)) >> "$written"
 exec /bin/dd "\$@"
 EOF
 chmod +x "$work/dd"
@@ -54,20 +55,6 @@ mib_written() { awk '{ s += $1 } END { printf "%d", s / 1048576 }' "$written" 2>
 extents_of() {
     "$hdl" toc "$img" --dm | tr ';' '\n' | grep "^$cut-$1," | tr ',' '\n' | tail -n +5 \
         | awk 'NF == 5 { printf "%s%s:%s", sep, $5, $2; sep = " " }'
-}
-# The partition as the PS2 kernel maps it (fs/partitions/ps2.c): the main
-# partition from 4 MiB in, each sub-partition from 4 KiB in. toc --dm
-# starts a sub-partition 1 MiB in.
-ps2_extents_of() {
-    local extent out=""
-    for extent in $(extents_of "$1"); do
-        if [[ -z "$out" ]]; then
-            out=$extent
-        else
-            out+=" $((${extent%%:*} - 2040)):$((${extent#*:} + 2040))"
-        fi
-    done
-    printf '%s\n' "$out"
 }
 # A sub-partition starts with its APA header: magic "APA\0" at byte 4.
 apa_header_at() {
@@ -120,14 +107,14 @@ print(sum(b - a for a, b in regions) // 1048576)
 PY
 }
 # What is in front of each extent: the APA header and reserved area of the
-# main partition (4 MiB), the header of each sub-partition (1 MiB in toc
-# --dm). Further in front of a sub-partition is whatever piece lies before
+# main partition (4 MiB), the header of each sub-partition (4 KiB).
+# Further in front of a sub-partition is whatever piece lies before
 # it on the drive, and its own unmount may write there.
 headers_sum() {
     local extent skip=8192
     for extent in $1; do
         dd if="$img" bs=512 skip=$((${extent%%:*} - skip)) count="$skip" 2>/dev/null
-        skip=2048
+        skip=8
     done | md5 -q
 }
 
@@ -154,7 +141,7 @@ headers8=$(headers_sum "$ext8")
 # PS2 reads it: a filesystem the PS2 sees shifted past the main piece is
 # what PS2 Linux reported as "Allocating block in system zone".
 for p in __linux.5 __linux.10; do
-    ps2=$(ps2_extents_of "$p")
+    ps2=$(extents_of "$p")
     heads=1
     for extent in ${ps2#* }; do
         apa_header_at $((${extent%%:*} - 8)) || heads=0

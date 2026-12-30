@@ -141,7 +141,7 @@ format_diff() {
 import struct, sys
 mac, linux, dm = sys.argv[1:4]
 # toc --dm maps a main partition from 4 MiB in and a sub-partition from
-# 1 MiB in; the APA header is at the start of each.
+# 4 KiB in; the APA header is at the start of each.
 ranges = []
 for line in dm.split(";"):
     if "-__linux." not in line.split(",")[0]:
@@ -150,7 +150,7 @@ for line in dm.split(";"):
         bits = piece.split()
         if len(bits) == 5:
             start, count = int(bits[4]), int(bits[1])
-            ranges.append((start - (2048 if n else 8192), start + count))
+            ranges.append((start - (8 if n else 8192), start + count))
 def allowed(x, y, at):
     if x[4:8] == b"APA\0" and y[4:8] == b"APA\0":
         return all(i < 4 or 80 <= i < 88 for i in at)

@@ -4250,6 +4250,9 @@ cat "${PS1_LIST}" "${EXT_POPS_LIST}" "${PS2_LIST}" "${APPS_LIST}" 2>/dev/null >>
 if [ -s "${ALL_TITLES}" ]; then
     # Set maximum number of items for the Game Channel
     APA_SIZE_CHECK
+    # Existing launcher partitions are counted as used, but they get replaced
+    launchers=$(awk '$4 == "8MB" && $5 ~ /^PP\./ {n++} END {print n + 0}' "$hdl_output")
+    pp_max=$((pp_max + launchers))
 
     if [ "$OS" = "PSBBN" ]; then
         pp_cap="801"
@@ -4718,6 +4721,9 @@ echo | tee -a "${LOG_FILE}"
 unmount_apa
 
 ################################### Create Launcher Partitions ###################################
+
+# Link back the free partitions that older versions of HDL Dump dropped from the APA chain
+sudo "${HDL_DUMP}" relink_empty "${DEVICE}" >> "${LOG_FILE}" 2>&1
 
 # Delete existing PP partitions
 

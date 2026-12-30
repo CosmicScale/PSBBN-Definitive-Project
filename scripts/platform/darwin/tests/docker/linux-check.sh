@@ -29,7 +29,7 @@ ps2_map() {
     local loop="$1" part="$2" name="$3" line table
     line=$("$helper/HDL Dump.elf" toc "$loop" --dm | tr ';' '\n' | grep -- "-$part,")
     # fs/partitions/ps2.c maps the main partition from 4 MiB in and each
-    # sub-partition from 4 KiB in; toc --dm starts a sub-partition 1 MiB in.
+    # sub-partition from 4 KiB in, and so does toc --dm.
     # A sub-partition starts with its APA header, magic "APA\0" at byte 4.
     table=$(python3 -I - "$line" "$loop" << 'PY'
 import sys
@@ -42,11 +42,10 @@ with open(loop, "rb") as disk:
             continue
         start, count = int(bits[4]), int(bits[1])
         if n:
-            head = start - 2048
+            head = start - 8
             disk.seek(head * 512 + 4)
             if disk.read(4) != b"APA\0":
                 sys.exit("no APA header at sector %d" % head)
-            start, count = head + 8, count + 2040
         out.append("%d %d linear %s %d" % (logical, count, loop, start))
         logical += count
 print("\n".join(out))

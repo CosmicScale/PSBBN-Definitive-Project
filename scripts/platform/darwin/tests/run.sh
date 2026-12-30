@@ -3082,11 +3082,8 @@ rm -rf "$gv"
 # --- mkpart EXT2 as the PS2 kernel reads it ---------------------------------
 # fs/partitions/ps2.c maps a __linux.N partition as its main partition from
 # 4 MiB in, then each sub-partition from 4 KiB in; the PFS Shell formats in
-# that layout. hdl_dump toc --dm starts a sub-partition 1 MiB in, so a
-# filesystem written along those extents had every block past the main
-# partition 2040 sectors away from where the PS2 reads it ("Allocating
-# block in system zone"). On a 16 GiB drive APA caps a partition at 1 GiB,
-# so 1536M is a main partition and one sub-partition.
+# that layout, and hdl_dump toc --dm maps it. On a 16 GiB drive APA caps a
+# partition at 1 GiB, so 1536M is a main partition and one sub-partition.
 kl=$(mktemp -d)
 kl_img="$kl/drive.img"
 /usr/sbin/mkfile -n 16g "$kl_img"
@@ -3100,10 +3097,8 @@ import sys
 line, img, out = sys.stdin.read().strip(), sys.argv[1], sys.argv[2]
 pieces = [p.split() for p in line.split(",")[4:] if len(p.split()) == 5]
 with open(img, "rb") as disk, open(out, "wb") as dst:
-    for n, bits in enumerate(pieces):
+    for bits in pieces:
         start, count = int(bits[4]), int(bits[1])
-        if n:
-            start, count = start - 2040, count + 2040
         disk.seek(start * 512)
         dst.write(disk.read(count * 512))
 print(len(pieces))' "$kl_img" "$2"

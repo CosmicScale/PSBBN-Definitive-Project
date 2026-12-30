@@ -619,8 +619,10 @@ AVAILABLE_SPACE(){
         return 1
     fi
 
+    # Existing launcher partitions are already part of the 6400 MB reserved for them
+    launchers=$(awk '$4 == "8MB" && $5 ~ /^PP\./ {n++} END {print n + 0}' "$hdl_output")
     # Calculate available space (APA_SIZE - used)
-    available=$((APA_SIZE - used - 6400 - 128))
+    available=$((APA_SIZE - used + launchers * 8 - 6400 - 128))
     free_space=$((available / 1024))
     echo "Free Space: $free_space GB" >> "${LOG_FILE}"
 }
