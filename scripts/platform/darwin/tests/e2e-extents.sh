@@ -43,7 +43,8 @@ bs=0; count=0; of=""
 for a in "\$@"; do
     case "\$a" in bs=*) bs=\${a#bs=} ;; count=*) count=\${a#count=} ;; of=*) of=\${a#of=} ;; esac
 done
-[[ "\$of" == "$img" ]] && echo \$((bs * count)) >> "$written"
+{ out=\$(/usr/bin/stat -f %d:%i <&4); } 4>&1
+[[ "\$of" == "$img" || "\$out" == "\$(/usr/bin/stat -f %d:%i "$img")" ]] && echo \$((bs * count)) >> "$written"
 exec /bin/dd "\$@"
 EOF
 chmod +x "$work/dd"

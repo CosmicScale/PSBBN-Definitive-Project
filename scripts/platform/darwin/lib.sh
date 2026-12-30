@@ -230,7 +230,15 @@ for range in "$@"; do
             break
         fi
     done
-    out=$("$dd" if="$src" of="$dst" bs=$((unit * 512)) skip=$((skip / unit)) seek=$((seek / unit)) count=$((count / unit)) conv=notrunc 2>&1) || {
+    if [ "$unit" -eq 8 ] && [ "$count" -ge 2048 ]; then
+        # dd skips and seeks in whole blocks: step to the start in 4 KiB
+        # ones, then copy in 1 MiB ones from there.
+        out=$({ "$dd" bs=4096 skip=$((skip / 8)) seek=$((seek / 8)) count=0 conv=notrunc &&
+            "$dd" bs=1048576 count=$((count / 2048)) conv=notrunc &&
+            "$dd" bs=4096 count=$((count % 2048 / 8)) conv=notrunc; } 2>&1 < "$src" 1<> "$dst")
+    else
+        out=$("$dd" if="$src" of="$dst" bs=$((unit * 512)) skip=$((skip / unit)) seek=$((seek / unit)) count=$((count / unit)) conv=notrunc 2>&1)
+    fi || {
         rc=$?
         printf "%s\n" "$out" >&2
         exit $rc
