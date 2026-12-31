@@ -288,6 +288,7 @@ GAME_INSTALLER_94=• Pas de prise en charge de la compression ZSO
 GAME_INSTALLER_95=• Impossible de réinitialiser ou d'éteindre la console avec la manette
 GAME_INSTALLER_96=• Chargement des jeux plus lent qu'avec OPL
 GAME_INSTALLER_97=RetroAchievements :
+GAME_INSTALLER_98=Création des jaquettes pour la Bibliothèque de Jeux...
 GAME_SELECTOR_1=Sélecteur de jeux
 GAME_SELECTOR_2=Choisir les jeux affichés dans la Bibliothèque de Jeux et le Navigateur, définir l’ordre des catégories.
 GAME_SELECTOR_3=Si vous avez une grande collection, limiter la liste réduit le chargement et simplifie la navigation.
