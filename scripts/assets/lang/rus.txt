@@ -17,6 +17,7 @@ CHANGE_LANGUAGE_7=итальянский
 CHANGE_LANGUAGE_8=Португальский (Бразилия)
 CHANGE_LANGUAGE_9=испанский
 CHANGE_LANGUAGE_18=Русский
+CHANGE_LANGUAGE_19=Украинский
 CHANGE_LANGUAGE_10=Проверка последней версии языкового пакета
 CHANGE_LANGUAGE_11=языковой пакет
 CHANGE_LANGUAGE_12=Установка языкового пакета...
