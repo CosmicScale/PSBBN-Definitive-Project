@@ -373,14 +373,14 @@ O comando de troca para bootcard será enviado ao(s) slot(s) selecionado(s) no I
 OFF pode melhorar o desempenho, mas timeouts do MMCE podem causar travamentos
 Valores menores podem melhorar o desempenho, mas causar instabilidades
 Apenas Neutrino -- corrige jogos que ultrapassam um buffer IOP (-gc=7)
-Flags extras do Neutrino, separadas por espaço (ex. -mt=dvd). Global aplica a todos os jogos; por jogo adiciona ao topo. Prefixe uma flag com $ para desativá-la sem excluir.
+Opções avançadas do Neutrino. Global vale para todos os jogos; por jogo é somado. Extra aceita outras opções suportadas. Um $ antes de uma opção a desliga sem apagar.
 Passa o ELF de boot do jogo ao Neutrino para buscar a configuração por título. Ligado por padrão; uma opção Boot ELF ajustada à mão tem prioridade.
 Força o sistema de arquivos de dispositivo de bloco do Neutrino (-bsdfs). Auto = padrão por dispositivo. hdl/bd são opções para especialistas; combine-as com um -dvd= correspondente nos argumentos de inicialização se o formato do caminho automático não servir.
 Dispositivo com o neutrino.elf (na pasta NEUTRINO/ ou neutrino/). Auto escaneia mc0 e depois mc1.
 Correção de inversão de campos para jogos que tremem ou rasgam sob um modo de Vídeo do Neutrino forçado. Requer um modo de Vídeo do Neutrino definido.
 Forçar o modo de vídeo de saída GS do Neutrino (-gsm). Desligado mantém o padrão do jogo.
 Dispositivo com POPS/POPSTARTER.ELF para iniciar VCDs de PS1. Padrão = dispositivo de boot (cwd) e depois o próprio dispositivo do VCD. Personalizado revela um caminho livre.
-Onde está o POPSTARTER.ELF. Deixado vazio, o RIPPS2 preenche com um que encontrar numa unidade; escreva por cima para usar outro, como usb:/POPS/POPSTARTER.ELF
+Onde está o POPSTARTER.ELF. Deixado vazio, o RiptOPL preenche com um que encontrar numa unidade; escreva por cima para usar outro, como usb:/POPS/POPSTARTER.ELF
 Exibe um código de barras óptico para Pixel FX / RetroGEM / PS2Digital ao iniciar um VCD de PS1
 Lê o IPCONFIG.DAT e o SMBCONFIG.DAT do POPSTARTER na pasta POPS do compartilhamento SMB conectado. Nada é gravado até você confirmar com OK.
 Porta SMB no servidor -- 445 é a padrão. Deixe 0 (ou 445) para um compartilhamento normal; use 139 para servidores SMB1 antigos.
@@ -399,10 +399,10 @@ Slot MMCE
 Usar alarmes de timeout
 Ciclos de espera após /ACK baixo
 Mode 7
-Imagem ATA0 (-ata0)
-ID ATA0 (-ata0id)
-Imagem ATA1 (-ata1)
-Auto: -bsd -dvd -gc -gsm -mc -dbc -logo
+Imagem do HD virtual (-ata0)
+ID do HD virtual (-ata0id)
+Imagem do HD virtual 2 (-ata1)
+Auto: dispositivo e ISO do jogo, compatibilidade e VMC do jogo, modo de vídeo escolhido
 Configuração (-cfg)
 Diretório de Trabalho (-cwd)
 Cores de Depuração (-dbc)
@@ -466,7 +466,7 @@ Muito fragmentado para o Neutrino (%d fragmentos, limite %d incl. VMCs) -- tenta
 Arquivos de módulo BDMA não encontrados no dispositivo de origem.
 Espaço insuficiente no cartão de memória para os módulos BDMA.
 Erro ao gravar os módulos BDMA no cartão de memória.
-UDPBD requer um IP estático no PS2. Defina um em Configurações > Rede (DHCP está ativo).
+UDPFS/UDPBD usam o IP estático salvo do PS2, obrigatório para eles; sua escolha de DHCP continua valendo para SMB/HTTP.
 Reinicie o OPL para aplicar a mudança do protocolo de boot de rede.
 UDPFS ativado -- abra a nova aba UDPFS e pressione Confirmar para conectar. No lado do PC, execute udpfsd -fsroot <games folder>.
 Dispositivo de bloco de rede ativado -- sua aba aparece quando o servidor do PC responde (udpfsd -bdpath para Imagem UDPFS, udpbd-server para UDPBD).
@@ -486,7 +486,7 @@ Jogos via SMB não têm suporte no Neutrino -- iniciando com o núcleo do OPL.
 O Neutrino não consegue usar um VMC em HDD APA (sem suporte a pfs) -- iniciando sem ele.
 PS1
 Exibindo jogos PS1
-Exibindo jogos em disco
+Mostrando jogos de PS2
 Verificando unidades USB / cartão / rede...
 Iniciando a rede...
 Verificando HDD...
@@ -511,9 +511,9 @@ Esta configuração não é usada com o core Neutrino.
 Desativar tudo
 Carregando sons do tema...
 Montando menu...
-AVISO -- forçar 1080p é experimental e não verificado. Pode não gerar imagem ou, em alguns aparelhos, sobrecarregar o console. Prossiga por sua conta e risco.
+AVISO -- o 1080p progressivo forçado usa um raster GSM fora do padrão. Funcionou em hardware real, mas sua tela pode ficar sem imagem. Use por sua conta e risco.
 Forçar 1080p para este jogo?
-Tem certeza? O modo 1080p experimental será aplicado a este jogo.
+Tem certeza? O 1080p progressivo forçado será aplicado a este jogo.
 Caminho personalizado das configurações
 Salva as configurações em uma pasta à sua escolha, ex.: mass0:/OPL. Deixe em branco para usar a pasta de onde o OPL iniciou. O dispositivo é carregado sob demanda, então não precisa estar montado ao digitar.
 Por jogo + global
@@ -566,11 +566,11 @@ O Ember não pode usar este nome de pasta (sem barra, dois-pontos ou barra inver
 Nenhuma imagem de disco de PS1 nesta pasta de jogo do Ember.
 Exibindo aplicativos
 Modo de vídeo do Ember
-Modo de saída que o Ember usa para jogos de PS1. 240p ou 480p é gravado no settings.txt da pasta EMBER do dispositivo iniciado. Padrão remove essa configuração, e também o arquivo se ele não tiver mais nada.
+Modo de saída do Ember para jogos PS1, gravado em settings.txt na pasta EMBER do dispositivo do jogo. 480p precisa de componente ou HDMI. Padrão não mexe em um ajuste escrito à mão; escolhê-lo depois de uma mudança remove o ajuste.
 iLink
 iLink
 Exibição de jogos PS2/PS1
-Tudo lista juntos os jogos de PS2 e PS1, e o L3 alterna entre Tudo, PS1 e PS2. PS2 ou PS1 mostra só esse tipo e desativa o L3. APPS e Jogos favoritos têm regras próprias.
+Both usa páginas separadas para PS2 e PS1, e L3 troca entre elas. Mixed junta as duas e L3 alterna Mixed, PS2 e PS1. PS2 ou PS1 fixa o filtro. Segurar L3 ainda troca a visualização se o tema tiver várias. Apps e Favoritos têm filtros próprios.
 Mostrando jogos de PS2 + PS1
 Mostrando apps PS1 ELF
 Exibição de aplicativos
@@ -580,7 +580,7 @@ Mostrando jogos de PS2 favoritos
 Mostrando jogos de PS1 favoritos
 Mostrando ELFs favoritos
 Mostrando todos os jogos favoritos
-VMC criada, mas fragmentada. A emulação de cartão de memória precisa de um arquivo contínuo, então esta VMC será ignorada ao iniciar e o cartão real será usado. Libere espaço e crie de novo, ou copie uma de outro dispositivo.
+A VMC foi criada, mas o dispositivo a armazenou em mais fragmentos do que o núcleo nativo consegue mapear. Ela será ignorada ao iniciar e o cartão real será usado. Libere espaço e crie de novo, ou copie uma de outro dispositivo.
 Mover o cursor
 Cor do título do jogo
 Verificar suporte do RetroAchievements
@@ -658,11 +658,11 @@ Voltando em %d s
 Pontilhado do Ember
 Pontilhado do Ember (ligado ou desligado), gravado em EMBER/settings.txt da unidade de início. Um valor por jogo tem prioridade.
 Sombreamento do Ember
-Profundidade de cor do Ember: 15 bits, ou 24 bits (experimental). Gravada em EMBER/settings.txt da unidade de início. Um valor por jogo tem prioridade.
+Profundidade de cor do Ember: 15 bits, ou 24 bits. Gravada em EMBER/settings.txt da unidade de início. Um valor por jogo tem prioridade.
 Controle do Ember
 Modo de controle do Ember: Auto, Analógico ou D2A. Normalmente é melhor ajustar por jogo (Triângulo > Configurações de jogo do Ember), que tem prioridade.
 O Ember em 480p não mostra imagem pelo cabo composto. Usar 480p?
-24 bits (experimental)
+24 bits
 Configurações de jogo do Ember
 Só este jogo. Aperte OK para gravar EMBER/games/<nome>/settings.txt antes de iniciar. Um Padrão não alterado mantém o valor do arquivo; voltar um valor para Padrão remove o ajuste próprio.
 Sincronia do Ember
@@ -764,9 +764,9 @@ Prefixo coloca "RA " antes do nome. Sufixo coloca " [RA]" depois. Ambos mantêm 
 Ícones de save em 3D
 Mostra o ícone de save do jogo escolhido, girando, onde o tema tem um lugar para ele. Lê primeiro a VMC do jogo, depois os cartões de memória.
 O protocolo de rede muda depois de reiniciar. Salvar as configurações e reiniciar o OPL agora?
-Qual serviço de rede o RiptOPL usa: um compartilhamento SMB, UDPFS, UDPBD ou HTTP. O mesmo ajuste de Fontes de jogos. Sair de um que já está rodando precisa reiniciar.
+Qual serviço de rede o RiptOPL usa: um compartilhamento SMB, UDPFS, UDPBD, HTTP ou um export NFS. Sair de um que já está rodando exige reiniciar.
 Só UDPFS. Arquivos lê ISOs soltas da pasta de jogos do servidor; IMG lê uma imagem de disco como unidade. SMB e HTTP sempre usam Arquivos, UDPBD sempre IMG.
-Qual versão do SMB usar com o compartilhamento do PC.
+SMB2 para Windows, Samba, um NAS ou os cartões SMBv2/SMBv3 do PS2 Servers (sobe para SMB 3 se o servidor pedir). SMBv1 para o cartão SMBv1 do PS2 Servers ou um servidor antigo.
 Libera a edição do modo de link Ethernet e da porta SMB.
 Força a velocidade e o duplex do link de rede. Deixe em Auto, a não ser que o link caia toda hora.
 Fixo usa o endereço abaixo; DHCP pede ao seu roteador. UDPFS e UDPBD sempre usam Fixo.
@@ -815,7 +815,7 @@ Quantidade de capas, tamanho, animação e escurecimento do tema Coverflow.
 Quais imagens carregam: capas, imagens do disco, fundos e ícones de save.
 Cores do texto, do destaque, das caixas de diálogo e do fundo.
 Avisos rápidos quando um arquivo de configuração, tema ou idioma carrega.
-Ordena as listas de jogos de A a Z. Desligado mantém a ordem em que foram encontrados.
+A a Z ordena as listas pelo título. Último jogado põe primeiro os últimos 10 jogos, do mais recente para trás, e abaixo o resto de A a Z. OFF mantém a ordem em que foram encontrados.
 Adiciona jogos de dispositivos recém-conectados sem atualizar à mão.
 Carrega as capas da pasta ART.
 Mostra a imagem do disco (<ID>_ICO). Desligado esconde o disco, mas mantém capas e fundos.
@@ -844,7 +844,7 @@ Ligado: o HDD interno abre com a lista de jogos salva da última vez, então os 
 Só importa enquanto um jogo está rodando e não tem nada a ver com as listas de jogos. As pequenas leituras de disco do jogo saem de um buffer com esta quantidade de blocos de 2 KB (16 = 32 KB). Também usado para HDD interno (exFAT), PC CARD CF e UDPFS. 0 desliga. Deixe em 16, a menos que um jogo apresente problemas.
 Só importa enquanto um jogo está rodando e não tem nada a ver com as listas de jogos. As pequenas leituras de disco do jogo saem de um buffer com esta quantidade de blocos de 2 KB (8 = 16 KB). 0 desliga. Deixe em 8, a menos que um jogo apresente problemas.
 Só importa enquanto um jogo está rodando e não tem nada a ver com as listas de jogos. As pequenas leituras de disco do jogo saem de um buffer com esta quantidade de blocos de 2 KB (16 = 32 KB). 0 desliga. Deixe em 16, a menos que um jogo apresente problemas.
-O núcleo deste jogo onde os dois são suportados. SMB/HTTP só com <OPL>. Padrão segue Início de jogos. Em UDPFS/UDPBD, Padrão é Neutrino.
+O núcleo deste jogo quando os dois são possíveis. HTTP é só para <OPL>. Padrão segue Núcleo de Carregamento Padrão em Jogos de PS2. Com o kit RA, Padrão em UDPFS é Neutrino.
 Modo de transferência do HD interno para este jogo. Abaixe se o jogo engasgar ou travar.
 ID do disco para jogos online DNAS. Carregar do disco o lê do disco original.
 Lê o ID DNAS do disco original na unidade.
@@ -872,15 +872,15 @@ Quantas capas o RIPFLOW mostra de cada lado da escolhida.
 O tamanho da capa escolhida no RIPFLOW em relação às outras.
 A velocidade com que as capas deslizam quando você anda pelo fluxo.
 Escurece as capas laterais.
-Quick Boot: pula a tela de início do Neutrino. Ligado aqui, é enviado para todo jogo; desligado, o RIPPS2 ainda o envia sozinho para jogos em USB, iLink e rede, onde ele é necessário.
+Quick Boot: pula a tela de início do Neutrino. Ligado aqui, é enviado para todo jogo; desligado, o RiptOPL ainda o envia sozinho para jogos em USB, iLink e rede, onde ele é necessário.
 Cores de depuração: o Neutrino pinta a tela de uma cor a cada etapa do carregamento, para uma foto mostrar onde um jogo para.
-Mostra o logo do PS2 antes do jogo (um segundo reinício do IOP, que algumas unidades iLink precisam). Desligado aqui, o RIPPS2 segue Início de jogos > Logo do PS2, e nunca o envia para jogos em MMCE ou rede.
+Mostra o logo do PS2 antes do jogo (um segundo reinício do IOP, que algumas unidades iLink precisam). Desligado aqui, o RiptOPL segue Início de jogos > Logo do PS2, e nunca o envia para jogos em MMCE ou rede.
 A pasta que o jogo vê como dele. Vazio: a padrão do Neutrino.
 Um arquivo de configuração do Neutrino seu (-cfg). Vazio: o do Neutrino.
 Inicia este ELF em vez do arquivo de boot que o disco indica. Vazio: o do jogo.
-Uma imagem de HD que o Neutrino monta como HD interno do console, para jogos que usam o HD (-ata0).
-O arquivo de identificação que acompanha essa imagem de HD (-ata0id).
-Uma segunda imagem de HD (-ata1).
+Arquivo de imagem de um HD de PS2, para jogos que usam um. Deixe-o no próprio dispositivo do jogo e digite ali o caminho, como HDD/hdd0.img. Não é possível para jogos no HD interno, SMB ou NFS.
+Arquivo de identificação do HD virtual. Os jogos não precisam dele, só programas que verificam se o HD é original, como o HDD-OSD.
+Imagem de um segundo HD. O Neutrino a aceita, mas por enquanto só usa o primeiro.
 Passa ao jogo os ajustes abaixo. Desligado usa os do console.
 Formato da TV passado ao jogo.
 Modo de vídeo passado ao jogo.
@@ -888,7 +888,7 @@ ID DNAS
 Mostrar argumentos de início
 Antes de cada início pelo Neutrino, mostra todos os argumentos que o Neutrino vai receber e pergunta se continua. Voltar retorna ao menu sem iniciar.
 O Neutrino vai iniciar com estes argumentos. Iniciar?
-Outras opções do Neutrino, separadas por espaços, enviadas depois de tudo acima. O RIPPS2 sempre adiciona -bsd e -dvd para a unidade e a ISO do jogo, -mc0 e -mc1 para as VMCs dele, -gsm para o modo de vídeo dele, e os modos de compatibilidade próprios do jogo. Uma opção com linha própria acima (como -logo) vai para essa linha ao salvar, e continua sendo enviada.
+Outras opções do Neutrino, separadas por espaços, enviadas depois de tudo acima. O RiptOPL sempre adiciona -bsd e -dvd para a unidade e a ISO do jogo, -mc0 para a VMC dele no slot 1, -gsm para o modo de vídeo dele, e os modos de compatibilidade próprios do jogo. Uma opção com linha própria acima (como -logo) vai para essa linha ao salvar, e continua sendo enviada.
 A lista de cheats não pôde ser salva na pasta do Neutrino, então o Neutrino não pode usá-la. Iniciar sem cheats?
 CompactFlash PC CARD experimental para os primeiros modelos japoneses de PS2. Apenas jogos nativos de PS2; CF exige acesso exclusivo ao PC CARD. Reinicie para liberá-lo.
 Jogos de PC CARD CF
@@ -943,7 +943,7 @@ O xeRAbora não conhece esta imagem. Rode antes a verificação de suporte RA.
 Navegue por este jogo pela biblioteca do RetroAchievements no menu principal.
 Ainda não está na sua biblioteca do RetroAchievements. Acerte o relógio do console nas configurações do sistema para ver a lista completa, ou jogue uma vez com conquistas.
 O RA no Neutrino não está disponível neste início. Confira o módulo RA, o IP do companheiro e a lista de acompanhamento salva. Iniciando sem conquistas.
-O Neutrino não rastreia conquistas em jogos do HDD (HD Loader). Iniciando sem conquistas. O núcleo OPL as rastreia.
+O Neutrino não rastreia conquistas em jogos do HDD (HD Loader), SMB, NFS. Iniciando sem conquistas. O núcleo OPL as rastreia.
 Conquistas de PS1 precisam de um VCD no USB pelo POPStarter
 Não foi possível remover o módulo de conquistas de PS1 anterior
 Não foi possível preparar as conquistas de PS1. Mantenha ou mova POPS/MODULE_9.IRX e confira a permissão de gravação da unidade.
@@ -993,7 +993,7 @@ Salvar Diagnóstico
 Grava o que o RiptOPL registrou sobre controles, drives, cartões MMCE e as últimas inicializações em DIAG.TXT na pasta de configurações. Envie-o com um relatório de bug.
 O diagnóstico está em %s.
 Não foi possível gravar o diagnóstico em %s. O dispositivo está protegido contra gravação?
-Como o tema mostra seus jogos: List, Coverflow, PSBBN Flow ou Grid. Segure L3 na página principal para trocar. Temas sem essa visualização usam a visualização padrão.
+Como o tema mostra seus jogos: List, Coverflow com 3 ou 5 capas, PSBBN Flow, Grid ou Grid (7x2) com 14 capas por página. Segure L3 na página principal para trocar. Temas sem essa visualização usam a padrão deles.
 Visualização do tema
 O VMC %s está em %d fragmentos. Continuar com o Memory Card no slot %d?
 Faça backup do VMC em um PC, remova-o do dispositivo e copie-o de volta. Se continuar fragmentado, libere espaço e tente de novo. Nunca apague sua única cópia.
@@ -1002,9 +1002,9 @@ Este servidor UDPBD/UDPFS é somente leitura, então não é possível usar um V
 Menu no Jogo (Beta)
 O combo IGR pausa o jogo sob um menu: Continuar, Cheats, Sair do Jogo, Desligar. Só jogos do núcleo OPL em um PS2 real; onde não consegue desenhar, o combo sai do jogo como antes.
 Combo IGR
-Os botões que saem de um jogo (jogos do núcleo OPL). Pressione para gravar o seu: segure pelo menos 3 botões por 3 segundos. Com seu combo, os combos padrão ficam para o jogo, e só o Combo IGR de Desligar (se definido) ou o botão de energia desliga.
+Os botões que saem de um jogo (jogos do núcleo OPL + Neutrino RA). Pressione para gravar o seu: segure pelo menos 3 botões por 3 segundos. Com seu combo, os combos padrão ficam para o jogo, e só o Combo IGR de Desligar (se definido) ou o botão de energia desliga.
 Combo IGR de Desligar
-Desligado por padrão. Pressione para gravar botões que desligam o console a partir de um jogo (jogos do núcleo OPL): segure pelo menos 3 botões por 3 segundos. Deve ser diferente do Combo IGR.
+Desligado por padrão. Pressione para gravar botões que desligam o console a partir de um jogo (jogos do núcleo OPL + Neutrino RA): segure pelo menos 3 botões por 3 segundos. Deve ser diferente do Combo IGR.
 Segure os botões do combo de desligar (pelo menos 3) por 3 segundos. Segure só Triângulo por 5 segundos para desativá-lo. Segure só Círculo por 5 segundos para cancelar.
 O Combo IGR e o Combo IGR de Desligar devem usar botões diferentes. Nada foi alterado.
 Segure os botões do combo IGR (pelo menos 3) por 3 segundos. Segure só Triângulo por 5 segundos para voltar ao combo padrão (L1+L2+R1+R2+Start+Select). Segure só Círculo por 5 segundos para cancelar.
@@ -1015,7 +1015,7 @@ Capas por página na visão Grade: a do tema, ou uma predefinição. Uma imagem 
 Compacto
 Biblioteca
 Páginas
-Páginas dá a cada dispositivo sua própria aba. Lista de Todos os Jogos junta os jogos de todos os dispositivos iniciados, PS2, PS1 e apps, em uma página. Mesma configuração que Lista de Todos os Jogos em Fontes de Jogos.
+Páginas dá a cada dispositivo sua própria aba. Lista de Todos os Jogos junta os jogos de todos os dispositivos iniciados, PS2, PS1 e apps, em uma página.
 Copiar para fora como PSU
 Copia o save escolhido para a pasta como um arquivo .psu, o formato que uLaunchELF, EMS e Apollo usam. O cartão não é alterado.
 Este arquivo .psu está incompleto ou não é um save de PS2.
@@ -1264,12 +1264,12 @@ Categorias
 Nada para ajustar aqui com as escolhas atuais.
       HDD interno (APA)
 Buffer de leitura no jogo
-Also update your language files to match this build?
-Could not download the language files. They were not changed.
-Updated %d of %d language files. The others could not be written.
-Neutrino reaches SMB on port 445 only. Starting Neutrino anyway; if it cannot reach the share, set the game to the OPL core.
-Neutrino cannot write a VMC on the network share. Start Neutrino without the VMC? Saves will go to the memory card.
-The release has none of your language files. They were not changed.
+Atualizar também seus arquivos de idioma para esta versão?
+Não foi possível baixar os arquivos de idioma. Eles não foram alterados.
+Atualizados %d de %d arquivos de idioma. Não foi possível gravar os outros.
+O Neutrino só acessa SMB pela porta 445. O Neutrino inicia mesmo assim; se não alcançar o compartilhamento, coloque o jogo no núcleo OPL.
+O Neutrino não consegue gravar um VMC no compartilhamento de rede. Iniciar o Neutrino sem o VMC? Os saves vão para o cartão de memória.
+Esta versão não tem nenhum dos seus arquivos de idioma. Eles não foram alterados.
 Esquema de cores
 Define de uma vez todas as cores abaixo. Personalizado mantém as suas.
 Personalizado
@@ -1280,69 +1280,146 @@ Laranja
 Verde-azulado
 Rosa
 Cinza
-Ember Export
-Optional. An export with the EMBER folder for Ember PS1 games, and their ART folder: /export on the same server, or server:/export on another one (an IP address or NetBIOS name). Empty: Ember games are read from the NFS Export.
-Could not read where this game's files sit on the drive (error %d). Check the drive on the PC; launch aborted.
-Devices
+Export Ember
+Opcional. Um export com a pasta EMBER dos jogos PS1 do Ember e a pasta ART deles: /export no mesmo servidor, ou servidor:/export em outro (endereço IP ou nome NetBIOS). Vazio: os jogos do Ember são lidos do Export NFS.
+Não foi possível ler onde ficam os arquivos deste jogo na unidade (erro %d). Verifique a unidade no PC; inicialização cancelada.
+Dispositivos
 Hardware
-Ember Defaults
-Select this row, then use Left or Right to change section. Select again to return to the other controls.
-Ember Share
-Optional. A second share on the same server, with the same user and password, that holds the EMBER folder for Ember PS1 games and their ART folder. Empty: Ember games are read from the Share.
-Game patches
-The companion has no patches for this game version.
-Could not look up patches. Check the image and xeRAbora connection.
-Game patches need a local PS2 image and the OPL core.
-Patch catalog unavailable. Remove the saved patches?
-Patches saved.
-Saved patches removed.
-Could not update the saved patches.
-Saved patches skipped. Check the game version in Game patches.
-Neutrino cannot run this format. Choose <OPL> in the game's Loader Core to play without achievements.
-Neutrino ELF not found. Install the RA kit's neutrino folder or choose <OPL> to play without achievements.
-Too fragmented for the OPL core (%d fragments, limit %d) -- defragment on the PC; launch aborted.
-The game file is empty on the drive. Copy it again; launch aborted.
-Mode 9
-Seek Delay -- waits as long as a disc seek (about 60-400 ms, by distance) before a read that jumps, for games that crash or lose sound from fast devices. Always on for Tales of the Abyss (USA)
-Cover art is still loading. Try the update again after it finishes.
-The update could not start because the I/O queue is busy. Try again.
-PCSX2 .pnach Patches
-Apply per-ELF PCSX2 .pnach patches from PATCHES/ without a mastercode.
-Neutrino connects on port 445, not the configured SMB port. The server must offer compatible SMB on port 445. Try Neutrino anyway?
-Clock on Main Menu
-Show the date and time on the main menu. Uses the Date and Time zone. Themes place it with a DateTimeText element.
-%d: The SMB server accepts no SMB version RiptOPL speaks (2.0.2 to 3.0.2). Set its minimum to SMB2 or SMB3_00, not SMB3 (3.1.1 only).
-CRT Filter
-Draws scanlines over the menu for a CRT look on flat screens. Games are not changed.
-On, with Seconds
-Console Temperature
-Shows the console's temperature (the CD/DVD controller's sensor) in the Start menu and where the theme places it. Some consoles do not report it.
-Mode 10
-Neutrino only -- fast disc reads (-gc=0). Can help games that stutter or load slowly
-Clock
-Show the time in the Start menu, and the date and time on the main menu where the theme places it (DateTimeText). Uses the Date and Time zone.
-Keep a local copy of this language for offline use?
-Language not cached. Check free space or copy the language beside the ELF. Your selection is unchanged.
-Language saved, but its font could not be cached. Some characters may be missing offline. Copy the matching font beside the language file.
-Also copy its custom font? Choose No to save space; some characters may be missing offline.
-Menu Box
-The colour of the boxes behind menus and lists. Until you change it, it follows the Background colour. Reset Colors puts that back.
-Menu Box Opacity
-How solid the boxes behind menus and lists are. Lower lets the background show through.
-Error writing the POPSTARTER UDPFS network configuration to the memory card.
-Launch Disc with Neutrino
+Padrões do Ember
+Selecione esta linha e troque de seção com Esquerda ou Direita. Selecione de novo para voltar às outras linhas.
+Compartilhamento Ember
+Opcional. Um segundo compartilhamento no mesmo servidor, com o mesmo usuário e senha, que contém a pasta EMBER dos jogos PS1 do Ember e a pasta ART deles. Vazio: os jogos do Ember são lidos do compartilhamento.
+Patches do jogo
+O cliente do PC não tem patches para esta versão do jogo.
+Não foi possível procurar patches. Verifique a imagem e a conexão com o xeRAbora.
+Os patches precisam de uma imagem PS2 local e do núcleo OPL.
+Catálogo de patches indisponível. Remover os patches salvos?
+Patches salvos.
+Patches salvos removidos.
+Não foi possível atualizar os patches salvos.
+Patches salvos ignorados. Verifique a versão do jogo em Patches do jogo.
+O Neutrino não consegue rodar este formato. Escolha <OPL> no Loader Core do jogo para jogar sem conquistas.
+ELF do Neutrino não encontrado. Instale a pasta neutrino do kit RA ou escolha <OPL> para jogar sem conquistas.
+Fragmentado demais para o núcleo OPL (%d fragmentos, limite %d) -- desfragmente no PC; inicialização cancelada.
+O arquivo do jogo está vazio na unidade. Copie de novo; inicialização cancelada.
+Modo 9
+Atraso de busca -- espera o tempo de um disco real (cerca de 60-400 ms, conforme a distância) antes de uma leitura que salta, para jogos que travam ou perdem o som em dispositivos rápidos. Sempre ligado em Tales of the Abyss (USA)
+As capas ainda estão carregando. Tente a atualização depois que terminarem.
+A atualização não pôde começar porque a fila de E/S está ocupada. Tente de novo.
+Patches PCSX2 .pnach
+Aplica a este ELF os patches PCSX2 .pnach da pasta PATCHES/, sem mastercode.
+O Neutrino se conecta pela porta 445, não pela porta SMB configurada. O servidor precisa oferecer um SMB compatível nela. Tentar o Neutrino mesmo assim?
+Relógio no menu principal
+Mostra a data e a hora no menu principal. Usa o fuso horário de Data e hora. Os temas o colocam com um elemento DateTimeText.
+%d: o servidor SMB não aceita nenhuma versão de SMB que o RiptOPL usa (2.0.2 a 3.0.2). Coloque o mínimo em SMB2 ou SMB3_00, não em SMB3 (só 3.1.1).
+Filtro CRT
+Desenha linhas de varredura sobre o menu, para um visual de CRT em telas planas. Os jogos não mudam.
+Ligado, com segundos
+Temperatura do console
+Mostra a temperatura do console (sensor do controlador CD/DVD) no menu Start e onde o tema a coloca. Alguns consoles não informam.
+Modo 10
+Só Neutrino -- leituras de disco rápidas (-gc=0). Pode ajudar jogos que engasgam ou carregam devagar
+Relógio
+Mostra a hora no menu Start, e a data e a hora no menu principal onde o tema as coloca (DateTimeText). Usa o fuso de Data e Hora.
+Guardar uma cópia local deste idioma para usar sem rede?
+Idioma não copiado. Verifique o espaço livre ou copie o idioma para junto do ELF. Sua escolha continua valendo.
+Idioma salvo, mas não a fonte dele. Sem rede podem faltar caracteres. Copie a fonte para junto do arquivo de idioma.
+Copiar também a fonte dele? Escolha Não para economizar espaço; sem rede podem faltar caracteres.
+Caixa dos menus
+A cor das caixas atrás dos menus e listas. Enquanto você não mudar, ela segue a Cor do Fundo. Redefinir Cores volta a isso.
+Opacidade da caixa
+Quão sólidas são as caixas atrás dos menus e listas. Mais baixo deixa o fundo aparecer.
+Erro ao gravar a configuração de rede UDPFS do POPSTARTER no cartão de memória.
+Iniciar disco com Neutrino
 Neutrino
 Neutrino (ESR)
-Neutrino not found. Install the complete runtime or set Neutrino Path.
-ESR runtime incomplete. Install the complete updated Neutrino runtime, including all three ESR modules.
-Disc launch arguments conflict with the optical mode or exceed the launch limit. Check Neutrino Defaults.
-PS1 Art Naming
-Both (default) shows filename art at once and reads the selected game's disc ID. GameID uses disc IDs only. File/Folder Name uses the filename or folder.
-Both artwork naming methods can add extra lookups. Enable Both?
-retrOPLore settings
-Set the legacy compatibility modes and extra arguments for this game.
-Set -gsm= or -mc0=/-mc1= in Additional retrOPLore arguments.
-This setting is available for the OPL and Neutrino cores.
-RA exact memory read
-Writes the data cache to RAM before every RA read; can cost speed
-Patches are off in hardcore mode. Turn hardcore off in the PC client.
+Neutrino não encontrado. Instale o pacote completo ou defina o Caminho do ELF do Neutrino.
+Arquivos do ESR incompletos. Instale o pacote Neutrino completo e atualizado, com os três módulos ESR.
+Os argumentos do disco não combinam com o modo óptico ou são longos demais. Verifique Configurações > Jogos de PS2 > Neutrino.
+Nomes das imagens PS1
+Both (padrão) mostra na hora as imagens com o nome do arquivo e lê o ID do disco do jogo escolhido. GameID usa só os IDs de disco. File/Folder Name usa o nome do arquivo ou da pasta.
+As duas formas de nomear juntas podem exigir mais buscas. Ativar Both?
+Ajustes do retrOPLore
+Defina os modos de compatibilidade antigos e argumentos extras para este jogo.
+Coloque -gsm= ou -mc0=/-mc1= nos argumentos adicionais do retrOPLore.
+Este ajuste existe para os núcleos OPL e Neutrino.
+Leitura exata de memória RA
+Grava o cache de dados na RAM antes de cada leitura do RA; pode custar velocidade
+Os patches ficam desligados no modo hardcore. Desligue o hardcore no cliente do PC.
+Dispositivo de blocos de rede desligado -- primeiro coloque Conectividade de Rede em Automático ou Manual em Dispositivos > Modos de início.
+Gerenciar jogos ocultos
+Não há jogos para ocultar nesta fonte.
+Jogos ocultos atualizados (%d ocultos)
+Salvar as mudanças nos jogos ocultos?
+Alternar
+Salvar
+%d / %d ocultos
+Não foi possível ler a lista de ocultos de um dispositivo, então os jogos dele não aparecem. Tente de novo quando o dispositivo responder.
+O dispositivo mudou com a lista aberta, então nada foi salvo nele.
+O hidden.txt de um dispositivo é grande demais: no máximo %d nomes de até %d caracteres, %d KB ao todo. Os jogos dele não aparecem. Diminua o arquivo em um PC e abra Gerenciar jogos ocultos de novo.
+Não foi possível ler a lista de ocultos no dispositivo do jogo, então nada mudou. Tente de novo quando o dispositivo responder.
+Falta memória para listar todos os jogos, então alguns não aparecem. Salvar só muda os jogos mostrados.
+Ajustar ao iniciar
+Acerta o relógio do console pela Internet toda vez que o RiptOPL inicia, em segundo plano. Não com UDPBD nem UDPFS.
+As configurações UDPFS do POPSTARTER no cartão de memória não servem para esta rede, e o jogo não acharia o servidor. O cartão diz PS2 %d.%d.%d.%d, o RiptOPL usa %d.%d.%d.%d. Usar o endereço do RiptOPL também no POPSTARTER? Com Não, o jogo inicia com as configurações do cartão.
+As configurações UDPFS do POPSTARTER no cartão de memória indicam outro servidor, e o jogo pode não ser encontrado. O cartão diz servidor %d.%d.%d.%d, o RiptOPL está conectado a %d.%d.%d.%d. Usar o servidor do RiptOPL também no POPSTARTER? Com Não, o jogo inicia com as configurações do cartão.
+Jogos do PC (experimental)
+Inicia um jogo a partir do cliente de PC xeRAbora pela rede (UDPFS)
+Iniciando um jogo do PC
+O jogo não conseguiu iniciar
+O GameID pode deixar inacessíveis os arquivos do Neutrino neste cartão de memória. Coloque o Neutrino em outro dispositivo ou desligue o GameID se a inicialização falhar.
+O caminho IGR do HD interno não tem um formato válido. Use hdd0:<partição>:pfs:/caminho.elf para APA ou ata0:/caminho.elf para um HD exFAT. O IGR voltará ao navegador do PS2.
+Esta versão não inclui os drivers de HD interno para esse caminho IGR. Use um RiptOPL completo, um RiptOPLite com HD ou um caminho mc0:/ ou mass:/. O IGR voltará ao navegador do PS2.
+Servidor UDPFS
+Endereço IP opcional do servidor UDPFS. Deixe 0.0.0.0 para procurar automaticamente. Jogos no Neutrino sempre usam o primeiro servidor que responder.
+O jogo não foi iniciado: outro servidor UDPFS respondeu durante a preparação. Digite o endereço do seu servidor como Servidor UDPFS em Configurações > Rede e tente de novo.
+Carregar a BootCard MMCE
+BootCard carregada
+Nenhum cartão MMCE respondeu
+O jogo inicia sem este arquivo do HD virtual. Ele precisa estar no mesmo dispositivo do jogo, que não pode ser o HD interno, SMB ou NFS.
+HD virtual
+Dá a este jogo um HD de PS2, para os poucos jogos que usam um: o arquivo HDD/hdd0.img no próprio dispositivo do jogo. Se faltar, o RiptOPL se oferece para criá-lo (não em MMCE). Não é possível no HD interno, SMB ou NFS.
+O arquivo do HD virtual deste jogo ainda não existe. Criar um HD vazio de 40 GB? Sem ele, o jogo inicia sem HD.
+Criando o HD virtual...
+O HD virtual não foi criado, então o jogo inicia sem ele. São necessários 40 GB de espaço livre. Em uma unidade USB, SD ou iLink, ele precisa estar em um só bloco e a unidade precisa ser exFAT.
+Solução alternativa para DS4 falsos
+Inicia os DS4 falsos como um PC faz. Definida globalmente, também vale para os menus do RiptOPL.
+GameID do Ember para MMCE
+Os jogos do Ember também enviam o GameID aos cartões MMCE escolhidos em Enviar GameID ao Iniciar, que então trocam para o cartão de memória desse jogo. Não é preciso enquanto o Ember salvar nos próprios arquivos de cartão.
+O Neutrino não consegue usar um VMC no slot 2 -- iniciando sem ele.
+Jogo online (UDPFS)
+Experimental. Ligado: este jogo pode usar o adaptador de rede para o seu próprio jogo online enquanto roda em UDPFS no núcleo OPL. Desligado: não encontra nenhum adaptador de rede. Por padrão segue Configurações > Rede > Servidor.
+Experimental. Ligado: os jogos UDPFS no núcleo OPL podem usar o adaptador de rede para o seu próprio jogo online, usando parte da memória IOP. Desligado: não encontram nenhum adaptador de rede. Cada jogo pode escolher por si mesmo.
+Ocultar apps multi-disco (Disc 2+)
+Oculta apps cujo título contém Disc 2 ou superior (como discos ELF PS1 extras do POPSTARTER). Afeta apenas a lista de apps.
+Acesso DEV9 (-dev9)
+Controla o que o jogo vê de DEV9 (HDD e rede) no Neutrino v1.9.0-beta6+. Por padrão: ocultar (ou compartilhar com um HDD virtual). Compartilhar: permite a um jogo de HDD interno usar a rede, ou a um jogo de rede usar o HDD.
+Ocultar
+Compartilhar
+Log UDP (-log=udp)
+Transmite o log de inicialização do Neutrino na porta UDP 18194 (v1.9.0-beta6+). Por padrão segue a configuração global deste jogo.
+Desentrelaçamento do Ember
+Como as telas 480i dos jogos de PS1 aparecem quando o Modo de vídeo do Ember é 480p. Blend: suave e fluido. Weave: cada linha como é, mas o movimento serrilha. Progressive (Ember 0.81): o mais nítido; use Blend em um jogo que tenha problemas.
+Anticintilação do Ember
+ON: tira a cintilação das linhas das telas 480i dos jogos de PS1 e as suaviza um pouco. Não faz nada em 480p. Requer Ember 0.81.
+24 bits (escuro)
+Memory cards do Ember
+Onde os jogos de PS1 salvam. VMC: arquivos de cartão na pasta do jogo. PS2: os saves de PS1 nos seus memory cards de PS2. PS1: memory cards de PS1 nos slots. MMCE: o cartão de PS1 do próprio jogo em um MMCE no modo PS2. Requer Ember 0.81.
+Menu do Ember
+Botões que abrem o menu do Ember no jogo. ON: L1+L2+R1+R2+SELECT+START. Alt (Ember 0.81): L2+R2+START+Direita, para um jogo que já usa a outra combinação. OFF: sem menu, então sem Exit Game.
+Caminho do IGR do Ember
+O que o Exit Game do menu do Ember inicia: o caminho completo de um ELF, como mc0:/APPS/RIPTOPL.ELF. Vazio: o navegador do PS2. Maiúsculas e minúsculas contam nos memory cards.
+Log de inicialização do Ember
+ON: o Ember mostra seu log de inicialização na TV. Útil ao relatar um problema.
+Não é possível renomear este jogo por aqui. Ative "Mostrar títulos do CFG nas listas de jogos" para dar um título a ele.
+Online
+O jogo não foi iniciado: o servidor UDPFS não responde.
+Mostra o título do CFG de cada jogo no lugar do nome do arquivo e ordena por esse título. Lê todos os CFGs a cada atualização, tornando o carregamento mais lento. Renomear altera o título de um jogo que já tem um e o nome do arquivo dos outros.
+Controla o que o jogo vê de DEV9 (HDD e rede) no Neutrino v1.9.0-beta6+. Por padrão: ocultar (ou compartilhar com um HDD virtual). Compartilhar: permite a um jogo de HDD interno usar a rede, ou a um jogo de rede usar o HDD. Online: um jogo UDPFS também pode jogar online; precisa do Neutrino do masoodskio, os outros param com um erro.
+Menu de letras fica aberto
+Use L1, R1, Esquerda ou Direita para escolher uma letra. Ok pula para ela. Cancelar fecha o menu.
+Memory cards do Ember está em MMCE. Isso não funciona com um jogo que está no próprio MMCE. Escolha VMC, PS1 ou PS2.
+Velocidade do menu de letras
+Letras por segundo quando você segura um botão.
+Fixo usa o endereço abaixo; DHCP pede ao seu roteador.
+Seu roteador não deu um endereço ao PS2 (DHCP). O endereço salvo é usado:
