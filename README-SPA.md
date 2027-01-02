@@ -1,6 +1,6 @@
 ﻿# PSBBN Definitive Project
 
-| [English](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README.md) | [Português (Brasil)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/README-PT-BR.md) | **Español** |
+| [English](README.md) | **Español** | [Português (Brasil)](README-PT-BR.md) | [Italiano](README-ITA.md) |
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project/blob/main/LICENSE)  
 Este es el Proyecto Definitivo del software "PlayStation Broadband Navigator" de Sony (también conocido como BB Navigator o PSBBN) para la consola de videojuegos "PlayStation 2" (PS2).
